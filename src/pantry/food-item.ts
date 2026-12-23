@@ -21,6 +21,7 @@ export function readFoodItem(
 	return {
 		name,
 		aliases: textList(properties.aliases),
+		differentFrom: textList(properties['different-from']),
 		brands: readBrands(body),
 		staple: readKind(properties.staple),
 		neverAsk: String(properties.suggest ?? '').trim().toLowerCase() === 'never',

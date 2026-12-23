@@ -4,8 +4,15 @@
 export type Block =
 	| { type: 'heading'; level: number; text: string; start: number; end: number }
 	| { type: 'rule'; start: number; end: number }
-	// `starts` has the first line of each item.
-	| { type: 'list'; items: string[]; starts: number[]; start: number; end: number }
+	// `starts` has the first line of each item. `numbered` tells "1." from "-".
+	| {
+			type: 'list';
+			items: string[];
+			starts: number[];
+			numbered: boolean;
+			start: number;
+			end: number;
+	  }
 	| { type: 'paragraph'; text: string; start: number; end: number }
 	| { type: 'other'; start: number; end: number };
 
@@ -129,5 +136,6 @@ function readList(lines: string[], start: number): Block {
 		const next = nextText(lines, i);
 		if (next < lines.length && isItem(lines[next])) i = next;
 	}
-	return { type: 'list', items, starts, start, end: i };
+	const numbered = /\d/.test(ITEM.exec(lines[start])?.[2] ?? '');
+	return { type: 'list', items, starts, numbered, start, end: i };
 }

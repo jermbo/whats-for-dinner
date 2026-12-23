@@ -3,6 +3,7 @@
 
 import type { IngredientMatch } from '../match/match';
 import { foodNameOf, nameKey, showName } from '../match/names';
+import { isWater } from '../match/state-words';
 import type { FoodNote } from '../note';
 import { notePathIn } from '../note-path';
 import { withFood } from '../pantry/empty-row';
@@ -54,9 +55,10 @@ export function needsOf(
 	};
 
 	for (const { title, ingredients } of meals) {
-		for (const { ingredient, food, need } of ingredients) {
+		for (const { ingredient, food, need, isMade } of ingredients) {
 			// With no food item, "salt, to taste" is on the list as "salt".
 			const name = foodNameOf(ingredient.name);
+			if (isMade || isWater(name)) continue;
 			const entry = food
 				? needOf(food.path, food.item.name, food)
 				: needOf(nameKey(name), showName(name), null);

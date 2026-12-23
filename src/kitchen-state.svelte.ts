@@ -16,6 +16,7 @@ import {
 	type PantryActionsHost
 } from './kitchen/pantry-actions';
 import type { PhotoActionsHost } from './kitchen/photo-actions';
+import { mealActions, type MealActionsHost } from './kitchen/meal-actions';
 import { planActions, type PlanActionsHost } from './kitchen/plan-actions';
 import { rejectedRecipes, recipesOf } from './kitchen/recipes-view';
 import { setupActions, type SetupActionsHost } from './kitchen/setup-actions';
@@ -29,12 +30,14 @@ import {
 import {
 	cartItems,
 	putAwayCartItems,
+	sameFoodQuestions,
+	stapleQuestions,
 	storeOrderOf,
 	storesOf,
 	tripSuggestions
 } from './kitchen/shop-read-model';
 import { tried } from './kitchen/tried';
-import { calculatedList, mealNeeds } from './shop/calculated-list';
+import { calculatedList, mealDishes, mealNeeds } from './shop/calculated-list';
 import type { Disk, KitchenPage, Part } from './kitchen/types';
 import { noteKind, VaultBuffer } from './kitchen/vault-buffer';
 import { indexFoods } from './match/match';
@@ -44,8 +47,10 @@ import type { Occasion } from './occasion/occasions';
 import type { FoodNote, Note } from './note';
 import { notePathIn } from './note-path';
 import { placesOf } from './pantry/places';
+import { readMealSession, type MealSession } from './plan/meal-session';
 import type { PlannedMeal } from './plan/plan-note';
 import { DEFAULT_SETTINGS, folderPath, notePath, type Settings } from './settings';
+import { freshFoods, oldFoods, usesOf } from './recipes/fresh-food';
 import { homeOf } from './setup/home';
 import { hasKitchenNotes, screenOf, type Setup } from './setup/screen';
 import type { Receipt } from './shop/read-receipt';
@@ -59,6 +64,8 @@ export type { CookResult, KitchenPage, Part } from './kitchen/types';
 const PART_KEY = 'whats-for-dinner-part';
 // The cook session of an occasion, on this device only. The key has the path of the occasion.
 const DAY_KEY = 'whats-for-dinner-day:';
+// The cook session of a meal, on this device only. The key has the path of the main dish.
+const MEAL_KEY = 'whats-for-dinner-meal:';
 // A write waits this long after the last key, so that each key that you type is not a write.
 const TYPING_WAIT_MS = 600;
 // A move of folders in the settings is a few changes. The vault is read again once, after the last.
@@ -113,6 +120,9 @@ export class Kitchen {
 	get cook() {
 		return cookActions(this.cookHost);
 	}
+	get meal() {
+		return mealActions(this.mealHost);
+	}
 	get intake() {
 		return intakeActions(this.intakeHost);
 	}
@@ -135,9 +145,9 @@ export class Kitchen {
 	// The place for new food. An empty setting is the default place.
 	newPlace = $derived(this.settings.newPlace.trim() || DEFAULT_SETTINGS.newPlace);
 
-	recipes = $derived.by(() =>
-		recipesOf(this.notes, this.foods, this.today, this.settings.soonDays)
-	);
+	freshFoods = $derived(freshFoods(this.foods, this.today, this.settings.soonDays));
+	oldFoods = $derived(oldFoods(this.foods, this.today));
+	recipes = $derived(recipesOf(this.notes, this.foods, this.freshFoods));
 	rejected = $derived(rejectedRecipes(this.notes));
 	foodIndex = $derived(indexFoods(this.foods));
 	places = $derived(placesOf(this.settings.places, this.foods));
@@ -145,9 +155,21 @@ export class Kitchen {
 	// When the note is gone, such as after "Delete occasion", the part shows the list again.
 	openOccasion = $derived(this.occasions.find((occasion) => occasion.path === this.occasionPath) ?? null);
 
+	private occasionDishes = $derived(listedDishes(this.occasions, this.recipes, this.today));
 	private needs = $derived(
-		mealNeeds(this.meals, this.where.pantry, listedDishes(this.occasions, this.recipes, this.today))
+		mealNeeds(
+			this.meals,
+			{ recipes: this.recipes, pantryFolder: this.where.pantry },
+			this.occasionDishes
+		)
 	);
+	// The ingredients of the week and of the near occasions, and what they use of the fresh food.
+	weekIngredients = $derived(
+		[...mealDishes(this.meals, this.recipes), ...this.occasionDishes].flatMap(
+			(dish) => dish.ingredients
+		)
+	);
+	freshInWeek = $derived(usesOf(this.weekIngredients, this.freshFoods));
 	private calculated = $derived(calculatedList(this.needs, this.today));
 	private shopLists = $derived.by(() =>
 		cartItems(this.calculated, {
@@ -181,10 +203,16 @@ export class Kitchen {
 			{
 				skipped: this.skipped,
 				trip: this.trip,
-				missingKeys: this.calculated.missing.map((row) => row.key)
+				onList: [...this.calculated.missing, ...this.calculated.asked].map((row) => row.key)
 			}
 		)
 	);
+	// The staples that you seldom buy and that a meal needs: "Do you have these?"
+	toAsk = $derived(
+		stapleQuestions(this.calculated.asked, { skipped: this.skipped, trip: this.trip })
+	);
+	// The new names on the list that can be a staple: "Same as Salt?"
+	sameFoods = $derived(sameFoodQuestions(this.calculated.missing, this.foods));
 
 	private app: App;
 	private disk: Disk;
@@ -238,6 +266,14 @@ export class Kitchen {
 	writeDaySession(path: string, session: DaySession | null) {
 		const keep = session && !isEmptySession(session);
 		this.app.saveLocalStorage(DAY_KEY + path, keep ? writeSession(session) : null);
+	}
+
+	readMealSession(path: string): MealSession | null {
+		return readMealSession(this.app.loadLocalStorage(MEAL_KEY + path), Date.now());
+	}
+
+	writeMealSession(path: string, session: MealSession | null) {
+		this.app.saveLocalStorage(MEAL_KEY + path, session ? JSON.stringify(session) : null);
 	}
 
 	// What the occasion needs to buy, as the list has it, or will have it.
@@ -469,7 +505,8 @@ export class Kitchen {
 				return kitchen.today;
 			},
 			notify: (text) => kitchen.notify(text),
-			writePlan: (change) => kitchen.writePlan(change)
+			writePlan: (change) => kitchen.writePlan(change),
+			forgetMealSession: (path) => kitchen.writeMealSession(path, null)
 		};
 	}
 
@@ -566,7 +603,8 @@ export class Kitchen {
 			trash: async (path) => {
 				const file = kitchen.fileAt(path);
 				if (file) await kitchen.app.fileManager.trashFile(file);
-			}
+			},
+			processFrontMatter: (path, change) => kitchen.pantryHost.processFrontMatter(path, change)
 		};
 	}
 
@@ -584,6 +622,16 @@ export class Kitchen {
 				return kitchen.recipes;
 			},
 			fileAt: (path) => kitchen.fileAt(path)
+		};
+	}
+
+	private get mealHost(): MealActionsHost {
+		const kitchen = this;
+		return {
+			...kitchen.cookHost,
+			get newPlace() {
+				return kitchen.newPlace;
+			}
 		};
 	}
 

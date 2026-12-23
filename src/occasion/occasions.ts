@@ -13,6 +13,8 @@ export type Occasion = {
 	date: string | null;
 	// The property `serve`: the hour at which the food is on the table, as hour:minute, or null.
 	serve: string | null;
+	// The property `buy`: the recipe notes whose food you buy and do not make, as paths.
+	buys: string[];
 	dishes: Dish[];
 	tasks: OccasionTask[];
 	guests: Guest[];
@@ -33,13 +35,28 @@ function serveOf(value: unknown): string | null {
 	return minutes === null ? null : minutesToClock(minutes);
 }
 
+// `buy` has one link or a list of links, such as "[[Recipes/Turkey stock]]".
+function buysOf(value: unknown): string[] {
+	return (Array.isArray(value) ? value : [value]).flatMap((one) => {
+		const target = typeof one === 'string' ? /\[\[([^\]|#]+)/.exec(one)?.[1].trim() : undefined;
+		return target ? [target.endsWith('.md') ? target : `${target}.md`] : [];
+	});
+}
+
 export function readOccasionNote(
 	path: string,
 	name: string,
 	properties: Record<string, unknown>,
 	body: string
 ): Occasion {
-	return { path, name, date: dateOf(properties.date), serve: serveOf(properties.serve), ...readOccasion(body) };
+	return {
+		path,
+		name,
+		date: dateOf(properties.date),
+		serve: serveOf(properties.serve),
+		buys: buysOf(properties.buy),
+		...readOccasion(body)
+	};
 }
 
 // You made the note on purpose, so it is active from the start. The day after is for the dishes

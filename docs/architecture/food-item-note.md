@@ -44,6 +44,7 @@ Each property is optional.
 | Property  | Value                                                           | With no value                                       |
 | --------- | --------------------------------------------------------------- | --------------------------------------------------- |
 | `aliases` | Other names that a recipe can use. One text, or a list.         | A recipe finds the food item only by its name.      |
+| `different-from` | Names of staples that are a different food, so the question ["Same food?"](match.md) does not come again. | The plugin can ask one time. |
 | `staple`  | How often you buy it: `often`, `sometimes`, `seldom`.           | The food item is not a [staple](staples.md).        |
 | `bought`  | The purchase date, as year-month-day.                           | The food item has no purchase date.                 |
 | `suggest` | `never`: the food item is never a [suggestion](suggestions.md). | The food item is a suggestion when it needs a look. |
@@ -91,7 +92,7 @@ A brand with no name and a verdict is `- · avoid`, with its photo on the line b
 
 ## What the plugin changes
 
-The plugin writes the table, `staple`, `bought`, `size`, `check`, and the list items of the section "Brands". All other text stays, so you can write your own text in the note.
+The plugin writes the table, `aliases`, `different-from`, `staple`, `bought`, `size`, `check`, and the list items of the section "Brands". All other text stays, so you can write your own text in the note.
 
 The plugin writes the table again with the four columns of this page, in the sequence `Place`, `Left`, `Size`, `Use by`. A column of your own does not stay.
 

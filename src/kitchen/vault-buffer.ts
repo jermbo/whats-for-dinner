@@ -4,6 +4,7 @@
 
 import type { FoodNote, Note } from '../note';
 import { readFoodItem } from '../pantry/food-item';
+import { ownFoods } from '../match/same-food';
 import { readOccasionNote, type Occasion } from '../occasion/occasions';
 import { readPlan, type PlannedMeal } from '../plan/plan-note';
 import { readProperties } from '../read-properties';
@@ -107,7 +108,7 @@ export class VaultBuffer {
 
 		return {
 			notes: [...this.notesByPath.values()],
-			foods: [...this.foodsByPath.values()],
+			foods: ownFoods([...this.foodsByPath.values()]),
 			plan: this.planNow,
 			// A link can go to a different note after a change of the vault, so the paths are new each time.
 			trip: itemsOf(this.tripNow, pathOf),

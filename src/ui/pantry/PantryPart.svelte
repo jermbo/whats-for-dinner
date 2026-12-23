@@ -4,6 +4,7 @@
 	import type { Kitchen } from '../../kitchen-state.svelte';
 	import type { BrandDraft } from '../../kitchen/brand-actions';
 	import { lookUpProduct } from '../../kitchen/product-lookup';
+	import { isWater } from '../../match/state-words';
 	import type { FoodNote } from '../../note';
 	import { fullPackage, nextSize } from '../../pantry/card';
 	import { isOut, withFood } from '../../pantry/empty-row';
@@ -79,7 +80,7 @@
 	// buy it again.
 	const allOut = $derived(
 		kitchen.foods
-			.filter((food) => isOut(food.item))
+			.filter((food) => isOut(food.item) && !isWater(food.item.name))
 			.sort((a, b) => a.item.name.localeCompare(b.item.name))
 	);
 	const soon = $derived(all.filter((row) => isSoon(row, kitchen.today, soonDays)).length);

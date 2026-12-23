@@ -4,7 +4,9 @@
 	import Button from '../parts/Button.svelte';
 	import HiddenName from '../parts/HiddenName.svelte';
 	import AddItem from './AddItem.svelte';
+	import SameFood from './SameFood.svelte';
 	import StageFoot from './StageFoot.svelte';
+	import StapleQuestions from './StapleQuestions.svelte';
 	import SuggestionList from './SuggestionList.svelte';
 
 	type Props = {
@@ -21,6 +23,9 @@
 			? 'nothing to buy'
 			: `${forMeals} ${forMeals === 1 ? 'item' : 'items'} on the list`
 	);
+
+	// A recipe can start the name with a small letter, and the note of the staple keeps the name.
+	const capital = (name: string) => name.charAt(0).toUpperCase() + name.slice(1);
 
 	const uid = $props.id();
 </script>
@@ -40,6 +45,22 @@
 		onadd={(path) => kitchen.shop.addExtra(path)}
 		onaddnew={(name) => kitchen.shop.addNewItem(name)}
 	/>
+
+	<!-- The questions come first: an answer can take a row off the list. -->
+	{#if kitchen.sameFoods.length}
+		<SameFood
+			questions={kitchen.sameFoods}
+			onsame={({ row, staple }) => kitchen.pantry.addOtherName(staple.path, capital(row.name))}
+			ondifferent={({ row, staple }) => kitchen.pantry.setDifferent(row.key, staple.item.name)}
+		/>
+	{/if}
+	{#if kitchen.toAsk.length}
+		<StapleQuestions
+			rows={kitchen.toAsk}
+			onhave={(path) => kitchen.shop.haveIt(path)}
+			onbuy={(path) => kitchen.shop.addExtra(path)}
+		/>
+	{/if}
 
 	<SuggestionList
 		suggestions={kitchen.suggestions}

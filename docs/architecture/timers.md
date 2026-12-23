@@ -54,7 +54,7 @@ The sound, the volume, and the vibration are [settings](settings.md). A device l
 
 ## The screen stays on
 
-A timer is of no use on a dark screen. While Cook Mode is open, the plugin asks the device to keep the screen on. This is a setting too.
+A timer is of no use on a dark screen. While Cook Mode is open, the plugin asks the device to keep the screen on. [Cook Mode](cook-mode.md) tells how. This is a setting too.
 
 ## Further reading
 

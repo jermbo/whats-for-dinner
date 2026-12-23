@@ -1,3 +1,5 @@
+import { withoutState } from './state-words';
+
 // A wikilink in a recipe is the name of its note: "[[Pantry/Rice|rice]]" is "Rice".
 const WIKILINK = /\[\[([^\]|#]+)[^\]]*\]\]/g;
 
@@ -31,11 +33,16 @@ export function splitNote(text: string): { name: string; note: string } {
 	return { name: text.slice(0, mark.index), note: text.slice(mark.index) };
 }
 
-// The name of the food of an ingredient: the note that it links to, or the text before a note.
+// The name of the food of an ingredient: the note that it links to, or the text before a note. The
+// state goes first, because "cold, salted water" has its food after the comma.
 export function foodNameOf(ingredient: string): string {
 	const link = /\[\[([^\]|#]+)[^\]]*\]\]/.exec(ingredient);
-	return link ? (link[1].split('/').pop() ?? '') : splitNote(ingredient).name;
+	if (link) return withoutState(link[1].split('/').pop() ?? '');
+	return withoutState(splitNote(withoutState(ingredient)).name);
 }
+
+// The key of a food: "cold butter" and "Butter" are one food.
+export const foodKey = (name: string) => nameKey(withoutState(name));
 
 // The name as a person reads it: a wikilink shows its text, not its brackets.
 export function showName(name: string): string {

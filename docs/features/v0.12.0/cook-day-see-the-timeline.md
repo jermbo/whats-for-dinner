@@ -12,6 +12,8 @@ status: built
 
 # See the day on a timeline
 
+Version 0.13.0 replaces this story with [Plan a party with no chart](../v0.13.0/connected-meals-no-timeline.md). The timeline is not in the plugin now.
+
 As the [cook](../../personas.md), I want to see all dishes on one axis of hours, so that I see what is done, what overlaps, and what is late.
 
 ## Requirements

@@ -18,7 +18,7 @@ The first time that you open the kitchen in a new vault, [setup](../architecture
 
 You record your food one time, with its place and the size from the label: a full bag of rice in the downstairs pantry, 6 eggs in the outside fridge. From then on, the [pantry](../architecture/pantry.md) keeps the count for each place. You do not look into each cupboard before you plan, and you do not buy rice that is downstairs.
 
-The plugin does not assume that a food is there. Water is a food item too: you record it one time, with an amount such as "tap".
+The plugin does not assume that a food is there. Only water is always there, because it comes from the tap.
 
 Each package is one row, with its own size and its own use-by date, so the half jug and the new jug of milk each keep their date. The pantry shows one line for each food in each place, such as "Beans · 3.2 kg · 8 packages", with one bar that has a part for each package, in all places. Each package has a [level](../architecture/level.md), such as 1/4, or a count, such as 4 of 12 eggs. When one package is left and it is nearly empty, the bar is amber, so you see what gets low before it is out. To correct a package, you open the [card](../architecture/card.md) of the line and drag the package to what you see: a quarter of a jug, or 4 eggs. One tap adds a carton. Once a week, the [audit](../architecture/audit.md) walks each place with you, and the food that a meal could not count comes first.
 
@@ -30,13 +30,21 @@ In the store, you ask "do I have this?". You type a name, a brand, or a differen
 
 ## The recipes that use your food come first
 
-The [recipe list](../architecture/recipes.md) sorts by your pantry, not by name. Each recipe shows how much of it you have: "7 of 9 in the pantry". A spoon of sugar counts against the grams in the bag. A line that the plugin cannot count, such as 1 onion against 500 g, shows "Check", so you look at the shelf. Food that spoils soon moves its recipes up, so you use the spinach before it is waste.
+The [recipe list](../architecture/recipes.md) starts with your [fresh food](../architecture/fresh-food.md): the beef, the spinach, and the milk that go bad soon. Each one has a bar that shows how much of it your week uses. Add the tacos, and the bar of the beef fills: "450 of 454 g". So you see on Sunday what you save, and what still needs a meal. A tap on the spinach shows each recipe that uses it.
+
+Food past its date gets a question: "Still good?". "Still good" gives it 3 more days, and "Gone" takes it out of the pantry. The plugin plans no meal for old milk until you say that it is good.
+
+"Fill my week" does it with one tap. It adds the few meals that use the most of that food, and you take out what you do not want.
+
+Below it, the recipes are in groups by what you can do: "Uses the most fresh food", "Cook now", "Get 1 or 2 things", and "Needs a real shop". Each recipe has its name and one fact, such as "Get parmesan" or "Check salt". The amount counts: a recipe that uses a full pack of beef comes before a recipe that uses a spoon of butter.
 
 On a wide screen, the recipe cards flow down in columns, so an open recipe leaves no empty space next to it. A tap opens a recipe as a dark card that spreads from your finger and moves to the top of the screen. It shows what you lack first: the food that you have none of, then what is low, then what to check, and the food that you have as small chips. You find a recipe by its name or by an ingredient. A filter shows only the recipes that you can cook now, or the recipes of one type, such as dinner.
 
 ## The week has a plan before it starts
 
-At a calm moment, you choose the meals of the [week](../architecture/plan.md). "Add a meal" opens your recipes, with the ones that use up your pantry first. The week is one list of options, with no groups to fill: you start with the dinners, and you add breakfasts, lunches, and snacks if you want them. A meal is a main dish with its sides, such as beef tacos with honey glazed carrots and a salad. A side is a recipe, or only a name.
+At a calm moment, you choose the meals of the [week](../architecture/plan.md). "Add a meal" opens your recipes, with the ones that use up your pantry first. The week is one list of options, with no groups to fill: you start with the dinners, and you add breakfasts, lunches, and snacks if you want them. A meal is a main dish with its sides, such as beef tacos with honey glazed carrots and a salad. A side is a recipe, or only a name. The next time that you plan the tacos, the sides that you cooked with them are one tap away.
+
+Some recipes need a different recipe. A gravy needs turkey stock, and you have a recipe for it. The plugin finds it, plans to [make it](../architecture/made-food.md), and puts the turkey bones on the list. "Buy it" changes that with one tap.
 
 ## The day starts with a look at the meals
 
@@ -52,13 +60,15 @@ You write the preparation in the recipe note, as a callout of the type "prep". A
 
 For Thanksgiving or a birthday, you cook many dishes, and other people bring some of them. The kitchen has a fifth part, Occasions, with each [occasion](../architecture/occasion.md): the next one first, with how many people come and what is still open, and the others below it. "New occasion" starts one with a name and a day, or a copy of last year. Tap an occasion, and one page shows who brings what, the guest list with the size of each party, the menu by course with an empty card for each course that nobody brings yet, your tasks, and what to buy. A tap on a dish opens "Who brings?", with one large button for each guest.
 
-Seven days before the day, the food of your dishes goes on the list, at its scale. Mum buys her own pumpkins, so her pie puts nothing there. On the day, "Cook" opens a dish with its scale at the top, and the pantry loses what you used. Each dish has a check, so you see at a glance what is ready and what is still to come.
+Seven days before the day, the food of your dishes goes on the list, at its scale. Mum buys her own pumpkins, so her pie puts nothing there. On the day, "Cook" opens a dish with its scale at the top, and the pantry loses what you used. You can also cook a dish on a day before. Each dish has a check, so you see at a glance what is ready and what is still to come.
 
-On the day, you give the occasion a serve time, and each dish a time. The plugin counts back and tells you when to start each dish. "Cook day" is the screen of the day: a place card with the name, "Serve in 3h 12m", and "2 of 6 done", then your dishes in the sequence of their starts. You swap between the dishes that you cook, and each one keeps its page and its timers. A dish that must start soon turns amber, and a dish that is late turns tomato. A dish with a running timer shows the time on its chip. The alarm rings at the start of a dish that you did not open. "Timeline" shows the whole day on one axis of hours, also the dishes that are done, with the hour at which you finished each one. "Running late" moves the serve time by 15 minutes. If you leave "Cook day" or restart Obsidian, "Resume cook day" brings you back to the same dishes, pages, and timers.
+On the day, you give the occasion a serve time, and each dish a time. The plugin counts back and tells you when to start each dish. "Cook day" is the screen of the day: a place card with the name, "Serve in 3h 12m", and "2 of 6 done", then your dishes in the sequence of their starts. You swap between the dishes that you cook, and each one keeps its page and its timers. A dish that must start soon turns amber, and a dish that is late turns tomato. A dish with a running timer shows the time on its chip. The alarm rings at the start of a dish that you did not open. "Running late" moves the serve time by 15 minutes. If you leave "Cook day" or restart Obsidian, "Resume cook day" brings you back to the same dishes, pages, and timers.
 
 ## The shopping list has only the missing items
 
 The [list](../architecture/shopping.md) is the plan minus the pantry. If two meals need onions, the list has one row with the total. In the store, the list is in bins, as the Pantry. One tap ticks an item: its name flies to the cart at the top right, and the row leaves. A wrong tap costs nothing: "Undo" is under your thumb for a few seconds, and later a tap on the item in the cart puts it back.
+
+Water is never on the list. "Cold butter" is butter, and for a name such as "kosher salt", the plugin asks one time if it is your salt. For food that you seldom buy, such as salt and sugar, a short question comes before the trip: "Do you have these?".
 
 Some food you want always, plan or no plan: bread, eggs, salt. You label such food as a [staple](../architecture/staples.md), and you tell how often you buy it. The plugin then suggests it when it needs a look: it is low, its date is near, or its time is over. One tap puts it on the list, and one tap skips it. Food that a meal needs gets a suggestion too, when the pantry has it [past its date](../architecture/past-its-date.md).
 
@@ -75,6 +85,10 @@ The note of the trip becomes its [receipt](../architecture/receipt.md): what you
 ## Cook Mode shows one step at a time
 
 Before the first step, [Cook Mode](../architecture/cook-mode.md) lists what to get out, in the groups of the recipe, such as "Dry" and "Wet". When a line such as "pasta" fits two food items, it selects the one to use first, and you only check it. Then it shows one step in large type, with the ingredients of that step, and the best photo of that step from an earlier meal. A camera button keeps a new one. The buttons are large, because your hands are dirty. The screen stays on, and a step with a time has its timer. When the time is up, the alarm rings until you tap "OK", or for one minute. When you finish, the plugin takes the food out of the pantry. You can add a photo, a rating, and a note for the next time.
+
+## A full meal cooks on one screen
+
+Tacos, beans, and rice are on the stove at the same time. "Cook" on such a meal opens [all its dishes](../architecture/cook-a-meal.md), and you go from one to the other. Each dish keeps its page and its timers. When a dish is done, one tap takes its food out of the pantry. The last page shows all of it, so you can put a food back. A recipe note with a turkey, a stock, and a gravy gives three dishes in the same way.
 
 ## The settings fit the plugin to your vault
 

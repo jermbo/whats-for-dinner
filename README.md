@@ -20,7 +20,7 @@ I got tired of letting a bad day at work decide what I ate. So I built something
 
 It lives in Obsidian, next to the recipes I already had. Here's what changes.
 
-**On Sunday, you plan in peace.** You pick the week's meals from what's already in your pantry. Every recipe tells you how close you are, like "7 of 9 in the pantry", and the ones that use food about to turn float to the top.
+**On Sunday, you plan in peace.** You pick the week's meals from what's already in your pantry. Every recipe tells you what's missing, like "Get parmesan", and the ones that use food about to turn float to the top.
 
 **On Wednesday, you have a backup.** Forgot the chicken? Meals aren't pinned to days, so you pick another one from the week. The black bean soup is ready to go, and everything for it is on the shelf. Takeout isn't the easy choice anymore. Dinner is.
 

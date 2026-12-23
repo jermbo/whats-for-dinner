@@ -1,6 +1,8 @@
 import type { App, TFile } from 'obsidian';
 import type { FoodNote } from '../note';
 import { notePathIn } from '../note-path';
+import { isOut } from '../pantry/empty-row';
+import { makeStock } from '../pantry/food-item';
 import type { StapleLabel } from '../pantry/staple';
 import type { Stock } from '../pantry/types';
 import { stocksOf, type CartItem, type Facts } from '../shop/facts';
@@ -172,6 +174,17 @@ async function addExtra(host: ShopActionsHost, path: string) {
 
 async function addNewItem(host: ShopActionsHost, name: string) {
 	await addExtra(host, notePathIn(host.where.items, name));
+}
+
+// You looked, and the food is there. The question is over for this trip. A food item with no row gets
+// one, because the pantry was wrong. You do not weigh the salt, so the row has a word and no number.
+const SOME = 'some';
+
+async function haveIt(host: ShopActionsHost, path: string) {
+	const food = host.foods.find((one) => one.path === path);
+	if (food && isOut(food.item)) await host.addStockTo(path, makeStock(host.newPlace, SOME, ''));
+	host.setSkipped([...host.skipped, path]);
+	await host.save();
 }
 
 async function removeExtra(host: ShopActionsHost, key: string) {
@@ -363,6 +376,7 @@ export function shopActions(host: ShopActionsHost) {
 		},
 		skip: (path: string) => skipped([...host.skipped, path]),
 		unskip: (path: string) => skipped(host.skipped.filter((other) => other !== path)),
+		haveIt: (path: string) => tried('The pantry did not change', () => haveIt(host, path)),
 		neverAsk: (path: string) =>
 			tried('The staple did not change', () => host.setStaple(path, 'never')),
 		startPutAway: () => tried(receiptChanged, () => startPutAway(host)),

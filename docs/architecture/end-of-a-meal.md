@@ -2,6 +2,7 @@
 title: End of a meal
 summary: "What the last page of Cook Mode writes: the food that goes out of the pantry, the rating, and the record in the recipe note."
 parent: cook-mode.md
+updated: 2026-12-23
 ---
 
 [Wiki](../README.md) / [Cook Mode](cook-mode.md) / End of a meal
@@ -12,11 +13,13 @@ A pantry that is correct on Sunday is wrong on Monday, after one meal. Nobody co
 
 ## You confirm, and the plugin counts
 
-The last page lists each ingredient that the plugin can count, with its amount and a check box. An ingredient is counted when it has an amount and the pantry has the food in a unit that compares. The others are in one line, "Not counted".
+The last page lists each ingredient that the plugin can count, with its amount and a check box. An ingredient is counted when it has an amount and the pantry has the food in a unit that compares. The others are in one line, "Not counted". Water is not there.
 
 You take the mark off an ingredient that you did not use. Two food items can have the name of the ingredient, such as elbow pasta and shell pasta for "pasta". Then the page shows the one that [Get out](cook-mode.md) selected, and it takes the food out of that one. It does not ask again.
 
 The page uses the pantry as it was when the page opened.
+
+A meal with more than one dish has a page for each dish and one for the meal. The food of a dish leaves when that dish is done, as [Cook a meal](cook-a-meal.md) tells. The rules below are the same.
 
 ## Food goes out of the pantry
 
@@ -49,6 +52,14 @@ You can give a rating of 1 to 5 stars, a note for the next time, and a photo. Th
   ![[Chicken curry 2026-10-11.jpg]]
 ```
 
+A record also names the sides of the meal, after the stars. The [plan](plan.md) shows them as chips the next time:
+
+```markdown
+- 2026-12-23 · ★★★★☆ · sides: [[Recipes/Refried beans|Refried beans]], Salad · Less salt
+```
+
+In a meal with a few dishes, each recipe that you cooked gets a record with its stars. The note, the photo, and the sides go to the main dish. A side that you did not cook is not in the record. When you did not cook the main dish, the note and the photo go to the first recipe that you cooked.
+
 Each meal adds one line below the heading "Cooked", at the end of the note. The rating of the recipe is the stars of the newest line that has stars. The recipe list sorts by it. The plugin does not write a property, so the note stays a correct RecipeMD recipe.
 
 A photo from a phone is 2 to 15 MB, and Obsidian Sync takes a file of 5 MB or less on the Standard plan. So the plugin draws the photo again as a JPEG with the quality 100%, with the longest side 1600 pixels or less. That is sharp on a phone, also full screen, and it is about 1 MB. A smaller photo keeps its size. The GPS location of the photo does not stay.
@@ -57,7 +68,7 @@ The photo goes into the folder `Photos` of the recipes folder, with a name that 
 
 ## The plan and the next time
 
-If the recipe is the main dish of a meal of the plan, the meal leaves the [plan note](plan-note.md): its task and its sides go out. A side that you cook alone does not change the plan note.
+If the recipe is the main dish of a meal of the plan, the meal leaves the [plan note](plan-note.md): its task and all lines below it go out.
 
 A dish that you cook from an occasion gets its mark in the [occasion note](occasion-note.md), and the plan note does not change, also when the same recipe is a meal of the week.
 

@@ -10,3 +10,17 @@
 	clip-path: inset(50%);
 	white-space: nowrap;
 }
+
+/*
+ * The silent video that keeps the screen on. A phone counts only a video that is large and in view,
+ * so it covers the screen, and you cannot see it or touch it. It is a child of the page, because it
+ * must stay when a screen of the plugin changes.
+ */
+.wfd-silent-video {
+	position: fixed;
+	inset: 0;
+	inline-size: 100%;
+	block-size: 100%;
+	opacity: 0;
+	pointer-events: none;
+}

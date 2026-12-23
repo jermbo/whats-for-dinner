@@ -39,20 +39,18 @@ The date of today is in the lines as "today". In the note, it is year-month-day.
 ## C. Sides
 
 - [ ] On Beef tacos, tap "+ Side". A field opens. With no text, the first recipes are Honey glazed carrots and Mashed potatoes. (3, AC 2)
-- [ ] Type "carr". The field shows Honey glazed carrots. Tap it. The card shows Honey glazed carrots below its name, with its count, and the field closes. (3, AC 1 and 3)
+- [ ] Type "carr". The field shows Honey glazed carrots. Tap it. The card shows Honey glazed carrots below its name, with its count, and the field stays open. (3, AC 1 and 3)
 - [ ] `Meal plan.md` has `	- [[Recipes/Honey glazed carrots|Honey glazed carrots]]` on the line below Beef tacos. (3, AC 3 a)
-- [ ] Tap "+ Side" again. Type "Salad". Tap `Add "Salad"`. The card shows "Salad" with no count. The note has `	- Salad` below the carrots. (3, AC 4)
+- [ ] Type "Salad". Tap `Add "Salad"`. The card shows "Salad" with no count. The note has `	- Salad` below the carrots. (3, AC 4)
 - [ ] The field does not offer Beef tacos or Honey glazed carrots again.
-- [ ] Honey glazed carrots has "Cook". Salad has no "Cook". (3, AC 7)
-- [ ] Tap "Cook" on Honey glazed carrots. Cook Mode opens Honey glazed carrots. Close it with no finish. (3, AC 7)
+- [ ] Tap "Done". The field closes. No side has "Cook": version 0.13.0 cooks the full meal.
 - [ ] Go to Shop. The list has the food of the carrots that the pantry does not have, and each such row names Beef tacos. (3, AC 6)
 - [ ] Back in Plan, tap "Remove" on Salad. The card has only the carrots. The line of Beef tacos in the note did not change. (3, AC 5)
 - [ ] Add `Mum comes on Friday.` at the end of `Meal plan.md`. Add a side to the last meal. `Mum comes on Friday.` is still in the note, below the side. (3, AC 8)
 
 ## D. A cooked meal leaves
 
-- [ ] Tap "Cook" on Honey glazed carrots, and finish Cook Mode. The plan note did not change. (4, AC 2)
-- [ ] Beef tacos has the flag. Tap "Cook →" on Beef tacos, and finish Cook Mode. Beef tacos and its carrots are gone from the Plan and from the note. (4, AC 1)
+- [ ] Beef tacos has the flag. Tap "Cook →" on Beef tacos, cook each dish, and tap "Finish". Beef tacos and its carrots are gone from the Plan and from the note. (4, AC 1)
 - [ ] `Recipes/Beef tacos.md` has one new line below "Cooked". (4, AC 1 c)
 - [ ] `Mum comes on Friday.` is still in the note. (4, AC 6)
 - [ ] Go to Shop. The list has no row for Beef tacos. (4, AC 3)

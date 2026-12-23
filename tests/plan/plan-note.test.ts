@@ -4,9 +4,11 @@ import {
 	addSide,
 	changeMeal,
 	flagMeal,
+	markDish,
 	readPlan,
 	removeMeal,
-	removeSide
+	removeSide,
+	setFood
 } from '../../src/plan/plan-note';
 
 const MEALS = `- [ ] [[Recipes/Banana oat muffins|Banana oat muffins]]
@@ -91,8 +93,8 @@ describe('the sides of a meal', () => {
 	it('the beef tacos have 2 sides: the recipe Honey glazed carrots, and "Salad" with no recipe', () => {
 		const tacos = readPlan(WITH_SIDES).find((meal) => meal.path === TACOS);
 		expect(tacos?.sides).toEqual([
-			{ path: CARROTS, name: 'Honey glazed carrots' },
-			{ path: null, name: 'Salad' }
+			{ path: CARROTS, name: 'Honey glazed carrots', done: [] },
+			{ path: null, name: 'Salad', done: [] }
 		]);
 	});
 
@@ -120,7 +122,7 @@ describe('the sides of a meal', () => {
 	it('the beef tacos with the first side removed have only "Salad", and the task does not change', () => {
 		const text = removeSide(WITH_SIDES, TACOS, 0);
 		expect(readPlan(text).find((meal) => meal.path === TACOS)?.sides).toEqual([
-			{ path: null, name: 'Salad' }
+			{ path: null, name: 'Salad', done: [] }
 		]);
 		expect(text).toContain('- [ ] [[Recipes/Beef tacos|Beef tacos]] · 2026-10-24\n\t- Salad\n');
 	});
@@ -173,5 +175,41 @@ describe('the flag for tonight', () => {
 	it('the beef tacos flagged keep their 2 sides', () => {
 		const text = flagMeal(WITH_SIDES, TACOS, '2026-10-21');
 		expect(readPlan(text).find((meal) => meal.path === TACOS)?.sides).toHaveLength(2);
+	});
+});
+
+describe('the dishes that you cooked, and the food that you make', () => {
+	const mealOf = (text: string, path: string) => readPlan(text).find((meal) => meal.path === path);
+	const STOCK = { path: 'Recipes/Turkey stock.md', name: 'Turkey stock' };
+
+	it('the cooked carrots have "cooked" in their line, and the second mark takes it away', () => {
+		const dish = { role: 'side', path: CARROTS, name: 'Honey glazed carrots', section: null } as const;
+		const cooked = markDish(WITH_SIDES, TACOS, dish, true);
+		expect(cooked).toContain('[[Recipes/Honey glazed carrots|Honey glazed carrots]] · cooked\n');
+		expect(mealOf(cooked, TACOS)?.sides[0].done).toBe('all');
+		expect(markDish(cooked, TACOS, dish, false)).toBe(WITH_SIDES);
+	});
+
+	it('the cooked beef tacos keep their day', () => {
+		const dish = { role: 'main', path: TACOS, name: 'Beef tacos', section: null } as const;
+		const meal = mealOf(markDish(WITH_SIDES, TACOS, dish, true), TACOS);
+		expect([meal?.day, meal?.done, meal?.cooked]).toEqual(['2026-10-24', 'all', false]);
+	});
+
+	it('the sections "Stock" and "Gravy" of one note are "cooked: Stock, Gravy"', () => {
+		const dish = (section: string) =>
+			({ role: 'main', path: PANCAKES, name: section, section }) as const;
+		const stock = markDish(MEALS, PANCAKES, dish('Stock'), true);
+		const both = markDish(stock, PANCAKES, dish('Gravy'), true);
+		expect(both).toContain('[[Recipes/Pancakes|Pancakes]] · cooked: Stock, Gravy\n');
+		expect(mealOf(markDish(both, PANCAKES, dish('Stock'), false), PANCAKES)?.done).toEqual(['Gravy']);
+	});
+
+	it('the stock that you buy is a line "buy:", and "Make it" changes the same line', () => {
+		const bought = setFood(MEALS, PANCAKES, { ...STOCK, buy: true, done: [] });
+		expect(bought).toContain('\t- buy: [[Recipes/Turkey stock|Turkey stock]]\n');
+		expect(mealOf(bought, PANCAKES)?.sides).toEqual([]);
+		const made = setFood(bought, PANCAKES, { ...STOCK, buy: false, done: [] });
+		expect(mealOf(made, PANCAKES)?.foods).toEqual([{ ...STOCK, buy: false, done: [] }]);
 	});
 });

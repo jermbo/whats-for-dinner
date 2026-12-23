@@ -41,7 +41,9 @@ async function finishCooking(
 			: null;
 		const { rating, note } = result;
 		const hasInstructions = entry.recipe.instructions !== null;
-		const record = { date: host.today, rating, note, photo };
+		// A meal with one recipe can have a side with only a name, such as "Salad".
+		const meal = dish ? undefined : host.meals.find((one) => one.path === path);
+		const record = { date: host.today, rating, note, photo, sides: meal?.sides ?? [] };
 		await host.app.vault.process(file, (text) => addRecord(text, hasInstructions, record));
 	}
 

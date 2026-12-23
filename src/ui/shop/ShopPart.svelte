@@ -11,7 +11,7 @@
 	import PutAway from './PutAway.svelte';
 	import { ShopMoves } from './shop-moves.svelte';
 	import ShopStage from './ShopStage.svelte';
-	import { stageWithWork, type Stage } from './stage';
+	import { extrasToDo, stageWithWork, type Stage } from './stage';
 	import StageStrip from './StageStrip.svelte';
 	import TripHead from './TripHead.svelte';
 
@@ -35,7 +35,7 @@
 	$effect(() => moves.settle());
 
 	const counts = $derived({
-		extras: kitchen.suggestions.length,
+		extras: extrasToDo(kitchen),
 		shop: moves.toGet,
 		away: moves.inCart
 	});

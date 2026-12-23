@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { indexFoods, matchRecipe } from '../../src/match/match';
 import type { FoodNote } from '../../src/note';
 import { readFoodItem } from '../../src/pantry/food-item';
-import type { Meal } from '../../src/plan/types';
+import { mealOf, type Meal } from '../../src/plan/types';
 import { readRecipe } from '../../src/recipemd/parse';
 import { calculatedList, mealNeeds } from '../../src/shop/calculated-list';
 
@@ -37,20 +37,14 @@ const SPINACH = food('Spinach', ['| Fridge | 1/2 | 284 g | 2026-10-21 |']);
 function omelette(pantry: FoodNote[], cooked = false): Meal {
 	const result = readRecipe(OMELETTE);
 	if (!result.ok) throw new Error(result.reason);
-	const match = matchRecipe(result.recipe, indexFoods(pantry), '2026-10-20', 5);
+	const match = matchRecipe(result.recipe, indexFoods(pantry));
 	const path = 'Recipes/Spinach omelette.md';
-	return {
-		path,
-		cooked,
-		day: null,
-		prepDone: false,
-		sides: [],
-		entry: { path, recipe: result.recipe, rating: null, match, prep: null, photo: null }
-	};
+	const entry = { path, recipe: result.recipe, rating: null, match, fresh: [], prep: null, photo: null };
+	return { ...mealOf(entry), cooked };
 }
 
 function listOf(meals: Meal[], today = '2026-10-20') {
-	return calculatedList(mealNeeds(meals, 'Larder/Pantry'), today);
+	return calculatedList(mealNeeds(meals, { recipes: [], pantryFolder: 'Larder/Pantry' }), today);
 }
 
 const rowOf = (rows: { name: string; amount: string }[], name: string) =>
@@ -80,11 +74,31 @@ describe('the rows of the shopping list', () => {
 			...side,
 			path: 'Recipes/Beef tacos.md',
 			entry: null,
-			sides: [{ path: side.path, name: 'Spinach omelette', entry: side.entry }]
+			sides: [{ path: side.path, name: 'Spinach omelette', done: [], entry: side.entry }]
 		};
 		const { missing } = listOf([tacos]);
 		expect(rowOf(missing, 'Eggs')?.amount).toBe('3');
 		expect(missing.find((row) => row.name === 'Eggs')?.recipes).toEqual(['Beef tacos']);
+	});
+
+	it('salt is a staple that you seldom buy, so it is a question and not a row', () => {
+		const salt = food('Salt', []);
+		salt.item.staple = 'seldom';
+		const { missing, asked } = listOf([omelette([EGGS, SPINACH, salt])]);
+		expect(rowOf(missing, 'Salt')).toBeUndefined();
+		expect(asked.map((row) => row.name)).toEqual(['Salt']);
+	});
+
+	it('the side spinach omelette that is cooked gives no row of the eggs', () => {
+		const side = omelette([NO_EGGS, SPINACH]);
+		const name = 'Spinach omelette';
+		const tacos: Meal = {
+			...side,
+			path: 'Recipes/Beef tacos.md',
+			entry: null,
+			sides: [{ path: side.path, name, done: 'all', entry: side.entry }]
+		};
+		expect(rowOf(listOf([tacos]).missing, 'Eggs')).toBeUndefined();
 	});
 
 	it('the cooked spinach omelette with no eggs in the pantry gives no row of the eggs', () => {

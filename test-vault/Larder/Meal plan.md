@@ -1,1 +1,6 @@
 - [ ] [[Recipes/Black bean soup|Black bean soup]]
+- [ ] [[Recipes/Beef tacos|Beef tacos]]
+- [ ] [[Recipes/Spinach omelette|Spinach omelette]]
+- [ ] [[Recipes/Banana oat muffins|Banana oat muffins]]
+- [ ] [[Recipes/Overnight oats|Overnight oats]]
+- [ ] [[Recipes/Super Test Recipe|Super Test Recipe]]

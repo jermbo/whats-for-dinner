@@ -35,7 +35,6 @@ Go to: Recipes.
 ## D. Open a recipe
 
 - [ ] Tap the name of Chicken noodle soup near its left edge. The ink spreads from that point, and the name is larger. The other cards step back: they get lighter. (4, AC 1)
-- [ ] The meter has 9 pieces: 5 dark, 1 grey, 1 amber, 2 dashed. The count of the head runs from 0 to 6 with the pieces. (5, AC 1 and 2)
 - [ ] "To get or check · 4" has celery "None", elbow pasta "None", chicken broth "Low", and carrots "Check", in this sequence. Each sticker presses on after its row. (5, AC 1 a)
 - [ ] "In the pantry · 5" has the chips chicken thighs 450 g, onion 1, olive oil 1 tbsp, salt, and black pepper. (5, AC 1 b)
 - [ ] The stickers press on one after the other: "None" of celery first, "Check" of carrots last. (5, AC 3)

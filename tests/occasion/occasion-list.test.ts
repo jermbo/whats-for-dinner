@@ -7,7 +7,7 @@ import { listedDishes, scaleMatches, yourDishes } from '../../src/occasion/occas
 import type { Occasion } from '../../src/occasion/occasions';
 import { withFood } from '../../src/pantry/empty-row';
 import { readFoodItem } from '../../src/pantry/food-item';
-import type { Meal } from '../../src/plan/types';
+import { mealOf, type Meal } from '../../src/plan/types';
 import { readRecipe } from '../../src/recipemd/parse';
 import type { RecipeEntry } from '../../src/recipes/types';
 import { calculatedList, mealNeeds } from '../../src/shop/calculated-list';
@@ -57,8 +57,8 @@ const PANTRY = [APPLES, CARROTS];
 function entryOf(text: string, path: string): RecipeEntry {
 	const result = readRecipe(text);
 	if (!result.ok) throw new Error(result.reason);
-	const match = matchRecipe(result.recipe, indexFoods(PANTRY), '2026-10-31', 5);
-	return { path, recipe: result.recipe, rating: null, match, prep: null, photo: null };
+	const match = matchRecipe(result.recipe, indexFoods(PANTRY));
+	return { path, recipe: result.recipe, rating: null, match, fresh: [], prep: null, photo: null };
 }
 
 const RECIPES = [
@@ -70,6 +70,8 @@ const thanksgiving = (lines: string, date: string | null = '2026-11-26'): Occasi
 	path: 'Larder/Occasions/Thanksgiving 2026.md',
 	name: 'Thanksgiving 2026',
 	date,
+	serve: null,
+	buys: [],
 	...readOccasion(lines)
 });
 
@@ -79,7 +81,7 @@ const MENU = `- [ ] [[Recipes/Honey glazed carrots|Honey glazed carrots]] · sid
 
 function listOn(today: string, occasion = thanksgiving(MENU), meals: Meal[] = []) {
 	const dishes = listedDishes([occasion], RECIPES, today);
-	return calculatedList(mealNeeds(meals, 'Larder/Pantry', dishes), today).missing;
+	return calculatedList(mealNeeds(meals, { recipes: RECIPES, pantryFolder: 'Larder/Pantry' }, dishes), today).missing;
 }
 
 const rowOf = (rows: { name: string; amount: string; recipes: string[] }[], name: string) =>
@@ -129,9 +131,7 @@ describe('what Thanksgiving 2026 puts on the list', () => {
 	});
 
 	it('the crumble of the week and the crumble of Thanksgiving make one row of 6 apples', () => {
-		const path = 'Recipes/Apple crumble.md';
-		const entry = RECIPES[0];
-		const meal: Meal = { path, cooked: false, day: null, prepDone: false, sides: [], entry };
+		const meal = mealOf(RECIPES[0]);
 		const apples = listOn('2026-11-19', thanksgiving(MENU), [meal]).filter((row) => row.name === 'Apples');
 		expect(apples.map((row) => row.amount)).toEqual(['6']);
 		expect(apples[0].recipes).toEqual(['Apple crumble', 'Thanksgiving 2026']);

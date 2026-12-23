@@ -1,18 +1,16 @@
 <script lang="ts">
-	import { linear } from 'svelte/easing';
-	import { prefersReducedMotion, Tween } from 'svelte/motion';
+	import { prefersReducedMotion } from 'svelte/motion';
 	import { fade } from 'svelte/transition';
 	import { showName } from '../../match/names';
 	import type { Kitchen } from '../../kitchen-state.svelte';
-	import { isReady } from '../../recipes/browse';
+	import { freshFact, getFact } from '../../recipes/row-fact';
 	import type { RecipeEntry } from '../../recipes/types';
-	import Count from '../parts/Count.svelte';
 	import InkCard from '../parts/InkCard.svelte';
-	import Sticker from '../parts/Sticker.svelte';
 	import WeekButton from '../parts/WeekButton.svelte';
 	import { inkLength } from '../ink';
 	import { timeOf } from '../motion';
 	import { scrollToTop } from '../scroll-to-top';
+	import MealSides from '../plan/MealSides.svelte';
 	import RecipeEdit from './RecipeEdit.svelte';
 	import RecipeNeeds from './RecipeNeeds.svelte';
 
@@ -20,6 +18,8 @@
 		kitchen: Kitchen;
 		entry: RecipeEntry;
 		planned: boolean;
+		// The stars show in the list only when the list goes by rating.
+		stars: boolean;
 		open: boolean;
 		// The card closes: its ink goes back and its inside fades, before the inside goes.
 		leaving: boolean;
@@ -30,18 +30,17 @@
 		photo: string | null;
 		ongallery: (event: MouseEvent) => void;
 	};
-	let { kitchen, entry, planned, open, leaving, ontoggle, onweek, oncook, photo, ongallery }: Props =
+	let { kitchen, entry, planned, stars, open, leaving, ontoggle, onweek, oncook, photo, ongallery }: Props =
 		$props();
 
 	const uid = $props.id();
-	const { recipe, match } = $derived(entry);
+	const { recipe } = $derived(entry);
+	const meal = $derived(kitchen.meals.find((one) => one.path === entry.path));
 	const instant = $derived(prefersReducedMotion.current);
 	const duration = $derived(instant ? 0 : 200);
 	let card = $state<HTMLElement>();
 
-	// The meter starts as the ink covers the card, as a bin of the pantry comes after the bin
-	// above it. One piece of the meter is one step of the count.
-	const start = $derived(card ? inkLength(card) / 4 : 0);
+	// The stickers of the open card come one after the other.
 	const step = $derived(card ? timeOf(card, 'press') / 2 : 0);
 
 	// "Dinner · chicken · one pot · 4 servings"
@@ -50,18 +49,10 @@
 		return text.charAt(0).toUpperCase() + text.slice(1);
 	});
 
-	// The count of the head runs up from 0 with the meter when the card opens.
-	const count = new Tween(0, { duration: 0 });
-	$effect(() => {
-		const have = match.inPantry;
-		if (!open || instant) return void count.set(have, { duration: 0 });
-		count.set(0, { duration: 0 });
-		const timer = setTimeout(
-			() => count.set(have, { duration: have * step, easing: linear }),
-			start
-		);
-		return () => clearTimeout(timer);
-	});
+	// The list tells one fact. The open card has the food that you must get in its rows, so its head
+	// has the tags and the servings.
+	const fresh = $derived(freshFact(entry));
+	const fact = $derived(open ? line : getFact(entry));
 
 	// The card moves to the top of the screen as it opens.
 	$effect(() => {
@@ -110,30 +101,17 @@
 				onclick={ontoggle}
 			>
 				<span class="wfd-recipe__name wfd-display">{showName(recipe.title)}</span>
-				<span class="wfd-recipe__line">{line}</span>
-				{#if match.useSoon.length || isReady(entry) || entry.prep || entry.rating}
-					<span class="wfd-recipe__flags">
-						{#if match.useSoon.length}
-							<Sticker label="Uses {match.useSoon.join(' · ')}" kind="tomato" />
-						{/if}
-						{#if isReady(entry)}
-							<Sticker label="Ready" kind="olive" />
-						{/if}
-						{#if entry.prep}
-							<Sticker label="Prep" kind="dashed" />
-						{/if}
-						{#if entry.rating}
-							<span class="wfd-recipe__stars" aria-label="Rating: {entry.rating} of 5">
-								{'★'.repeat(entry.rating)}<span class="wfd-recipe__no-star"
-									>{'★'.repeat(5 - entry.rating)}</span
-								>
-							</span>
-						{/if}
+				{#if fresh}<span class="wfd-recipe__line wfd-recipe__line--fresh">{fresh}</span>{/if}
+				{#if fact}<span class="wfd-recipe__line">{fact}</span>{/if}
+				{#if entry.rating && (stars || open)}
+					<span class="wfd-recipe__stars" aria-label="Rating: {entry.rating} of 5">
+						{'★'.repeat(entry.rating)}<span class="wfd-recipe__no-star"
+							>{'★'.repeat(5 - entry.rating)}</span
+						>
 					</span>
 				{/if}
 			</button>
 
-			<Count have={Math.round(count.current)} of={match.ingredients.length} />
 			<WeekButton name={showName(recipe.title)} {planned} onclick={onweek} />
 		</div>
 
@@ -149,13 +127,14 @@
 				{:else}
 					<RecipeNeeds
 						{entry}
-						{start}
 						{step}
 						{oncook}
 						onedit={edit}
 						onnote={() => kitchen.open(entry.path)}
 						onclose={ontoggle}
-					/>
+					>
+						{#if meal}<MealSides {kitchen} {meal} />{/if}
+					</RecipeNeeds>
 				{/if}
 			</div>
 		{/if}
@@ -165,14 +144,14 @@
 <style>
 	.wfd-recipe__top {
 		display: grid;
-		grid-template-columns: 1fr auto auto;
+		grid-template-columns: minmax(0, 1fr) auto;
 		gap: var(--wfd-space-stack);
 		align-items: center;
 		padding: var(--wfd-space-inset);
 	}
 
 	.wfd-recipe__top--photo {
-		grid-template-columns: auto 1fr auto auto;
+		grid-template-columns: auto minmax(0, 1fr) auto;
 	}
 
 	/* The photo of the newest meal: a small square, so that the list stays compact. */
@@ -208,7 +187,8 @@
 	button.wfd-recipe__main {
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
-		gap: var(--wfd-space-group);
+		gap: var(--wfd-space-tight);
+		align-content: center;
 		align-items: start;
 		justify-content: stretch;
 		justify-items: start;
@@ -247,13 +227,13 @@
 		font-size: var(--wfd-font-size-small);
 		font-weight: 500;
 		line-height: var(--wfd-line-height-text);
+		overflow-wrap: anywhere;
 	}
 
-	.wfd-recipe__flags {
-		display: flex;
-		flex-wrap: wrap;
-		gap: var(--wfd-space-group) var(--wfd-space-stack);
-		align-items: center;
+	/* The food to use first is the one fact in colour. On the ink of an open card, it is ink too. */
+	.wfd-recipe:not(.wfd-recipe--open) .wfd-recipe__line--fresh {
+		color: var(--wfd-color-danger);
+		font-weight: 600;
 	}
 
 	.wfd-recipe__stars {
@@ -273,5 +253,4 @@
 	.wfd-recipe__body--leaving {
 		opacity: 0;
 	}
-
 </style>

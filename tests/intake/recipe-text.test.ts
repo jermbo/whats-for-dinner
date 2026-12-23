@@ -64,6 +64,13 @@ describe('the recipe note that intake saves', () => {
 		expect(recipe.ingredients[0].name).toBe('[[Larder/Pantry/Eggs|eggs]]');
 	});
 
+	it('the step "Gravy:" is a heading, and the numbers start again below it', () => {
+		const steps = ['Roast the turkey.', 'Gravy:', 'Melt the butter.'].map((text) => ({ text, photos: [] }));
+		expect(recipeOf(recipeText({ ...OMELETTE, steps })).instructions).toBe(
+			'1. Roast the turkey.\n\n## Gravy\n\n1. Melt the butter.'
+		);
+	});
+
 	it('the spinach omelette reads back with the same 4 steps', () => {
 		expect(recipe.instructions).toBe(STEPS.map((step, at) => `${at + 1}. ${step}`).join('\n'));
 	});

@@ -71,6 +71,12 @@ The wiki and the screens of the plugin use one word for one thing. Two words for
 | Dish        | One part of a meal, or one food of an occasion: a recipe, or only a name, such as "Salad".                |
 | Main dish   | The first dish of a meal: a recipe. The card of the meal has its name.                                    |
 | Side        | A dish that goes with a main dish, such as mashed potatoes. "Side" is also the type of a recipe with the tag "side".                  |
+| Fresh food  | The packages with a use-by date that is today or soon. The board at the top of the Recipes part shows [how much of it](architecture/fresh-food.md) the week uses. |
+| Old food    | The packages past their use-by date. The Recipes part asks ["Still good?"](architecture/fresh-food.md#old-food-gets-a-question). |
+| Suggested side | A dish that you cooked with a main dish before, such as refried beans for tacos. The [plan](architecture/plan.md) shows it as a chip. It is not a "suggestion", which is food for the list. |
+| Recipe section | A recipe inside a recipe note: a group of ingredients, and the steps below the heading with the same name, such as "Gravy". See [recipe note](architecture/recipe-note.md). |
+| Made food   | Food that a different recipe or a recipe section makes, such as turkey stock for the gravy. See [made food](architecture/made-food.md). |
+| Dish of a meal | One thing that you [cook for a meal](architecture/cook-a-meal.md): the main dish, a side, a recipe section, or made food. |
 | Week        | The meals of the plan: the options that you planned at a calm moment.                                     |
 
 ## The occasion
@@ -89,7 +95,7 @@ The wiki and the screens of the plugin use one word for one thing. Two words for
 | Serve time       | The hour at which the food is on the table: the property `serve` of the [occasion note](architecture/occasion-note.md), such as `"15:00"`. |
 | Dish time        | How long a dish takes, from its start to the table, such as `3h`. With no field, a guess from the times of its steps, shown with "~". |
 | Start time       | The hour at which you start a dish: the serve time minus the dish time, or the field `start 13:30`. |
-| Cook day         | The [screen](architecture/cook-day.md) of the day of an occasion: your dishes by start time, the state of each one, and a timeline of the whole day. |
+| Cook day         | The [screen](architecture/cook-day.md) of the day of an occasion: your dishes by start time, and the state of each one. |
 | Guest            | A person who comes to the occasion, on the guest list of the note. A guest with no job is a visitor.                                            |
 | Party size       | How many people come with one line of the guest list, such as "The Smiths ×4". With no number, it is 1.                                        |
 | Job              | A thing that a person brings: a dish, a course with no dish yet, such as "Dessert", or a thing that is not food, such as "Plates".             |
@@ -144,7 +150,6 @@ The kitchen uses "part", "card", "row", and "line" for its own things. So the lo
 | Paper         | The light circle over the ink of a card that holds a form, such as the edit form of a recipe.                                                   |
 | Step back     | What the other cards do while a card is open: they get lighter.                                                                                 |
 | Pill          | The button of an action that completes a task or goes forward: round ends, the accent colour, and an arrow in a circle when it opens a different screen. |
-| Meter         | The bar of an open recipe, with one piece for each ingredient, in the colour of its state.                                                      |
 | Style guide   | The pages that tell the tokens, the scales, and the pieces, and when to use each one: [look](architecture/look.md) and the pages below it.       |
 
 ## The tests

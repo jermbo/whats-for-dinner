@@ -32,7 +32,7 @@ function endMeal(amount: string, name: string, pantry: FoodNote[]) {
 		groups: [],
 		instructions: null
 	};
-	const { ingredients } = matchRecipe(recipe, indexFoods(pantry), '2026-10-20', 5);
+	const { ingredients } = matchRecipe(recipe, indexFoods(pantry));
 	const count = countMeal(ingredients, []);
 	return { ...count, stocks: stocksAfterMeal(count.counted, count.counted.map(() => true)) };
 }

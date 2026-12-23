@@ -25,6 +25,7 @@ export type OccasionActionsHost = {
 	createNote(path: string, text: string): Promise<void>;
 	makeFolderOf(path: string): Promise<void>;
 	writeOccasion(path: string, change: (text: string) => string): Promise<void>;
+	processFrontMatter(path: string, change: (properties: Record<string, unknown>) => void): Promise<void>;
 	// Moves the note to the trash, as Obsidian does when you delete a note.
 	trash(path: string): Promise<void>;
 };
@@ -37,6 +38,14 @@ async function start(host: OccasionActionsHost, name: string, date: string, from
 	await host.makeFolderOf(path);
 	await host.createNote(path, newOccasionText(date, past));
 	return path;
+}
+
+// The recipe notes whose food you buy for the occasion. With none, the property goes.
+async function setBuys(host: OccasionActionsHost, path: string, buys: string[]) {
+	await host.processFrontMatter(path, (properties) => {
+		if (buys.length) properties.buy = buys.map((one) => `[[${one.replace(/\.md$/, '')}]]`);
+		else delete properties.buy;
+	});
 }
 
 // The dish at its place in the note. Each change starts from the text of the note at that moment.
@@ -64,6 +73,8 @@ export function occasionActions(host: OccasionActionsHost) {
 			change(host, path, (text) => setDishReady(text, index, ready, hourNow())),
 		setTaskDone: (path: string, index: number, done: boolean) =>
 			change(host, path, (text) => setTaskDone(text, index, done)),
+		setBuys: (path: string, buys: string[]) =>
+			tried('The occasion did not change', () => setBuys(host, path, buys)),
 		addTask: (path: string, task: string) => change(host, path, (text) => addTask(text, task)),
 		addGuest: (path: string, name: string) => change(host, path, (text) => addGuest(text, name)),
 		setGuestSize: (path: string, name: string, size: number) =>

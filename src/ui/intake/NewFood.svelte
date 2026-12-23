@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { slide } from 'svelte/transition';
+	import { fade, slide } from 'svelte/transition';
 	import type { FoodNote } from '../../note';
 	import FindField from '../parts/FindField.svelte';
 	import { tokenTime } from '../motion';
@@ -8,11 +8,15 @@
 		// The name of the line, with a capital first letter: "Kosher salt".
 		name: string;
 		foods: FoodNote[];
+		// The staple that this name can be, such as "Salt" for "Kosher salt".
+		staple?: string;
+		// The name is a different name of the staple.
+		onsame: () => void;
 		onpick: (path: string) => void;
 		// A shorter name for the new food, such as "Lemons" for "lemons plus more for garnishing".
 		onname: (name: string) => void;
 	};
-	let { name, foods, onpick, onname }: Props = $props();
+	let { name, foods, staple, onsame, onpick, onname }: Props = $props();
 
 	const duration = $derived(tokenTime('change'));
 	let open = $state(false);
@@ -44,15 +48,27 @@
 <!-- With no tap, "Save" makes a stub. A tap finds a food item that the pantry has already, or
      gives the new food a shorter name. -->
 <div class="wfd-new">
-	<button
-		class="wfd-new__chip"
-		type="button"
-		aria-expanded={open}
-		aria-label="New: {name}. Find a food item instead"
-		onclick={() => (open = !open)}
-	>
-		New: {name}
-	</button>
+	<div class="wfd-new__answers">
+		<button
+			class="wfd-new__chip"
+			type="button"
+			aria-expanded={open}
+			aria-label="New: {name}. Find a food item instead"
+			onclick={() => (open = !open)}
+		>
+			New: {name}
+		</button>
+		{#if staple}
+			<button
+				class="wfd-new__chip wfd-new__chip--same"
+				type="button"
+				in:fade={{ duration }}
+				onclick={onsame}
+			>
+				Same as {staple}
+			</button>
+		{/if}
+	</div>
 	{#if open}
 		<div class="wfd-new__find" transition:slide={{ duration }}>
 			<FindField label="Find a food item" bind:value={find} />
@@ -87,6 +103,12 @@
 		justify-items: start;
 	}
 
+	.wfd-new__answers {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--wfd-space-group);
+	}
+
 	button.wfd-new__chip {
 		block-size: auto;
 		min-block-size: var(--wfd-control-min);
@@ -105,6 +127,10 @@
 			outline: var(--wfd-border) solid var(--wfd-color-focus);
 			outline-offset: var(--wfd-focus-offset);
 		}
+	}
+
+	button.wfd-new__chip--same {
+		border-style: solid;
 	}
 
 	.wfd-new__find {

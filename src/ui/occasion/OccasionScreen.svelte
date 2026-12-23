@@ -7,7 +7,7 @@
 	import { comingOf, guestsOf, jobsOf } from '../../occasion/guests';
 	import { showName } from '../../match/names';
 	import { courseOptions, menuDishes, personOf } from '../../occasion/menu';
-	import { isOnTheList } from '../../occasion/occasion-list';
+	import { foodsToMake, isOnTheList, type FoodToMake } from '../../occasion/occasion-list';
 	import { OPEN } from '../../occasion/occasion-note';
 	import type { Occasion } from '../../occasion/occasions';
 	import { typeOf } from '../../recipes/browse';
@@ -16,6 +16,7 @@
 	import Button from '../parts/Button.svelte';
 	import Chip from '../parts/Chip.svelte';
 	import GroupHead from '../parts/GroupHead.svelte';
+	import AlsoToMake from './AlsoToMake.svelte';
 	import GuestList from './GuestList.svelte';
 	import MenuCards from './MenuCards.svelte';
 	import OccasionCard, { type Section } from './OccasionCard.svelte';
@@ -62,6 +63,12 @@
 	function discard() {
 		kitchen.writeDaySession(path, null);
 		saved = null;
+	}
+
+	const toMake = $derived(foodsToMake(occasion, kitchen.recipes));
+	function setBuy(food: FoodToMake, buy: boolean) {
+		const others = occasion.buys.filter((one) => one !== food.path);
+		void kitchen.occasion.setBuys(path, buy ? [...others, food.path] : others);
 	}
 
 	const toBuy = $derived(kitchen.toBuyOf(occasion));
@@ -192,6 +199,14 @@
 		<GroupHead title="Menu" note={String(occasion.dishes.length)} />
 		<MenuCards {menu} {offered} {entryOf} onpick={(index) => (picking = index)} onadd={addToCourse} />
 	</div>
+
+	{#if toMake.length}
+		<AlsoToMake
+			foods={toMake}
+			onadd={({ path: recipe, name }) => kitchen.occasion.addDish(path, { path: recipe, name })}
+			onbuy={setBuy}
+		/>
+	{/if}
 
 	<div class="wfd-occasion__section" bind:this={boxes.buy}>
 		<ToBuy rows={toBuy} {listed} {isOnList} onadd={(key) => kitchen.shop.addExtra(key)} />

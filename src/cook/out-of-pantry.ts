@@ -2,7 +2,8 @@
 // count, the new rows of their food items, and the food items to check.
 
 import type { IngredientMatch } from '../match/match';
-import { showName } from '../match/names';
+import { foodNameOf, showName } from '../match/names';
+import { isWater } from '../match/state-words';
 import type { FoodNote } from '../note';
 import { takeOut } from '../pantry/total';
 import type { Stock } from '../pantry/types';
@@ -13,7 +14,8 @@ import { optionsOf } from './pick-food';
 // food items have an amount that compares.
 export type Counted = { name: string; need: Measure; options: FoodNote[]; first: FoodNote };
 
-// `others` has the names of the ingredients that the plugin cannot count. `check` has the paths of
+// `others` has the names of the ingredients that the plugin cannot count. Water and the stock that a
+// section of the note made are not from the pantry, so they are not there. `check` has the paths of
 // the food items that a meal could not take food from.
 export type MealCount = { counted: Counted[]; others: string[]; check: string[] };
 
@@ -36,7 +38,7 @@ export function countMeal(matches: IngredientMatch[], picked: (string | null)[])
 				options.find((option) => option.path === food?.path) ??
 				options[0];
 			counted.push({ name: showName(ingredient.name), need, options, first });
-		} else {
+		} else if (!match.isMade && !isWater(foodNameOf(ingredient.name))) {
 			others.push(showName(ingredient.name));
 			if (need && food && isCounted(food)) check.push(food.path);
 		}

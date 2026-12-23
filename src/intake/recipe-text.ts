@@ -2,7 +2,7 @@
 // kitchen reads it at once, and you can read it with no plugin.
 
 import { parseAmount, splitList } from '../recipemd/amount';
-import { readLine } from './line';
+import { groupOf, readLine } from './line';
 
 export type IntakeIngredient =
 	// "Dry:" in intake is the heading `## Dry` in the note: the ingredients below it are a group.
@@ -19,6 +19,7 @@ export type IntakeIngredient =
 			raw: string | null;
 	  };
 
+// A text that ends with a colon, such as "Gravy:", is a heading above the next steps.
 export type IntakeStep = {
 	text: string;
 	// The photo links of the step, such as `![[Pancakes - step 3 2026-10-18.jpg|best]]`. "Edit"
@@ -86,7 +87,7 @@ export function recipeText(draft: IntakeDraft): string {
 		'---',
 		...ingredientBlocks(draft.ingredients),
 		steps.length || draft.after.trim() ? '---' : '',
-		steps.map((step, at) => stepText(step, at + 1)).join('\n'),
+		...stepBlocks(steps),
 		draft.after.trim()
 	];
 	return `${blocks.filter(Boolean).join('\n\n')}\n`;
@@ -119,6 +120,28 @@ function ingredientText({ text, link, raw }: Extract<IntakeIngredient, { is: 'fo
 	const { amount, name, extra } = readLine(text);
 	const shown = link ? `[[${link.replace(/\.md$/, '')}|${name}]]` : name;
 	return `- ${amount ? `_${amount.text}_ ` : ''}${shown}${extra}`;
+}
+
+// A list for each heading. The numbers start again below a heading, as in a cookbook.
+function stepBlocks(steps: IntakeStep[]): string[] {
+	const blocks: string[] = [];
+	let list: string[] = [];
+	const endList = () => {
+		if (list.length) blocks.push(list.join('\n'));
+		list = [];
+	};
+	for (const step of steps) {
+		// A step with a photo is a step, also when its text ends with a colon.
+		const heading = step.photos.length ? null : groupOf(step.text);
+		if (heading) {
+			endList();
+			blocks.push(`## ${heading}`);
+		} else {
+			list.push(stepText(step, list.length + 1));
+		}
+	}
+	endList();
+	return blocks;
 }
 
 // A photo continues its list item, so its indent is the width of the number: "3. " is 3 spaces.

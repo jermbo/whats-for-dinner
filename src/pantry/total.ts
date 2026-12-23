@@ -63,11 +63,14 @@ export function firstUseBy(stocks: Stock[]): string | null {
 	return dates.sort()[0] ?? null;
 }
 
-// Takes a quantity out of the packages of a food item, from as many as it needs, in the sequence of
-// use. A package that gives all that it has is empty, and the write takes its row out.
-export function takeOut(stocks: Stock[], need: Measure): Stock[] {
+// What one package gives to a meal: its number in the table, what it had, and what the meal takes.
+type Given = { at: number; stock: Stock; has: number; taken: number };
+
+// The packages that give a quantity, as many as it needs, in the sequence of use. The end of a meal
+// and the board of the fresh food both use this, so the board tells what the pantry will do.
+export function givenBy(stocks: Stock[], need: Measure): Given[] {
 	const sequence = inUseOrder(stocks.map((stock, at) => ({ stock, at })));
-	const changes: { at: number; stock: Stock }[] = [];
+	const given: Given[] = [];
 	let left = need.value;
 
 	for (const { stock, at } of sequence) {
@@ -77,8 +80,17 @@ export function takeOut(stocks: Stock[], need: Measure): Stock[] {
 
 		const taken = Math.min(left, has.value);
 		left -= taken;
-		changes.push({ at, stock: afterMeal(stock, has.value - taken) });
+		given.push({ at, stock, has: has.value, taken });
 	}
+	return given;
+}
+
+// A package that gives all that it has is empty, and the write takes its row out.
+export function takeOut(stocks: Stock[], need: Measure): Stock[] {
+	const changes = givenBy(stocks, need).map(({ at, stock, has, taken }) => ({
+		at,
+		stock: afterMeal(stock, has - taken)
+	}));
 	return changeRows(stocks, changes);
 }
 

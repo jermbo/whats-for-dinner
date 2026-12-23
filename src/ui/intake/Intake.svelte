@@ -9,6 +9,8 @@
 	} from '../../intake/recipe-text';
 	import type { Kitchen } from '../../kitchen-state.svelte';
 	import { foodNameOf } from '../../match/names';
+	import { sameFoodOf } from '../../match/same-food';
+	import { isWater } from '../../match/state-words';
 	import type { FoodNote } from '../../note';
 	import Button from '../parts/Button.svelte';
 	import Field from '../parts/Field.svelte';
@@ -93,7 +95,7 @@
 	// The name of the stub: the name that you typed, or the name of the line.
 	function newNameOf(line: Line): string {
 		const choice = choiceOf(line);
-		return choice?.is === 'new' ? choice.name : capital(readLine(line.text).name);
+		return choice?.is === 'new' ? choice.name : capital(foodNameOf(readLine(line.text).name));
 	}
 
 	// One food item: a link. Two or more: no link, and Cook Mode selects one. None: a stub.
@@ -107,7 +109,7 @@
 		if (foods.length === 1) return { ...food, link: foods[0].path };
 		if (foods.length > 1) return food;
 		const name = newNameOf(line);
-		if (!name) return food;
+		if (!name || isWater(name)) return food;
 		return { ...food, link: kitchen.newFoodPath(name), isNew: true };
 	}
 
@@ -199,12 +201,15 @@
 			{@const foods = foodsOfLine(line)}
 			{#if groupOf(line.text)}
 				<p class="wfd-intake__group">Group</p>
-			{:else if foods.length || rawOf(line) !== null}
+			{:else if foods.length || rawOf(line) !== null || isWater(newNameOf(line))}
 				<!-- A line as the note has it keeps its text, so "Save" makes no stub for it. -->
 				<IngredientResult line={read} {foods} />
 			{:else}
+				{@const staple = sameFoodOf(newNameOf(line), kitchen.foods)}
 				<NewFood
 					name={newNameOf(line)}
+					staple={staple?.item.name}
+					onsame={() => staple && kitchen.pantry.addOtherName(staple.path, newNameOf(line))}
 					foods={kitchen.foods}
 					onpick={(path) => (chosen[line.id] = { text: line.text, is: 'food', path })}
 					onname={(name) => (chosen[line.id] = { text: line.text, is: 'new', name })}

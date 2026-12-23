@@ -5,6 +5,8 @@
 	import type { RecipeEntry } from '../../recipes/types';
 	import { showMeasure } from '../../units';
 	import Field from '../parts/Field.svelte';
+	import Stars from './Stars.svelte';
+	import UsedFood from './UsedFood.svelte';
 
 	type Props = {
 		// The button that sends this form is in the navigation of Cook Mode. It finds the form by this.
@@ -25,6 +27,11 @@
 	// The pantry as it is when this page opens. A change of a note after that does not move the rows.
 	const count = () => countMeal(scaleMatches(entry.match.ingredients, scale), picked);
 	const { counted, others, check } = count();
+	const rows = counted.map(({ name, need, options, first }) => ({
+		name,
+		amount: showMeasure(need),
+		detail: options.length > 1 ? first.item.name : undefined
+	}));
 
 	// For each counted ingredient: if you used it. The food item is the one of "Get out".
 	let used = $state(counted.map(() => true));
@@ -46,45 +53,11 @@
 </script>
 
 <form class="wfd-finish" {id} onsubmit={done}>
-	<fieldset class="wfd-finish__part">
-		<legend class="wfd-finish__legend wfd-display">Out of the pantry</legend>
-		{#if !counted.length}
-			<p class="wfd-finish__hint">The plugin cannot count an ingredient of this recipe.</p>
-		{/if}
-		{#each counted as row, at}
-			<div class="wfd-finish__row">
-				<label class="wfd-finish__used">
-					<input type="checkbox" bind:checked={used[at]} />
-					<span class="wfd-finish__name">{row.name}</span>
-				</label>
-				{#if row.options.length > 1}
-					<span class="wfd-finish__food">{row.first.item.name}</span>
-				{/if}
-				<span class="wfd-finish__amount wfd-number">{showMeasure(row.need)}</span>
-			</div>
-		{/each}
-		{#if others.length}
-			<p class="wfd-finish__hint">Not counted: {others.join(', ')}.</p>
-		{/if}
-	</fieldset>
+	<UsedFood {rows} bind:used {others} none="The plugin cannot count an ingredient of this recipe." />
 
 	<fieldset class="wfd-finish__part">
 		<legend class="wfd-finish__legend wfd-display">How was it?</legend>
-		<div class="wfd-finish__stars">
-			{#each [1, 2, 3, 4, 5] as value}
-				{@const on = rating !== null && value <= rating}
-				<button
-					class="wfd-finish__star"
-					class:wfd-finish__star--on={on}
-					type="button"
-					aria-label="{value} of 5"
-					aria-pressed={on}
-					onclick={() => (rating = rating === value ? null : value)}
-				>
-					★
-				</button>
-			{/each}
-		</div>
+		<Stars bind:rating />
 	</fieldset>
 
 	<Field label="Note for the next time">
@@ -128,82 +101,6 @@
 		border-block-end: var(--wfd-border) solid var(--wfd-color-border);
 		color: var(--wfd-color-text);
 		font-size: var(--wfd-font-size-title);
-	}
-
-	.wfd-finish__row {
-		display: flex;
-		flex-wrap: wrap;
-		gap: var(--wfd-space-group) var(--wfd-space-stack);
-		align-items: center;
-		min-block-size: 52px;
-		padding-block: var(--wfd-space-tight);
-		border-block-end: var(--wfd-border-thin) solid var(--wfd-color-border);
-		color: var(--wfd-color-text);
-	}
-
-	.wfd-finish__used {
-		display: flex;
-		flex: 1 1 10rem;
-		gap: var(--wfd-space-stack);
-		align-items: center;
-		min-block-size: var(--wfd-control-min);
-		cursor: pointer;
-	}
-
-	.wfd-finish__name {
-		font-size: var(--wfd-font-size-text);
-		font-weight: 500;
-	}
-
-	.wfd-finish__food {
-		color: var(--wfd-color-text-muted);
-		font-size: var(--wfd-font-size-small);
-	}
-
-	.wfd-finish__amount {
-		font-size: var(--wfd-font-size-name);
-	}
-
-	.wfd-finish__hint {
-		margin: 0;
-		font-size: var(--wfd-font-size-small);
-	}
-
-	.wfd-finish__stars {
-		display: flex;
-		gap: var(--wfd-space-group);
-	}
-
-	button.wfd-finish__star {
-		inline-size: 52px;
-		block-size: var(--wfd-control);
-		padding: 0;
-		border: var(--wfd-border) solid var(--wfd-color-border);
-		border-radius: var(--wfd-radius-button);
-		background: var(--wfd-color-control);
-		box-shadow: none;
-		color: var(--wfd-color-text-faint);
-		font-size: var(--wfd-font-size-title);
-		line-height: var(--wfd-line-height-single);
-		cursor: pointer;
-		transition:
-			background-color var(--wfd-chip-motion),
-			scale var(--wfd-chip-motion);
-
-		&:focus-visible {
-			outline: var(--wfd-border) solid var(--wfd-color-focus);
-			outline-offset: var(--wfd-focus-offset);
-		}
-
-		&:active {
-			scale: 0.9;
-		}
-	}
-
-	button.wfd-finish__star--on {
-		border-color: var(--wfd-color-selected);
-		background: var(--wfd-color-selected);
-		color: var(--wfd-color-on-selected);
 	}
 
 	.wfd-finish__photo {

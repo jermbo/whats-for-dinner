@@ -5,27 +5,28 @@
 	import type { Kitchen } from '../../kitchen-state.svelte';
 	import { shiftClock } from '../../occasion/clock';
 	import { nextUp, planOf, urgencyOf, type PlanDish } from '../../occasion/cook-plan';
-	import type { DaySession, SavedCook } from '../../occasion/day-session';
+	import type { SavedCook } from '../../cook/saved-cook';
+	import type { DaySession } from '../../occasion/day-session';
 	import type { Occasion } from '../../occasion/occasions';
 	import type { RecipeEntry } from '../../recipes/types';
 	import { cover } from '../cover';
 	import CookMode from '../cook/CookMode.svelte';
+	import DishChips, { type DishChip } from '../cook/DishChips.svelte';
+	import type { TimerInfo } from '../cook/TimerBadge.svelte';
 	import type { CookTimers } from '../cook/cook-timers.svelte';
-	import { keepScreenOn } from '../keep-screen-on';
+	import { keepScreenOn } from '../keep-screen-on.svelte';
 	import Button from '../parts/Button.svelte';
-	import DayChips, { type DayChip, type DayKey } from './DayChips.svelte';
 	import DayHeader from './DayHeader.svelte';
 	import DayNotice from './DayNotice.svelte';
 	import { DayClock } from './day-clock.svelte';
 	import Schedule from './Schedule.svelte';
-	import type { TimerInfo } from './TimerBadge.svelte';
-	import Timeline from './Timeline.svelte';
 
 	// The day of an occasion: your dishes in the sequence of their starts, and Cook Mode for each
 	// dish that you opened. A dish that you opened stays open behind the screen, with its page, its
 	// counter, and its timers, so a swap between dishes loses nothing. A timer shows on its dish, and
 	// you stop it inside the dish. The session is saved on this device, so "Exit", or a restart of
 	// Obsidian, loses nothing: the occasion screen has "Resume cook day".
+	type DayKey = 'schedule' | number;
 	type Props = { kitchen: Kitchen; occasion: Occasion; onclose: () => void };
 	let { kitchen, occasion, onclose }: Props = $props();
 
@@ -54,7 +55,6 @@
 	let started = $state<number[]>(openOnes.map((one) => one.index));
 	const startView = (): DayKey => {
 		const view = session?.view ?? 'schedule';
-		if (view === 'timeline') return view;
 		const one = openOnes.find((dish) => `dish:${dish.key}` === view);
 		return one ? one.index : 'schedule';
 	};
@@ -109,16 +109,16 @@
 		return set ? set.all.map((timer) => ({ rung: timer.rung, left: set.secondsLeft(timer), total: timer.seconds })) : [];
 	};
 
-	const chips = $derived<DayChip[]>([
-		...(['schedule', 'timeline'] as const).map((key) => ({
-			key,
-			label: key === 'schedule' ? 'Schedule' : 'Timeline',
+	const chips = $derived<DishChip<DayKey>[]>([
+		{
+			key: 'schedule',
+			label: 'Schedule',
 			start: null,
-			urgency: 'later' as const,
+			urgency: 'later',
 			cooking: false,
 			fraction: 0,
 			timers: []
-		})),
+		},
 		...plan
 			.filter((one) => one.entry && !one.dish.ready)
 			.map((one) => ({
@@ -233,7 +233,7 @@
 		</DayNotice>
 	{/if}
 
-	<DayChips {chips} {active} onpick={show} />
+	<DishChips {chips} {active} onpick={show} />
 
 	<div class="wfd-day__stage">
 		<div class="wfd-day__panel" hidden={active !== 'schedule'}>
@@ -246,20 +246,6 @@
 					urgencyOf={urgency}
 					onopen={show}
 					onready={(index, ready) => kitchen.occasion.setReady(path, index, ready)}
-				/>
-			</div>
-		</div>
-
-		<div class="wfd-day__panel" hidden={active !== 'timeline'}>
-			<div class="wfd-day__card">
-				<Timeline
-					{plan}
-					serve={occasion.serve}
-					now={clock.minutes}
-					{live}
-					{started}
-					urgencyOf={urgency}
-					onopen={show}
 				/>
 			</div>
 		</div>

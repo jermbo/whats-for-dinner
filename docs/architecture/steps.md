@@ -2,6 +2,7 @@
 title: Steps
 summary: "How the plugin divides the instructions of a recipe into the pages of Cook Mode, and how each page gets its ingredients."
 parent: cook-mode.md
+updated: 2026-12-23
 ---
 
 [Wiki](../README.md) / [Cook Mode](cook-mode.md) / Steps
@@ -23,15 +24,24 @@ The plugin has two rules, in this sequence:
 
 So in a recipe with a list, a paragraph between the items is not a step. Use it for a remark.
 
+## A heading divides the steps
+
+A recipe from the web often has "Mix" and "Bake", or a turkey, a stock, and a gravy. So the text below a later heading can have steps too. It has steps in two cases:
+
+1. The heading has the name of a group of ingredients. "For the gravy" and "Gravy" are the same name. This is a [recipe section](recipe-note.md), and the two rules above apply to it.
+2. The text has a list with numbers. The items of that list are steps.
+
+The page of the step shows its heading above the text.
+
 ## What is not a step
 
 | Text                                        | Why                                           |
 | ------------------------------------------- | --------------------------------------------- |
-| All text below a heading, such as "Tips"    | It is not part of the work at the stove.      |
+| Bullets or text below a later heading, such as "Tips" | It is not part of the work at the stove. |
 | The heading "Cooked" and the lines below it | It is the record of your meals.               |
 | A callout, such as the preparation          | You do it before the day, not while you cook. |
 
-A heading at the start of the instructions, such as "Method", is permitted. The text below each later heading is not a step.
+A heading at the start of the instructions, such as "Method", changes nothing for the steps below it.
 
 ## A photo in a step is not text
 

@@ -2,6 +2,7 @@
 title: Shopping
 summary: "How the list knows what to buy, and how a trip goes through three stages: the extras, the store, and put away."
 parent: ../README.md
+updated: 2026-12-23
 ---
 
 [Wiki](../README.md) / Shopping
@@ -16,6 +17,12 @@ The plugin takes each ingredient of each meal of the [plan](plan.md), and of eac
 
 One meal needs 1 onion and a second meal needs 2. The pantry has 1 onion. The list has one row: "Onion, 2".
 
+Three things that a meal needs are not on the list:
+
+- **Water**, because it comes from the tap.
+- **Food that you make.** The list has the ingredients of the recipe that makes it, as [made food](made-food.md) tells.
+- **The food of a dish that you cooked.** It left the pantry when the dish was done, also when the meal is still in the plan.
+
 The plugin adds and compares [amounts](amounts.md) only if their units compare. The pantry can have the food in a different unit, such as "1 bag" for an ingredient of 20 g. Then the plugin does not ask for more.
 
 ## An occasion adds your dishes a week before
@@ -25,6 +32,8 @@ An [occasion](occasion.md), such as Thanksgiving, adds the food of your dishes t
 ## A low staple that a meal needs is on the list
 
 A [staple](staples.md) is food that you always want. When a meal needs a staple that is [low](level.md) or out, the meal uses what is left. So the plugin puts the staple on the list with no action from you, also when the pantry has enough for the meal. The row asks for the larger of two amounts: what the meals need, and one package of the staple.
+
+A staple of the kind "Seldom", such as salt, is not on the list by itself. The stage Extras asks ["Do you have these?"](staples.md).
 
 The boiled eggs need 4 eggs. The pantry has one carton with 2 of 12, so eggs are low. The list has one row: "Eggs, 12", for the boiled eggs.
 
@@ -40,9 +49,9 @@ A suggestion that you accepted and an item of your own are extras: items that ar
 
 A trip has three moments: you decide the extras, you shop, and you put the food away. The Shop part has one stage for each, in a strip at the top: "1 Extras", "2 Shop", and "3 Put away". An item goes from a suggestion to the list, from the list to the cart, and from the cart to the pantry. Each stage moves it one place, and the count of a stage tells how many items wait there. A new stage comes in under a circle of paper that grows from the point of your tap and covers only the stage, so the strip stays in view.
 
-The stage Extras starts with one line, such as "Your meals: 6 items on the list". The meals need no action from you, so the stage shows only the [suggestions](suggestions.md) and the field "Add an item".
+The stage Extras starts with one line, such as "Your meals: 6 items on the list". The meals need no action from you, so the stage shows only the questions, the [suggestions](suggestions.md), and the field "Add an item".
 
-You can open a stage at any time. When Obsidian starts, the Shop part opens on the stage that has work: "Extras" when a suggestion needs a look and the cart is empty, and "Shop" in each other case.
+You can open a stage at any time. When Obsidian starts, the Shop part opens on the stage that has work: "Extras" when a question or a suggestion waits and the cart is empty, and "Shop" in each other case.
 
 ## A trip has one note
 

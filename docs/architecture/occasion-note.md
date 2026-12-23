@@ -2,7 +2,7 @@
 title: Occasion note
 summary: "The exact form of the note of an occasion: its date, one task line for each dish with its fields, the guests, the tasks below \"To do\", and what the plugin changes."
 parent: occasion.md
-updated: 2026-10-31
+updated: 2026-12-23
 ---
 
 [Wiki](../README.md) / [Occasion](occasion.md) / Occasion note
@@ -38,7 +38,7 @@ serve: "15:00"
 - [ ] Buy candles
 ```
 
-The note is in the occasions folder, which starts as `Larder/Occasions`. Its name is the name of the occasion. The property `date` is the day, as year-month-day. The optional property `serve` is the hour at which the food is on the table, as hour:minute in quotes, such as `serve: "17:00"`. The quotes stop YAML from reading it as a number. A note with no `date` is active with no end, and it puts food on the list only with "Add to the list".
+The note is in the occasions folder, which starts as `Larder/Occasions`. Its name is the name of the occasion. The property `date` is the day, as year-month-day. The optional property `serve` is the hour at which the food is on the table, as hour:minute in quotes, such as `serve: "17:00"`. The quotes stop YAML from reading it as a number. The optional property `buy` is a list of links to recipes, such as `"[[Recipes/Turkey stock]]"`: you buy the food of these recipes, and you do not make it. See [made food](made-food.md). A note with no `date` is active with no end, and it puts food on the list only with "Add to the list".
 
 ## One task line is one dish
 
@@ -76,6 +76,7 @@ The plugin changes only the task lines and the guest lines. All other text stays
 - **A new task** is a line after the last task. With no `## To do`, the plugin writes the heading at the end of the note.
 - **A change of a dish** writes its line again, in the sequence course, scale, time, start, person, `prep done`, `done`. The link, the name, the mark, and a person that is a link stay as you wrote them.
 - **The serve time** writes the property `serve`, and "Clear" takes it out. With no block of properties, the plugin writes one at the top.
+- **"Buy it" and "Make it"** below "Also to make" write the property `buy`. With no recipe in it, the property goes.
 - **"Remove dish"** takes the line of the dish out.
 - **A check** changes `[ ]` or `[x]`, of a dish or of a task. A dish that gets its mark also gets `· done 14:50` at the end of its line, with the hour on the device. A dish that loses its mark loses that field. The other text of the line stays.
 - **The end of Cook Mode** for a dish gives its line the mark and the hour, as a check does.

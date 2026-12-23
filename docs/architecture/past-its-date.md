@@ -2,6 +2,7 @@
 title: Food past its date
 summary: "What the plugin does with food that a meal needs and that is past its use-by date: a suggestion, and a row that replaces the food."
 parent: suggestions.md
+updated: 2026-12-23
 ---
 
 [Wiki](../README.md) / [Shopping](shopping.md) / [Staples](staples.md) / [Suggestions](suggestions.md) / Food past its date
@@ -28,6 +29,8 @@ The food item does not have to be a staple. As for a staple, a food item with a 
 You look at the food. If it is good, you tap "Skip". If it is not, you tap "Add", and the food item is an extra on the list. You replace the food, so its row has all that the meals need, with no regard to the pantry.
 
 A staple that is past its date [fills](staples.md), if that is more than the meals need.
+
+The Recipes part asks about such food too, with "Still good?" below the [fresh food](fresh-food.md). "Still good" gives the package a new date, so its suggestion goes away. "Gone" takes the package out, so the list asks for the food as for each food that you do not have.
 
 ## An example
 

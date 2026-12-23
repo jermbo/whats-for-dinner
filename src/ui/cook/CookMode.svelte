@@ -3,7 +3,7 @@
 	import { fly } from 'svelte/transition';
 	import { pickFood } from '../../cook/pick-food';
 	import { lastNote } from '../../cook/record';
-	import { readSteps } from '../../cook/steps';
+	import { readSteps, sectionKey } from '../../cook/steps';
 	import {
 		cookGotOutCount,
 		cookPageCount,
@@ -12,19 +12,22 @@
 		type CookProgress
 	} from '../../cook/cook-pages';
 	import type { CookedDish } from '../../kitchen/cook-actions';
-	import type { SavedCook } from '../../occasion/day-session';
+	import type { SavedCook } from '../../cook/saved-cook';
+	import type { DishResult } from '../../kitchen/meal-actions';
 	import type { CookResult } from '../../kitchen/types';
+	import type { MealDish } from '../../plan/dishes';
 	import type { RecipeEntry } from '../../recipes/types';
 	import type { Kitchen } from '../../kitchen-state.svelte';
 	import { showName } from '../../match/names';
 	import { cover } from '../cover';
-	import { keepScreenOn } from '../keep-screen-on';
+	import { keepScreenOn, screenOn } from '../keep-screen-on.svelte';
 	import Button from '../parts/Button.svelte';
 	import Count from '../parts/Count.svelte';
 	import HiddenName from '../parts/HiddenName.svelte';
 	import { tokenTime } from '../motion';
 	import { CookTimers } from './cook-timers.svelte';
 	import CookFinish from './CookFinish.svelte';
+	import DishDone from './DishDone.svelte';
 	import GetOut from './GetOut.svelte';
 	import StepPhoto from './StepPhoto.svelte';
 
@@ -34,6 +37,9 @@
 		entry: RecipeEntry;
 		scale?: number;
 		dish?: CookedDish | null;
+		// One dish of a full meal. Its last page takes only the food out, and `onmealdish` saves it.
+		mealDish?: MealDish | null;
+		onmealdish?: (result: DishResult) => Promise<void>;
 		onclose: () => void;
 		// Cook day shows the timers of all its dishes, so it asks for the timers of this one.
 		ontimers?: (timers: CookTimers) => void;
@@ -43,7 +49,7 @@
 		// what Cook Mode keeps, each time that it changes, so that the session survives a restart.
 		restore?: SavedCook | null;
 		onsave?: (saved: SavedCook) => void;
-		// In Cook day, "Exit" only leaves the dish. The dish keeps its page and its timers, and no
+		// In Cook day and in a full meal, "Exit" only leaves the dish. The dish keeps its page and its timers, and no
 		// question comes. `onclose` is then only for a dish that is finished.
 		onleave?: () => void;
 	};
@@ -52,6 +58,8 @@
 		entry,
 		scale = 1,
 		dish = null,
+		mealDish = null,
+		onmealdish,
 		onclose,
 		ontimers,
 		onprogress,
@@ -65,7 +73,12 @@
 	const uid = $props.id();
 
 	const steps = $derived(readSteps(entry.recipe));
-	const yourNote = $derived(lastNote(entry.recipe.instructions));
+	// A recipe section has no record of its own, so its note comes with the dish.
+	const yourNote = $derived(mealDish ? mealDish.note : lastNote(entry.recipe.instructions));
+	// The place of a step in the note. A recipe section can start after other steps.
+	const inNote = (at: number) => at + (mealDish?.firstStep ?? 0);
+	const headingOf = (heading: string | null) =>
+		heading && sectionKey(heading) !== sectionKey(entry.recipe.title) ? heading : null;
 	// The note shows as one line. A tap opens it, and a new page closes it.
 	let noteOpen = $state(false);
 	// Page 0 is "Get out". Then there is one page for each step. The last page is the finish.
@@ -125,6 +138,8 @@
 	$effect(() => {
 		if (kitchen.settings.keepScreenOn) return keepScreenOn();
 	});
+
+	const goesDark = $derived(kitchen.settings.keepScreenOn && screenOn.fails);
 
 	let saving = $state(false);
 
@@ -215,11 +230,19 @@
 
 			<div class="wfd-cook__main">
 				{#if page === 0}
+					{#if goesDark}
+						<p class="wfd-cook__hint">
+							This device can let the screen go dark. Make the time of the screen longer in the
+							settings of the phone.
+						</p>
+					{/if}
 					<GetOut {entry} {duration} bind:onCounter bind:picked bind:checked />
 					{#if !steps.length}
 						<p class="wfd-cook__hint">This recipe has no steps.</p>
 					{/if}
 				{:else if step}
+					{@const heading = headingOf(step.heading)}
+					{#if heading}<p class="wfd-cook__heading wfd-label">{heading}</p>{/if}
 					<p class="wfd-cook__text">{step.text}</p>
 
 					{#if step.ingredients.length}
@@ -254,8 +277,16 @@
 					<StepPhoto
 						{step}
 						urlOf={(name) => kitchen.photoUrl(name, entry.path)}
-						ontake={(photo) => kitchen.cook.addStepPhoto(entry.path, page, photo)}
-						onbest={(name) => kitchen.cook.setBestPhoto(entry.path, page, name)}
+						ontake={(photo) => kitchen.cook.addStepPhoto(entry.path, inNote(page), photo)}
+						onbest={(name) => kitchen.cook.setBestPhoto(entry.path, inNote(page), name)}
+					/>
+				{:else if mealDish && onmealdish}
+					<DishDone
+						id="{uid}-finish"
+						dish={mealDish}
+						{picked}
+						ondone={onmealdish}
+						bind:busy={saving}
 					/>
 				{:else}
 					<CookFinish id="{uid}-finish" {entry} {picked} {scale} ondone={finish} bind:busy={saving} />
@@ -293,7 +324,7 @@
 				</Button>
 			{:else}
 				<Button kind="olive" type="submit" form="{uid}-finish" disabled={saving}>
-					{saving ? 'One moment' : 'Update the pantry'}
+					{saving ? 'One moment' : mealDish ? 'Done' : 'Update the pantry'}
 				</Button>
 			{/if}
 		{/if}
@@ -481,6 +512,11 @@
 	}
 
 	.wfd-cook__hint {
+		margin: 0;
+		color: var(--wfd-color-text-muted);
+	}
+
+	.wfd-cook__heading {
 		margin: 0;
 		color: var(--wfd-color-text-muted);
 	}

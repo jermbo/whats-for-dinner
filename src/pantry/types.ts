@@ -25,6 +25,8 @@ export type FoodItem = {
 	name: string;
 	// Other names that a recipe can use for this food item, such as "pasta" for elbow pasta.
 	aliases: string[];
+	// Names of staples that you said are a different food, so that the plugin does not ask again.
+	differentFrom: string[];
 	// From the section "Brands" of the note, in its order.
 	brands: Brand[];
 	// How often you buy this food. Null: the food item is not a staple.

@@ -17,6 +17,8 @@ const occasion = (name: string, date: string | null): Occasion => ({
 	path: `Larder/Occasions/${name}.md`,
 	name,
 	date,
+	serve: null,
+	buys: [],
 	dishes: [],
 	tasks: [],
 	guests: []

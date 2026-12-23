@@ -3,7 +3,7 @@
 // plugin. All other text of the note stays.
 
 import { readRecipe } from '../recipemd/parse';
-import { stepBlocks } from './steps';
+import { stepParts } from './steps';
 
 // The lines of one step in the note: its first line, its last line with text, and the indent that
 // a line needs to continue it.
@@ -24,15 +24,18 @@ function stepLines(lines: string[]): StepLines[] {
 	if (at === -1) return [];
 	const start = text.slice(0, at).split('\n').length - 1;
 	const own = lines.slice(start);
-	const { kind, blocks } = stepBlocks(own);
+	const parts = stepParts(
+		own,
+		result.recipe.groups.map((group) => group.title)
+	);
 
 	const lastText = (from: number, to: number) => {
 		let last = to - 1;
 		while (last > from && !own[last].trim()) last--;
 		return last;
 	};
-	return blocks.flatMap((block): StepLines[] => {
-		if (kind === 'paragraph') return [{ first: start + block.start, last: start + block.end - 1, indent: '' }];
+	return parts.flatMap(({ blocks }) => blocks).flatMap((block): StepLines[] => {
+		if (block.type === 'paragraph') return [{ first: start + block.start, last: start + block.end - 1, indent: '' }];
 		if (block.type !== 'list') return [];
 		return block.starts.map((first, at) => {
 			const end = block.starts[at + 1] ?? block.end;

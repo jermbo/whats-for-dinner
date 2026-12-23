@@ -2,6 +2,7 @@
 title: Recipe note
 summary: "The exact form of a recipe note: the parts of the RecipeMD format, what the plugin permits more, and why a note is not a recipe."
 parent: recipes.md
+updated: 2026-12-23
 ---
 
 [Wiki](../README.md) / [Recipes](recipes.md) / Recipe note
@@ -46,6 +47,36 @@ _dinner, chicken, one pot_
 | Instructions | All text after the ingredients. A second rule before this text is optional. | No        |
 
 A heading between the ingredients starts a group, such as "Dry" and "Wet". So if your instructions start with a heading, write the second rule. Without it, the plugin reads that heading as a group.
+
+## A note can have a few recipes
+
+A page of the web often has a turkey, a stock, and a gravy in one recipe. When a heading of the instructions has the name of a group of ingredients, the two are a recipe section:
+
+```markdown
+## Stock
+
+- _1_ onion
+- _2 l_ water
+
+## Gravy
+
+- _60 g_ flour
+- _4 cups_ turkey stock
+
+---
+
+## Stock
+
+1. Simmer the stock for 90 minutes.
+
+## For the gravy
+
+1. Mix the flour in. Add the stock.
+```
+
+"The", "for the", and "to make the" are not a part of the name. The ingredients and the steps that are in no section go to the first dish. When steps come before the first such heading, that dish has the title of the note.
+
+Each section is a dish of its own when you [cook the meal](cook-a-meal.md). Food that one section makes for a different one is [made food](made-food.md). In the recipe list and in the plan, the note is still one recipe.
 
 ## What the plugin permits more
 

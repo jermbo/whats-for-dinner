@@ -50,3 +50,4 @@ The three things are worse with breakfast, lunch, and dinner: each one is a grou
     - d. The sides of a meal leave the plan with their main dish.
     - e. The part keeps the name "Plan".
     - f. Cook Mode, and the record of a meal in the recipe note, do not change.
+13. **A main dish has suggested sides, "Cook" opens the full meal, and the food of a dish leaves the pantry when that dish is done.** This adds to decision 7, and it changes decisions 12b and 12d. The reasons are in decisions 1, 3, and 4 of the log [connected meals](../connected-meals/decision-log.md).
