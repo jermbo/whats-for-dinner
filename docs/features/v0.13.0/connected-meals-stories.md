@@ -2,7 +2,6 @@
 title: Connected meals stories
 summary: "The user stories of version 0.13.0 for a meal with all its dishes: suggested sides, one screen to cook the full meal, food that you make, a note with a few recipes, and a list with no salt and water."
 parent: ../README.md
-updated: 2026-12-23
 ---
 
 [Wiki](../../README.md) / [Features](../README.md) / Connected meals stories

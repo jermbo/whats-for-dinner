@@ -4,7 +4,7 @@ summary: 'The new words of the initiative "holiday planner", each with one meani
 parent: decision-log.md
 ---
 
-[Wiki](../../README.md) / [Decision log: holiday planner](decision-log.md) / Glossary: holiday planner
+[Wiki](../../README.md) / [Initiatives](../README.md) / [Decision log: holiday planner](decision-log.md) / Glossary: holiday planner
 
 # Glossary: holiday planner
 

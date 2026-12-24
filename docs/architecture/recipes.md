@@ -2,7 +2,6 @@
 title: Recipes
 summary: "How a note becomes a recipe, how each ingredient finds its food, and why the pantry decides which recipe comes first."
 parent: ../README.md
-updated: 2026-12-23
 ---
 
 [Wiki](../README.md) / Recipes
@@ -52,7 +51,7 @@ A row has the name of the recipe, the fresh food that it saves, and what you mus
 
 Each text of the row wraps in its own column, so a long name or a long list of food cannot cover the button.
 
-The cards flow down in columns, as the bins of the [pantry](pantry.md): the sequence goes down the first column, then down the next. A column is 22 rem or wider, so a phone has one column. An open card makes only its own column longer, so no space is empty next to it. When the part opens, the cards come in one after the other.
+The cards flow down in columns, as the bins of the pantry: the sequence goes down the first column, then down the next. A column is 22 rem or wider, so a phone has one column. An open card makes only its own column longer, so no space is empty next to it. When the part opens, the cards come in one after the other.
 
 ## An open recipe shows what you lack first
 
@@ -66,5 +65,4 @@ A recipe can also tell its [preparation](preparation.md): the work that it needs
 
 ## Further reading
 
-- [Plan](plan.md): how a recipe becomes a meal of the week. "Add a meal" in the Plan opens this list in the sequence "Best for the pantry".
 - [Notes of the kitchen](notes-of-the-kitchen.md): how the plugin finds the notes that are recipes.

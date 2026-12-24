@@ -1,8 +1,7 @@
 ---
 title: Setup
-summary: "How the kitchen starts in a new vault: four steps that make the folders, the places, and the first food, before the four parts open."
+summary: "How the kitchen starts in a new vault: four steps that make the folders, the places, and the first food, before the five parts open."
 parent: ../README.md
-updated: 2026-10-17
 ---
 
 [Wiki](../README.md) / Setup
@@ -13,7 +12,7 @@ The plugin needs folders, a meal plan note, and places before Plan, Shop, and Co
 
 ## The kitchen waits for setup
 
-A wrong folder or a missing note breaks the kitchen, so setup is not optional. Until setup is complete, the **Kitchen** tab shows setup and not the four parts. No control skips it.
+A wrong folder or a missing note breaks the kitchen, so setup is not optional. Until setup is complete, the **Kitchen** tab shows setup and not the five parts. No control skips it.
 
 The [data file](notes-of-the-kitchen.md) keeps the step of setup. So you can close the tab and continue at the same step later. After the last step, the data file records that setup is complete, and the kitchen opens on the Pantry part.
 
@@ -22,13 +21,13 @@ The [data file](notes-of-the-kitchen.md) keeps the step of setup. So you can clo
 | Step        | You do                                                                  | The plugin writes                                                                  |
 | ----------- | ----------------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
 | Recipes     | Select or type the recipes folder. It cannot be in the plugin home.     | The setting, and the folder when it is new.                                        |
-| Plugin home | Keep the name `Larder`, or type a different name.                       | `Pantry`, `Shopping`, and `Shopping/Items` in it, an empty `Meal plan.md`, and the four path [settings](settings.md). |
+| Plugin home | Keep the name `Larder`, or type a different name.                       | `Pantry`, `Shopping`, and `Shopping/Items` in it, an empty `Meal plan.md`, and the five path [settings](settings.md). |
 | Places      | Rename, remove, or add places. Select "Place for new food".             | The place list and "Place for new food".                                           |
 | First food  | Give a package size to staples of the checklist, or use "Add to pantry". | A [food item note](food-item-note.md) for each, with one full package.            |
 
 Each step needs the step before it. The home must not hold the recipes, and food needs a folder and a place. Setup moves no note from a different folder.
 
-"Add to pantry" is the form of the Pantry part, so the button "Add brand" is there too. The packages are in the cupboard in front of you, so it is a good moment for the photo of each [brand](brands.md).
+"Add to pantry" of setup has the button "Add brand". The packages are in the cupboard in front of you, so it is a good moment for the photo of each [brand](brands.md).
 
 "Finish setup" is active when the pantry has a food item, or when a staple of the checklist has an amount. A staple gets its note when you tap "Finish setup", in the place "Place for new food". A staple with no amount gets no note.
 

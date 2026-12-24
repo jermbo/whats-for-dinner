@@ -2,7 +2,6 @@
 title: Keep the screen on in the store
 summary: "The phone does not lock while the stage Shop is open."
 parent: shop-stories.md
-updated: 2026-10-17
 persona: Shopper
 depends-on: [shop-tick-the-items-into-the-cart.md]
 status: built

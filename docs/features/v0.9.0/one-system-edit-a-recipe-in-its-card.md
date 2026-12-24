@@ -2,7 +2,6 @@
 title: Edit a recipe in its card
 summary: "Edit opens the form of a recipe in its card: paper spreads from the button, the form is on it, and Save or Close takes the paper back."
 parent: one-system-stories.md
-updated: 2026-10-21
 persona: Writer
 depends-on: [one-system-what-you-must-get-first.md]
 status: built

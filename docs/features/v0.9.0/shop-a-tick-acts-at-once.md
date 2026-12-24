@@ -2,7 +2,6 @@
 title: A tick acts at once
 summary: "A tap on a row fills its check, strikes its name, flies the name to the cart, and the row leaves. A second tap while the row fades takes the tick off."
 parent: shop-stories.md
-updated: 2026-10-21
 persona: Shopper
 depends-on: [shop-the-list-in-bins.md, shop-the-shelf-and-the-cart.md]
 status: built

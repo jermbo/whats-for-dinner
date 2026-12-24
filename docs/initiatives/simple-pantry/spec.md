@@ -2,11 +2,10 @@
 title: "Spec: a simple pantry"
 summary: "The scope of the work on a simple pantry: a level or a count for each package, units from a list, one bar for each food item, a short form, meals that take from the open package, and a weekly audit."
 parent: decision-log.md
-updated: 2026-10-19
 status: agreed
 ---
 
-[Wiki](../../README.md) / [Decision log: a simple pantry](decision-log.md) / Spec: a simple pantry
+[Wiki](../../README.md) / [Initiatives](../README.md) / [Decision log: a simple pantry](decision-log.md) / Spec: a simple pantry
 
 # Spec: a simple pantry
 

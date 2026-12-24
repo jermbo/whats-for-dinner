@@ -2,7 +2,6 @@
 title: Controls above the bar of Obsidian
 summary: "On a phone, the end of each screen and each control at the bottom stay above the bar that Obsidian shows at the bottom of the screen."
 parent: phone-stories.md
-updated: 2026-10-27
 persona: Keeper
 depends-on: []
 status: built

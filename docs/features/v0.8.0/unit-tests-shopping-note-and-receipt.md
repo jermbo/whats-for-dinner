@@ -2,7 +2,6 @@
 title: Test the shopping note and the receipt
 summary: "The maker gets tests that the tasks of a trip and the lines of a receipt read back as they were written, that your own text stays, and that a bad line does not stop the reader."
 parent: unit-test-stories.md
-updated: 2026-10-20
 persona: Maker
 depends-on: [unit-tests-run-the-tests.md]
 status: built

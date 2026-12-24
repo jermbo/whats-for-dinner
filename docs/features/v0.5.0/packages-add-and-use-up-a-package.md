@@ -2,7 +2,6 @@
 title: Add and use up a package
 summary: "In the open line, one tap adds a package or uses one up, and the form of a row shows its size."
 parent: packages-stories.md
-updated: 2026-10-18
 persona: Keeper
 depends-on: [packages-set-what-is-left-in-a-package.md]
 status: built

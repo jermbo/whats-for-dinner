@@ -1,10 +1,12 @@
 ---
 title: "Decision log: meal plan"
 summary: "The options and the decisions for a weekly Plan that a new person understands with no explanation, and that shows a meal with its sides."
-parent: ../../README.md
+parent: ../README.md
+status: built
+versions: [v0.9.0]
 ---
 
-[Wiki](../../README.md) / Decision log: meal plan
+[Wiki](../../README.md) / [Initiatives](../README.md) / Decision log: meal plan
 
 # Decision log: meal plan
 

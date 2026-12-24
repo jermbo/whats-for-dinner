@@ -2,7 +2,6 @@
 title: See all packages on one bar
 summary: "Each line of the Pantry part has one bar with one part for each package, dark for this place and grey for other places, and the total of all places."
 parent: pantry-stories.md
-updated: 2026-10-19
 persona: Keeper
 depends-on: [pantry-keep-a-level-or-a-count.md]
 status: built

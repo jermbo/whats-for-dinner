@@ -8,7 +8,6 @@ depends-on:
   - onboard-start-setup-and-pick-recipes-folder.md
   - onboard-create-the-plugin-home-in-setup.md
 status: built
-updated: 2026-10-17
 ---
 
 [Wiki](../../README.md) / [Features](../README.md) / [Onboard stories](onboard-stories.md) / Name places and choose Place for new food in setup

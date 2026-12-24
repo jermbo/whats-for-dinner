@@ -2,7 +2,6 @@
 title: Svelte state
 summary: "When a component uses $state, $derived, or $effect, and where state goes when it has rules of its own."
 parent: code-standards.md
-updated: 2026-11-01
 ---
 
 [Wiki](../README.md) / [Code standards](code-standards.md) / Svelte state

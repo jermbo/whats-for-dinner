@@ -2,7 +2,6 @@
 title: Undo a tick
 summary: "After each tick, a bar above the bottom edge shows the item and Undo for 4 seconds. A tap puts the item back on the list."
 parent: shop-stories.md
-updated: 2026-10-21
 persona: Shopper
 depends-on: [shop-a-tick-acts-at-once.md]
 status: built

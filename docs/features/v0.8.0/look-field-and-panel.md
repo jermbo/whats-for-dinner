@@ -2,7 +2,6 @@
 title: Field and panel
 summary: "Two new pieces, a field and a panel, so each form and each card surface has the same edge, padding, and text."
 parent: look-stories.md
-updated: 2026-10-20
 persona: Keeper
 depends-on: [look-one-type-scale.md, look-space-lines-corners-and-controls.md]
 status: built

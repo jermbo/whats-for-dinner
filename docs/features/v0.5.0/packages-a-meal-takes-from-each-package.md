@@ -2,7 +2,6 @@
 title: A meal takes from each package
 summary: "At the end of a meal, the plugin takes the amount of an ingredient from as many packages as it needs, the first date first and the open package first on the same date."
 parent: packages-stories.md
-updated: 2026-10-18
 persona: Cook
 depends-on: [packages-keep-one-row-for-each-package.md]
 status: built

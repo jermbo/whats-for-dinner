@@ -5,7 +5,7 @@ parent: decision-log.md
 status: agreed
 ---
 
-[Wiki](../../README.md) / [Decision log: brands and photos](decision-log.md) / Spec: brands and photos
+[Wiki](../../README.md) / [Initiatives](../README.md) / [Decision log: brands and photos](decision-log.md) / Spec: brands and photos
 
 # Spec: brands and photos
 

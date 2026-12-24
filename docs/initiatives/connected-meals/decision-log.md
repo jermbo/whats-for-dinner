@@ -1,11 +1,12 @@
 ---
 title: "Decision log: connected meals"
 summary: "The options and the decisions for recipes that belong together: a meal with its sides, a recipe that makes food for a different recipe, and a list with no noise from salt and water."
-parent: ../../README.md
-updated: 2026-12-23
+parent: ../README.md
+status: built
+versions: [v0.13.0]
 ---
 
-[Wiki](../../README.md) / Decision log: connected meals
+[Wiki](../../README.md) / [Initiatives](../README.md) / Decision log: connected meals
 
 # Decision log: connected meals
 

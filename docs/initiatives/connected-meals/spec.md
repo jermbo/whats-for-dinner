@@ -3,10 +3,9 @@ title: "Spec: connected meals"
 summary: "What the plugin does for recipes that belong together, from the plan to the stove, and for a list with no salt and water."
 parent: decision-log.md
 status: agreed
-updated: 2026-12-23
 ---
 
-[Wiki](../../README.md) / [Decision log: connected meals](decision-log.md) / Spec
+[Wiki](../../README.md) / [Initiatives](../README.md) / [Decision log: connected meals](decision-log.md) / Spec
 
 # Spec: connected meals
 

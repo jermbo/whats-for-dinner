@@ -2,7 +2,6 @@
 title: Suggestions
 summary: "How the plugin decides that a food item needs a look, which reason and group it shows, and what occurs when you accept, skip, or never ask."
 parent: staples.md
-updated: 2026-12-23
 ---
 
 [Wiki](../README.md) / [Shopping](shopping.md) / [Staples](staples.md) / Suggestions
@@ -47,7 +46,7 @@ The stage Extras shows the groups in this sequence: "Out", "Low", "Use-by date",
 Above the suggestions, the stage can have two groups of questions. An answer can take a row off the list, so they come first. The count of the stage counts them too.
 
 - **"Same food?"** is for a new name on the list that can be a staple, such as "Kosher salt". The [match](match.md) page tells what "Same as Salt" and "Different" write.
-- **"Do you have these?"** is for the [staples](staples.md) of the kind "Seldom" that a meal needs.
+- **"Do you have these?"** is for the staples of the kind "Seldom" that a meal needs.
 
 ## You see the facts, and you decide
 

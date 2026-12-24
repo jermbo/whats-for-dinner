@@ -1,10 +1,12 @@
 ---
 title: "Decision log: holiday planner"
 summary: "The options and the decisions for an occasion with many dishes, such as a holiday or a birthday: one note, and a part of the kitchen that lists each occasion."
-parent: ../../README.md
+parent: ../README.md
+status: built
+versions: [v0.11.0, v0.12.0]
 ---
 
-[Wiki](../../README.md) / Decision log: holiday planner
+[Wiki](../../README.md) / [Initiatives](../README.md) / Decision log: holiday planner
 
 # Decision log: holiday planner
 

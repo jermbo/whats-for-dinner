@@ -2,7 +2,6 @@
 title: Unit test stories
 summary: "The user stories of the unit tests in version 0.8.0: ten pieces of work, one for each critical path, with the sequence in which they depend on each other."
 parent: ../README.md
-updated: 2026-10-20
 ---
 
 [Wiki](../../README.md) / [Features](../README.md) / Unit test stories

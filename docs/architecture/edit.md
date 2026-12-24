@@ -2,7 +2,6 @@
 title: Edit
 summary: "How a recipe goes back into intake: the button Edit, which part of the note goes into which field, and what stays when you save."
 parent: intake.md
-updated: 2026-12-23
 ---
 
 [Wiki](../README.md) / [Recipes](recipes.md) / [Intake](intake.md) / Edit

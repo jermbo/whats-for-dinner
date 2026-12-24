@@ -2,7 +2,6 @@
 title: Finish each dish and then the meal
 summary: "One tap takes the food of a dish out of the pantry, and the last page of the meal shows all of it for a check."
 parent: connected-meals-stories.md
-updated: 2026-12-23
 persona: Cook
 depends-on: [connected-meals-cook-the-full-meal.md]
 status: built

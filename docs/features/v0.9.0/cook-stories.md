@@ -2,7 +2,6 @@
 title: Cook stories
 summary: "The user stories of Cook Mode in version 0.9.0: a way out from the first page, and no timer that stops with no warning."
 parent: ../README.md
-updated: 2026-10-21
 ---
 
 [Wiki](../../README.md) / [Features](../README.md) / Cook stories

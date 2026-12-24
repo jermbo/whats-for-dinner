@@ -2,7 +2,6 @@
 title: Recipe note
 summary: "The exact form of a recipe note: the parts of the RecipeMD format, what the plugin permits more, and why a note is not a recipe."
 parent: recipes.md
-updated: 2026-12-23
 ---
 
 [Wiki](../README.md) / [Recipes](recipes.md) / Recipe note
@@ -81,7 +80,7 @@ Each section is a dish of its own when you [cook the meal](cook-a-meal.md). Food
 ## What the plugin permits more
 
 - **Properties.** The note can have properties above the title. The plugin reads the recipe below them, but it never writes a property.
-- **A link as a name.** An ingredient can be a link to its food item: `*300 g* [[Pantry/Rice|rice]]`. [Intake](intake.md) writes these links.
+- **A link as a name.** An ingredient can be a link to its food item: `*300 g* [[Larder/Pantry/Rice|rice]]`. [Intake](intake.md) writes these links.
 - **A link as the title.** Some writers make the title a link, such as `# [[Apple Pie]]`, so that the title and the file name stay the same. The kitchen shows each link of the title as Obsidian does in reading view: "Apple Pie", or the name after `|`. The note keeps its brackets: "Edit" writes the title back as it was, and the link in the [meal plan note](plan-note.md) gets the name with no brackets.
 - **The source.** The first line of the description can be "Source: One Pan Wonders, page 46", with a source photo on each line below it. The description is free text in the format, so this is correct RecipeMD.
 - **Preparation.** A callout of the type "prep" tells what you must do [before you cook](preparation.md).
@@ -103,4 +102,3 @@ The recipe list shows each note that fails, with its reason and the button "[Con
 ## Further reading
 
 - [Amounts](amounts.md): the forms of a number and the units that the plugin reads.
-- [Steps](steps.md): how the plugin divides the instructions for Cook Mode.

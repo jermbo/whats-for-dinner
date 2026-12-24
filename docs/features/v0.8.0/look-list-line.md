@@ -2,7 +2,6 @@
 title: List line
 summary: "A new piece for a line of a list, with its name, a small line, and one number, so an item looks the same in each list."
 parent: look-stories.md
-updated: 2026-10-20
 persona: Shopper
 depends-on: [look-one-type-scale.md, look-space-lines-corners-and-controls.md]
 status: built

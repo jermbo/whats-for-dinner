@@ -2,7 +2,6 @@
 title: Fill a shelf in a row
 summary: "Add to pantry stays open after each food, with the same place, and a count adds many packages of one food with one tap."
 parent: pantry-fill-stories.md
-updated: 2026-10-27
 persona: Keeper
 depends-on: []
 status: built

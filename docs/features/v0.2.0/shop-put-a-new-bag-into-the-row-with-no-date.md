@@ -2,7 +2,6 @@
 title: Put a new bag into the row with no date
 summary: "The keeper puts food away, and an amount with a use-by date goes into the row of the same place that has no date."
 parent: shop-stories.md
-updated: 2026-10-17
 persona: Keeper
 depends-on: [shop-give-the-facts-of-each-item.md]
 status: built

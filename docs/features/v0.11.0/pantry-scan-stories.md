@@ -2,7 +2,6 @@
 title: Pantry scan stories
 summary: "The user stories of version 0.11.0 that make a scan fast: the form fills in each fact, asks only for the use-by date, and opens the camera by itself after \"Correct\"."
 parent: ../README.md
-updated: 2026-11-01
 ---
 
 [Wiki](../../README.md) / [Features](../README.md) / Pantry scan stories

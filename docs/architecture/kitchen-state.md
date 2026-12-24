@@ -2,7 +2,6 @@
 title: Kitchen state
 summary: "The object between the notes and the screens: its copy of the vault, the path of a change, and the file of each write."
 parent: notes-of-the-kitchen.md
-updated: 2026-12-23
 ---
 
 [Wiki](../README.md) / [Notes of the kitchen](notes-of-the-kitchen.md) / Kitchen state
@@ -53,7 +52,7 @@ A screen does not call a write directly. It calls an action of one subject of th
 | `kitchen.setup`   | `setup-actions.ts`  | The plugin home, its folders, the places, and the first food of setup.               |
 | `kitchen.occasion` | `occasion-actions.ts` | The notes of the [occasions](occasion.md): a new occasion, its dishes, their marks, its guests, its tasks, and its deletion. |
 
-Two more files help them. `photo-actions.ts` puts a photo of a recipe or of a brand in its folder `Photos`. `tried.ts` shows a notice when a write fails.
+Four more files help them. `photo-actions.ts` puts a photo of a recipe or of a brand in its folder `Photos`. `product-lookup.ts` asks the internet for the product of a barcode. `path-in-use.ts` tells if a name is taken. `tried.ts` shows a notice when a write fails.
 
 The type of a host tells what a file needs, such as the paths and some calls of Obsidian. The kitchen state gives the file an object of that type. So you can read an action file with no knowledge of the state.
 
@@ -79,7 +78,7 @@ The state also keeps the part that the kitchen shows: Pantry, Recipes, Plan, Sho
 
 The state also reads and writes the saved session of [Cook day](cook-day.md#the-session-stays). The session is in the local storage of Obsidian, one entry for each occasion, on this device only. The state gives a session back only when it is fresh: the occasion is active, and the session is less than 36 hours old. A session with nothing to keep is removed. It is not in the vault, so it does not sync.
 
-The session of a [full meal](cook-a-meal.md) is stored in the same way, one entry for each meal. It ends when the meal is finished, when you remove the meal, or after 36 hours.
+The session of a full meal is stored in the same way, one entry for each meal. It ends when the meal is finished, when you remove the meal, or after 36 hours.
 
 ## Further reading
 

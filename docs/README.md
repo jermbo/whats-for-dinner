@@ -60,6 +60,7 @@ Start with the page that has your question. Each page goes one step down, to mor
 | How does each screen get the same look?   | [Look](architecture/look.md)                                 |
 | What does a word mean?                    | [Glossary](glossary.md)                                      |
 | Who uses the plugin, and in which moment? | [Personas](personas.md)                                      |
+| Why is a part as it is?                   | [Initiatives](initiatives/README.md)                         |
 | How does an idea become code?             | [Workflow](standards/workflow.md)                            |
 | How is the code written?                  | [Code standards](standards/code-standards.md)                |
 | How is a rule tested?                     | [Unit tests](standards/unit-tests.md)                        |

@@ -2,7 +2,6 @@
 title: Test the match of an ingredient
 summary: "The maker gets tests of how an ingredient finds its food item by name, and if the pantry has enough of it."
 parent: unit-test-stories.md
-updated: 2026-10-20
 persona: Maker
 depends-on: [unit-tests-run-the-tests.md]
 status: built

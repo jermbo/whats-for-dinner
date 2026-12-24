@@ -2,11 +2,10 @@
 title: "Spec: style guide"
 summary: "The scope of the style guide: a design system of tokens and shared pieces that each screen of the plugin follows, and that you confirm by eye on the phone."
 parent: decision-log.md
-updated: 2026-10-20
 status: agreed
 ---
 
-[Wiki](../../README.md) / [Decision log: style guide](decision-log.md) / Spec: style guide
+[Wiki](../../README.md) / [Initiatives](../README.md) / [Decision log: style guide](decision-log.md) / Spec: style guide
 
 # Spec: style guide
 

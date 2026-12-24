@@ -4,7 +4,7 @@ summary: 'The words of the initiative "shopping list", which are all in the wiki
 parent: decision-log.md
 ---
 
-[Wiki](../../README.md) / [Decision log: shopping list](decision-log.md) / Glossary: shopping list
+[Wiki](../../README.md) / [Initiatives](../README.md) / [Decision log: shopping list](decision-log.md) / Glossary: shopping list
 
 # Glossary: shopping list
 

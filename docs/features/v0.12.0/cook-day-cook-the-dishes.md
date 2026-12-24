@@ -2,7 +2,6 @@
 title: Cook the dishes at the same time
 summary: "The cook opens Cook day, sees the dishes in the sequence of their starts, and swaps between dishes that are in Cook Mode."
 parent: cook-day-stories.md
-updated: 2026-11-21
 persona: Cook
 depends-on: [cook-day-set-the-times.md]
 status: built

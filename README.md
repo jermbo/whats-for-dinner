@@ -2,7 +2,7 @@
 
 **Plan dinner when you're calm. Eat well when you're not.**
 
-<!-- Screenshot: the four parts on a phone, side by side (Pantry, Recipes, Plan, Shop), and Cook Mode. -->
+<!-- Screenshot: the parts on a phone, side by side (Pantry, Recipes, Plan, Shop, Occasions), and Cook Mode. -->
 
 ## 6:14 pm, Wednesday
 
@@ -54,6 +54,10 @@ Everything is plain Markdown in your vault: every recipe, every food, every rece
 
 <!-- Screenshot: Cook Mode, one step with a running timer. -->
 
+**Occasions.** For Thanksgiving or a birthday, keep the guests, the menu, and who's bringing what in one place. A week ahead, the food for your own dishes joins your shopping list. On the day, **Cook day** works back from when you want to eat and tells you when to start each dish, so the turkey and the green beans land on the table together.
+
+<!-- Screenshot: Cook day, with "Serve in 3h 12m" and one dish that must start soon. -->
+
 ## Recipes that last
 
 Recipes are plain Markdown in the [RecipeMD](https://recipemd.org/specification.html) format:
@@ -100,6 +104,7 @@ Larder/
   Pantry/Photos/      brand photos
   Shopping/           the next trip and past receipts
   Shopping/Items/     non-food items, such as batteries
+  Occasions/          one note per holiday or party
   Meal plan.md        this week's meals
 ```
 
@@ -109,8 +114,9 @@ The plugin also writes to your recipes folder: new recipes, their photos, and a 
 
 | Command          | What it does                                     |
 | ---------------- | ------------------------------------------------ |
-| Open the kitchen | Opens Pantry, Recipes, Plan, and Shop.           |
+| Open the kitchen | Opens Pantry, Recipes, Plan, Shop, and Occasions. |
 | Add recipe       | Adds a new recipe, line by line.                 |
+| New occasion     | Starts a holiday or a party with a name and a day. |
 | Edit recipe      | Edits the recipe note you have open.             |
 | Open the gallery | Shows past meals of the open recipe, with photos. |
 

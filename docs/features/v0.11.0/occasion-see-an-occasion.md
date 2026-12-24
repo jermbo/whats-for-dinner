@@ -2,7 +2,6 @@
 title: See an occasion
 summary: "The planner opens an occasion and sees it on one page: the ink card, who brings what, and the menu by course."
 parent: occasion-stories.md
-updated: 2026-10-31
 persona: Planner
 depends-on: []
 status: built

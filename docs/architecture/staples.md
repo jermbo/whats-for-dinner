@@ -2,7 +2,6 @@
 title: Staples
 summary: "How the food that you always want gets a label, and how the kind of that label tells the plugin when to ask about it."
 parent: shopping.md
-updated: 2026-12-23
 ---
 
 [Wiki](../README.md) / [Shopping](shopping.md) / Staples
@@ -40,7 +39,7 @@ A staple that is low or out, and that a meal of the week needs, is not a suggest
 
 ## "Do you have these?"
 
-The question is in the stage Extras, above the [suggestions](suggestions.md), with the meals that need the staple.
+The question is in the stage Extras, above the suggestions, with the meals that need the staple.
 
 - **"Have it"** ends the question for this trip. If the pantry has no row of the staple, the plugin adds a row with the text "some", because the food is there and you do not weigh it.
 - **"Buy"** puts the staple on the list.

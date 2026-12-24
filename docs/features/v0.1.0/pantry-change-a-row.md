@@ -2,7 +2,6 @@
 title: Change a row
 summary: "The keeper changes the place, the amount, the use-by date, or the low line of one row in a form."
 parent: pantry-stories.md
-updated: 2026-10-18
 persona: Keeper
 depends-on:
   [

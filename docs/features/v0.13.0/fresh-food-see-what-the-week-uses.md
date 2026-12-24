@@ -2,7 +2,6 @@
 title: See how much fresh food the week uses
 summary: "A board at the top of Recipes shows each food that goes bad soon, and each meal of the week fills its bar."
 parent: fresh-food-stories.md
-updated: 2026-12-23
 persona: Planner
 depends-on: []
 status: built

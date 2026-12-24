@@ -2,7 +2,6 @@
 title: Drag a package on the card
 summary: "A tap on a line opens the card of the first design. A drag on a package snaps it to a quarter or to one, and 'Done' writes the note."
 parent: pantry-stories.md
-updated: 2026-10-19
 persona: Keeper
 depends-on: [pantry-see-all-packages-on-one-bar.md]
 status: built

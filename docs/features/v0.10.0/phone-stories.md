@@ -2,7 +2,6 @@
 title: Phone stories
 summary: "The user stories of version 0.10.0 that fix the kitchen on a phone: room for the bar of Obsidian, a drag that Obsidian does not take, and a linked title that shows its name."
 parent: ../README.md
-updated: 2026-10-27
 ---
 
 [Wiki](../../README.md) / [Features](../README.md) / Phone stories

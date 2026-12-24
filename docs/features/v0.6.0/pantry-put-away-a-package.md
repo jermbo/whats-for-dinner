@@ -2,7 +2,6 @@
 title: Put away a package
 summary: "Each line of put away makes one package in the new form: full for a measure, the size for a count."
 parent: pantry-stories.md
-updated: 2026-10-19
 persona: Keeper
 depends-on: [pantry-keep-a-level-or-a-count.md]
 status: built

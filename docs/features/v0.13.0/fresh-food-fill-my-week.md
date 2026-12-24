@@ -2,7 +2,6 @@
 title: Fill the week with one tap
 summary: "Fill my week adds the few meals that use the most of the fresh food, and Undo takes them out."
 parent: fresh-food-stories.md
-updated: 2026-12-23
 persona: Planner
 depends-on: [see-what-the-week-uses]
 status: built

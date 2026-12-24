@@ -20,13 +20,13 @@ store: Market A
 Mum comes on Friday.
 
 - [ ] Soap
-- [ ] [[Shopping/Items/Batteries|Batteries]]
-- [x] [[Pantry/Lime|Lime]]
-- [x] [[Pantry/Avocados|Avocados]]
-- [x] [[Pantry/Taco seasoning|Taco seasoning]] · [[Taco seasoning - Brand A.jpg]]
+- [ ] [[Larder/Shopping/Items/Batteries|Batteries]]
+- [x] [[Larder/Pantry/Lime|Lime]]
+- [x] [[Larder/Pantry/Avocados|Avocados]]
+- [x] [[Larder/Pantry/Taco seasoning|Taco seasoning]] · [[Taco seasoning - Brand A.jpg]]
 ```
 
-The note has the name "Next trip". It is in the shopping folder of the [settings](settings.md), which starts as `Shopping`. If the note is not there, the plugin makes it with your first action: a tap on a row of the list, a suggestion that you accept, or an item that you add.
+The note has the name "Next trip". It is in the shopping folder of the [settings](settings.md), which starts as `Larder/Shopping`. If the note is not there, the plugin makes it with your first action: a tap on a row of the list, a suggestion that you accept, or an item that you add.
 
 ## One task is one item
 
@@ -50,9 +50,9 @@ A name can find the wrong food item, or no food item. A link is exact, and Obsid
 
 An item is in the pantry when its link goes to a note of the pantry folder. Such an item goes into the pantry at [put away](put-away.md). The soap and the batteries change nothing there, unless you put "Into the pantry" on for them.
 
-The plugin follows a link as Obsidian does. So `[[Lime]]`, with no folder, is the note `Pantry/Lime`.
+The plugin follows a link as Obsidian does. So `[[Lime]]`, with no folder, is the note `Larder/Pantry/Lime`.
 
-The note of a link does not have to exist. A recipe needs quinoa, and the pantry has no note for it. The task is `- [x] [[Pantry/Quinoa|Quinoa]]`, and put away makes the note.
+The note of a link does not have to exist. A recipe needs quinoa, and the pantry has no note for it. The task is `- [x] [[Larder/Pantry/Quinoa|Quinoa]]`, and put away makes the note.
 
 An item of your own that no note has, such as the batteries, links into the items folder of the settings. The plugin makes no note for it. If you click the link, Obsidian makes the note in that folder.
 

@@ -2,7 +2,6 @@
 title: Plan a party with no chart
 summary: "Cook day has the schedule and the dishes, and no timeline."
 parent: connected-meals-stories.md
-updated: 2026-12-23
 persona: Cook
 depends-on: []
 status: built

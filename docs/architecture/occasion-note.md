@@ -2,7 +2,6 @@
 title: Occasion note
 summary: "The exact form of the note of an occasion: its date, one task line for each dish with its fields, the guests, the tasks below \"To do\", and what the plugin changes."
 parent: occasion.md
-updated: 2026-12-23
 ---
 
 [Wiki](../README.md) / [Occasion](occasion.md) / Occasion note
@@ -67,7 +66,7 @@ Each task line below the heading `## To do` is a task of the occasion, such as `
 
 ## What the plugin changes
 
-The plugin changes only the task lines and the guest lines. All other text stays.
+The plugin changes only the task lines, the guest lines, and the properties `serve` and `buy`. All other text stays.
 
 - **A new dish** is a new line after the last dish. With no dish, it goes above the first heading `## Guests` or `## To do`, or at the end of the note.
 - **A new guest** is a line at the end of the guest list. With no list, the plugin writes `## Guests` above `## To do`, or at the end of the note.

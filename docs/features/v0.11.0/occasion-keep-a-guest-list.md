@@ -2,7 +2,6 @@
 title: Keep a guest list
 summary: "The planner keeps the guest list of an occasion: each guest with a party size, the total that comes, and who can get a job."
 parent: occasion-stories.md
-updated: 2026-10-31
 persona: Planner
 depends-on: [occasion-see-an-occasion]
 status: built

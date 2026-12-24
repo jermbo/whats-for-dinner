@@ -2,7 +2,6 @@
 title: Keep the top in view
 summary: "The nav of the kitchen, the head of the part, and its bar stay at the top while the list of each part scrolls."
 parent: kitchen-stories.md
-updated: 2026-10-19
 persona: Keeper
 depends-on: []
 status: built

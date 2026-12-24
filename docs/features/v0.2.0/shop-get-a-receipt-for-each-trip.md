@@ -2,7 +2,6 @@
 title: Get a receipt for each trip
 summary: "The keeper puts the cart away, and the open note becomes the receipt of that day."
 parent: shop-stories.md
-updated: 2026-10-13
 persona: Keeper
 depends-on: [shop-keep-the-cart-in-the-shopping-note.md]
 status: built

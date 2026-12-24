@@ -2,7 +2,6 @@
 title: See each place as a bin
 summary: "Each group of the Pantry part is a card with its state in its head, the cards flow in columns, and food that is out is a dashed tag."
 parent: kitchen-stories.md
-updated: 2026-10-19
 persona: Keeper
 depends-on: []
 status: built

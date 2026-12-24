@@ -2,7 +2,6 @@
 title: Fresh food stories
 summary: "The user stories of version 0.13.0 for a recipe list that starts from the food that goes bad: the board, the groups, and Fill my week."
 parent: ../README.md
-updated: 2026-12-23
 ---
 
 [Wiki](../../README.md) / [Features](../README.md) / Fresh food stories

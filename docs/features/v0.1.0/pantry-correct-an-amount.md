@@ -2,7 +2,6 @@
 title: Correct an amount with the bar
 summary: "The keeper drags the bar of a row to the amount that is really there."
 parent: pantry-stories.md
-updated: 2026-10-18
 persona: Keeper
 depends-on: [pantry-see-the-level.md]
 status: built

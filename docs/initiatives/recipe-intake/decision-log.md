@@ -1,10 +1,12 @@
 ---
 title: "Decision log: recipe intake"
 summary: "The options and the decisions to make a recipe note from a web page, a family card, or a cookbook, and to keep a photo of each step."
-parent: ../../README.md
+parent: ../README.md
+status: built
+versions: [v0.4.0]
 ---
 
-[Wiki](../../README.md) / Decision log: recipe intake
+[Wiki](../../README.md) / [Initiatives](../README.md) / Decision log: recipe intake
 
 # Decision log: recipe intake
 

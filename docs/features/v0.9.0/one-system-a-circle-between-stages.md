@@ -2,7 +2,6 @@
 title: A circle between stages
 summary: "A change of stage in the Shop grows a circle of paper from the point of the tap over the stage, and the new stage is under it."
 parent: one-system-stories.md
-updated: 2026-10-21
 persona: Shopper
 depends-on: [one-system-a-circle-to-a-screen.md]
 status: built

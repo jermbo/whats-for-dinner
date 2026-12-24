@@ -4,7 +4,7 @@ summary: 'The new words of the initiative "brands and photos", each with one mea
 parent: decision-log.md
 ---
 
-[Wiki](../../README.md) / [Decision log: brands and photos](decision-log.md) / Glossary: brands and photos
+[Wiki](../../README.md) / [Initiatives](../README.md) / [Decision log: brands and photos](decision-log.md) / Glossary: brands and photos
 
 # Glossary: brands and photos
 

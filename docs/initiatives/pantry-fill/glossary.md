@@ -2,10 +2,9 @@
 title: "Glossary: pantry fill"
 summary: "The new words of the initiative pantry fill: the scan, the lookup, the product, and the barcode of a brand."
 parent: decision-log.md
-updated: 2026-10-27
 ---
 
-[Wiki](../../README.md) / [Decision log: pantry fill](decision-log.md) / Glossary: pantry fill
+[Wiki](../../README.md) / [Initiatives](../README.md) / [Decision log: pantry fill](decision-log.md) / Glossary: pantry fill
 
 # Glossary: pantry fill
 

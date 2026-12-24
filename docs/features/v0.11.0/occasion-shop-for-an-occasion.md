@@ -2,7 +2,6 @@
 title: Shop for an occasion
 summary: "The planner sees what the occasion needs to buy, and the food of your dishes goes on the shopping list from 7 days before the day, at its scale."
 parent: occasion-stories.md
-updated: 2026-10-31
 persona: Planner
 depends-on: [occasion-see-an-occasion.md]
 status: built

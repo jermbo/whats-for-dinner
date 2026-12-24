@@ -2,7 +2,6 @@
 title: Project facts
 summary: "The facts of this project that the workflow skills read: the pages, the commands, and where the owner tests."
 parent: workflow.md
-updated: 2026-10-31
 ---
 
 [Wiki](../README.md) / [Workflow](workflow.md) / Project facts
@@ -26,7 +25,7 @@ The workflow skills hold the method, and they are the same in each project. This
 | Vision                | `docs/vision.md`                          |
 | Glossary              | `docs/glossary.md`                        |
 | Personas              | `docs/personas.md`                        |
-| Initiatives           | `docs/initiatives/<slug>/`                |
+| Initiatives           | `docs/initiatives/<slug>/`, each one listed with its label in `docs/initiatives/README.md` |
 | Stories               | `docs/features/<version>/`                |
 | What the product does | `docs/features/README.md`                 |
 | Architecture          | `docs/architecture/`                      |
@@ -39,6 +38,8 @@ This wiki has its own pages for the rules of the pages and of the code. For each
 | ---------- | ------------------------------------------- |
 | Page rules | `docs/standards/documentation-standards.md` |
 | Code rules | `docs/standards/code-standards.md`          |
+
+A page has no field `updated`. Git has the date of each change.
 
 ## Forms
 
@@ -79,7 +80,7 @@ The page [Layers](layers.md) tells each layer, and which layer can import which.
 | Layer     | Folders or files                                                     |
 | --------- | -------------------------------------------------------------------- |
 | Shell     | `main.ts`, `kitchen-view.svelte.ts`, `settings-tab.ts`               |
-| Interface | `ui/`                                                                |
+| Screen    | `ui/`                                                                |
 | State     | `kitchen-state.svelte.ts`, `kitchen/`, `read-properties.ts`          |
 | Domain    | Each other folder: one for each subject, and `units.ts`, `dates.ts` |
 

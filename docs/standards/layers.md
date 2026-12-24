@@ -38,7 +38,7 @@ The shell and the state are the only files that import Obsidian. That is 14 file
 
 ## The folders of the domain tell what the plugin is
 
-The folders of the domain have names from the kitchen: `pantry`, `recipes`, `plan`, `shop`, `cook`, and `intake`. Three more have the name of their one subject: `match`, `setup`, and `recipemd` for the format of a recipe. A reader who sees only the names of the folders knows that this is a kitchen. A folder with the name `utils` or `helpers` tells nothing, so the code has none.
+The folders of the domain have names from the kitchen: `pantry`, `recipes`, `plan`, `shop`, `cook`, `occasion`, and `intake`. Three more have the name of their one subject: `match`, `setup`, and `recipemd` for the format of a recipe. A reader who sees only the names of the folders knows that this is a kitchen. A folder with the name `utils` or `helpers` tells nothing, so the code has none.
 
 ## An example: a new amount of rice
 

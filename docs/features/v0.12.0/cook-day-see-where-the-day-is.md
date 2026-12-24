@@ -2,7 +2,6 @@
 title: See where the day is
 summary: "Cook day shows the occasion as a place card, the state of each dish, what to start next, and a way to move the serve time."
 parent: cook-day-stories.md
-updated: 2026-11-21
 persona: Cook
 depends-on: [cook-day-know-when-to-start.md]
 status: built

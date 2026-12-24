@@ -2,7 +2,6 @@
 title: Open card
 summary: "How a card opens in each part: ink that spreads from your tap, the move to the top, the other cards that step back, paper for a form, and a circle to a screen of its own."
 parent: motion.md
-updated: 2026-12-23
 ---
 
 [Wiki](../README.md) / [Look](look.md) / [Motion](motion.md) / Open card

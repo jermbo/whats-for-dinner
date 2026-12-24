@@ -2,7 +2,6 @@
 title: Keep salt and water off the list
 summary: "Water is never on the list, two names of one food become one, and a short question replaces the staples that you seldom buy."
 parent: connected-meals-stories.md
-updated: 2026-12-23
 persona: Shopper
 depends-on: []
 status: built

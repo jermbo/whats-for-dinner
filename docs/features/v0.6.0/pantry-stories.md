@@ -2,7 +2,6 @@
 title: Pantry stories
 summary: "The user stories of the simple pantry in version 0.6.0: a level or a count for each package, one card with a bar that you drag, meals that take from the open package, brand verdicts, and a weekly audit."
 parent: ../README.md
-updated: 2026-10-19
 ---
 
 [Wiki](../../README.md) / [Features](../README.md) / Pantry stories

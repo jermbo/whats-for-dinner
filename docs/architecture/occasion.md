@@ -2,7 +2,6 @@
 title: Occasion
 summary: "A day with many dishes, such as Thanksgiving: one note, the Occasions part, guests and who brings what, and your dishes on the list a week before."
 parent: ../README.md
-updated: 2026-12-23
 ---
 
 [Wiki](../README.md) / Occasion
@@ -49,5 +48,4 @@ The occasion has a serve time, and each of your dishes has a time and a start. "
 
 ## Further reading
 
-- [Cook day](cook-day.md): the serve time, the start of each dish, and the screen of the day.
 - [Preparation](preparation.md): the work before the day, which the part shows for each of your dishes.

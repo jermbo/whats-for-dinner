@@ -2,7 +2,6 @@
 title: One ledger
 summary: "The bins of the Pantry have no card: each place is a head over a heavy rule across the full width, and its lines fill columns under it, so a wide tab has no empty column."
 parent: pantry-stories.md
-updated: 2026-10-21
 persona: Keeper
 depends-on: []
 status: built

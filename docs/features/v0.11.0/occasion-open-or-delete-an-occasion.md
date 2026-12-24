@@ -2,7 +2,6 @@
 title: Open or delete an occasion
 summary: "From \"⋯\" on the ink card, the planner opens the note of an occasion, or deletes it to the trash."
 parent: occasion-stories.md
-updated: 2026-10-31
 persona: Planner
 depends-on: [occasion-see-an-occasion]
 status: built

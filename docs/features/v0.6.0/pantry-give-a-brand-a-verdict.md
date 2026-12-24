@@ -2,7 +2,6 @@
 title: Give a brand a verdict
 summary: "A brand gets 'Buy again' or 'Avoid', and the photo in the store shows it."
 parent: pantry-stories.md
-updated: 2026-10-19
 persona: Shopper
 depends-on: []
 status: built

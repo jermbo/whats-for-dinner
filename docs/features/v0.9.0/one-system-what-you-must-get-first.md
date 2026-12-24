@@ -2,7 +2,6 @@
 title: What you must get first
 summary: "An open recipe shows the food that you lack first, with a meter that fills with the count and stickers that press on."
 parent: one-system-stories.md
-updated: 2026-10-21
 persona: Planner
 depends-on: [one-system-open-a-recipe-card.md]
 status: built

@@ -2,7 +2,6 @@
 title: See the occasions
 summary: "The planner finds each occasion in a fifth part of the kitchen, Occasions: the next one first as an ink card, the others as rows, with filters and sequences."
 parent: occasion-stories.md
-updated: 2026-10-31
 persona: Planner
 depends-on: []
 status: built

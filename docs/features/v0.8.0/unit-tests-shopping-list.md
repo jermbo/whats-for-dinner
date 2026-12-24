@@ -2,7 +2,6 @@
 title: Test the shopping list
 summary: "The maker gets tests of the rows of the shopping list: the needs of the planned meals minus the pantry, and the food that is past its date."
 parent: unit-test-stories.md
-updated: 2026-10-20
 persona: Maker
 depends-on: [unit-tests-run-the-tests.md]
 status: built

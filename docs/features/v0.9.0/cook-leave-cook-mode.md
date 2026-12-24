@@ -2,7 +2,6 @@
 title: Leave Cook Mode
 summary: "The cook leaves Cook Mode with Back from the first page, and Cook Mode asks first when a timer is running."
 parent: cook-stories.md
-updated: 2026-10-21
 persona: Cook
 depends-on: []
 status: built

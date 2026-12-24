@@ -20,7 +20,7 @@ The spec gives that answer on one page. It gives no reasons. Each line names the
 
 | Part                       | Form                                                                             |
 | -------------------------- | -------------------------------------------------------------------------------- |
-| Metadata                   | The four fields of a page, and `status`: `draft`, and then `agreed`.             |
+| Metadata                   | The three fields of a page, and `status`: `draft`, and then `agreed`.             |
 | The problem                | Two or three sentences: which persona, in which moment, and what is hard today.  |
 | The solution               | What that persona can do when the work is done, with one example.                |
 | In scope                   | A numbered list. Each line is one thing that a persona does or the plugin shows. |
@@ -56,7 +56,7 @@ A line of the scope with no decision is not agreed. It goes back to the grill.
 
 ## The file
 
-A spec is the file `spec.md` in `initiatives/<slug>/`, and its parent is the decision log. An initiative has one spec. When a decision changes after the agreement, the log changes first, and then the spec.
+A spec is the file `spec.md` in `initiatives/<slug>/`, and its parent is the decision log. An initiative has one spec. When a decision changes after the agreement, the log changes first, and then the spec. The spec stays `agreed` when the work is done: the label of the decision log tells what is built.
 
 ## Further reading
 

@@ -12,7 +12,7 @@ The plugin makes your vault a kitchen that knows what it has. This page tells wh
 
 ## The first open sets up the vault
 
-The first time that you open the kitchen in a new vault, [setup](../architecture/setup.md) asks four things: where your recipes are, the name of the folder for the notes of the plugin, the places of your kitchen, and the first food. A checklist of staples adds food with a tap and an amount. Then the four parts open, and the pantry has your food.
+The first time that you open the kitchen in a new vault, [setup](../architecture/setup.md) asks four things: where your recipes are, the name of the folder for the notes of the plugin, the places of your kitchen, and the first food. A checklist of staples adds food with a tap and an amount. Then the kitchen opens, and the pantry has your food.
 
 ## The pantry knows what you have, and where
 
@@ -70,7 +70,7 @@ The [list](../architecture/shopping.md) is the plan minus the pantry. If two mea
 
 Water is never on the list. "Cold butter" is butter, and for a name such as "kosher salt", the plugin asks one time if it is your salt. For food that you seldom buy, such as salt and sugar, a short question comes before the trip: "Do you have these?".
 
-Some food you want always, plan or no plan: bread, eggs, salt. You label such food as a [staple](../architecture/staples.md), and you tell how often you buy it. The plugin then suggests it when it needs a look: it is low, its date is near, or its time is over. One tap puts it on the list, and one tap skips it. Food that a meal needs gets a suggestion too, when the pantry has it [past its date](../architecture/past-its-date.md).
+Some food you want always, plan or no plan: bread, eggs, salt. You label such food as a [staple](../architecture/staples.md), and you tell how often you buy it. The plugin then suggests it when it needs a look: it is low, its date is near, or its time is over. One tap puts it on the list, and one tap skips it. Food with no label gets a suggestion too, when it is out, low, near its date, or [past its date](../architecture/past-its-date.md).
 
 In the store, each row shows the [photo of each package](../architecture/brands.md) that you buy, so you find it on the shelf with no name to read. A tap shows the photo large, and "In cart" records the brand that you took. A new package gets its photo from the row, with one hand. In the Pantry, you give a brand a name and a new photo later.
 

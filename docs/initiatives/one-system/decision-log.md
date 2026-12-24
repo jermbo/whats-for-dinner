@@ -1,11 +1,12 @@
 ---
 title: "Decision log: one system"
 summary: "The decisions that give the four parts one design system: the look of the Pantry, with one language of motion that starts at the point of your tap."
-parent: ../../README.md
-updated: 2026-10-21
+parent: ../README.md
+status: built
+versions: [v0.9.0]
 ---
 
-[Wiki](../../README.md) / Decision log: one system
+[Wiki](../../README.md) / [Initiatives](../README.md) / Decision log: one system
 
 # Decision log: one system
 

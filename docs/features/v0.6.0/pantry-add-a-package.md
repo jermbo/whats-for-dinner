@@ -2,7 +2,6 @@
 title: Add a package
 summary: "'+ Add package' on the card adds a full package with the size of the newest package of this place, and gives it the handle."
 parent: pantry-stories.md
-updated: 2026-10-19
 persona: Keeper
 depends-on: [pantry-drag-a-package-on-the-card.md]
 status: built

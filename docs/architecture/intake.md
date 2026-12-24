@@ -2,7 +2,6 @@
 title: Intake
 summary: "How you make a recipe note from a card or a cookbook: one line at a time, with the food item of each line, and a correct note at Save."
 parent: recipes.md
-updated: 2026-12-23
 ---
 
 [Wiki](../README.md) / [Recipes](recipes.md) / Intake
@@ -19,7 +18,7 @@ The plugin does not divide a line. "salt and pepper" is one line, so type two li
 
 An ingredient line that ends with a colon, such as "Dry:", is a group. "Save" writes it as the heading `## Dry`, and the ingredients below it are in that group.
 
-A step that ends with a colon, such as "Gravy:", is a heading too. "Save" writes `## Gravy`, and the numbers of the steps start again below it. With a group of ingredients of the same name, it is a [recipe section](recipe-note.md).
+A step that ends with a colon, such as "Gravy:", is a heading too. "Save" writes `## Gravy`, and the numbers of the steps start again below it. With a group of ingredients of the same name, it is a recipe section.
 
 ## Each line shows what the plugin read
 
@@ -43,7 +42,7 @@ A line with two food items gets no link. The best pasta depends on the pantry on
 
 A line with no food item shows the chip "New: Buttermilk". With no tap, "Save" makes a stub: a [food item note](food-item-note.md) with that name in the pantry folder, with no property and no row. So the ingredient connects to the pantry, and the Shop part shows the food as [out](suggestions.md). Two lines with the same new food make one stub.
 
-A line such as "kosher salt" must not become a second food item when the pantry has salt. When Salt is a staple, the line also has the button "Same as Salt". It makes "Kosher salt" an other name of Salt for each recipe, as the [match](match.md) page tells.
+A line such as "kosher salt" must not become a second food item when the pantry has salt. When Salt is a staple, the line also has the button "Same as Salt". It makes "Kosher salt" an other name of Salt for each recipe, as the match page tells.
 
 For one line only, a tap on the chip opens a find field with the food items of the pantry. Tap "Salt", and the line links to it: `_1 tsp_ [[Larder/Pantry/Salt|kosher salt]]`.
 
@@ -75,6 +74,5 @@ You type "Crepes", "6 crepes", "200 g flour", "2 eggs", and the step "Mix all th
 
 ## Further reading
 
-- [Recipe note](recipe-note.md): each part of the format that "Save" writes.
 - [Convert](convert.md): how intake starts with the text of a note that is not a recipe.
 - [Edit](edit.md): how intake starts with the text of a recipe, and what stays.

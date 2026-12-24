@@ -1,10 +1,12 @@
 ---
 title: "Decision log: pantry onboarding"
 summary: "The options and the decisions for the first run of the plugin: places, vault setup, and the first food in the pantry."
-parent: ../../README.md
+parent: ../README.md
+status: built
+versions: [v0.3.0]
 ---
 
-[Wiki](../../README.md) / Decision log: pantry onboarding
+[Wiki](../../README.md) / [Initiatives](../README.md) / Decision log: pantry onboarding
 
 # Decision log: pantry onboarding
 
@@ -29,7 +31,7 @@ A new vault has no pantry notes and no places that the screens can show. The sho
 2. **The data file keeps a list of place names.** The UI uses that list for chips, filters, put away, and add food, even when a place has no row yet. Rows in food item notes still hold where each amount lives. The reason: the cook names storage before any food exists. An option that was rejected: places derived only from rows, as today.
 3. **Onboarding starts the first time the user opens the Kitchen tab**, until the user finishes it. A flag in the data file records when onboarding is done. Until then, the kitchen guides setup instead of the four parts. The reason: wrong folders or note shapes break the plugin; setup is not optional. Options that were rejected: start in Obsidian settings only, and skip onboarding to use the kitchen first.
 4. **Places and folders are editable in two places.** An in-kitchen first-run flow sets them up; the Obsidian plugin settings tab edits them later at the desk. The reason: the wizard fits the phone; power users already use settings. Options that were rejected: in-kitchen only, or settings only with no wizard.
-5. **Onboarding includes vault setup, not only places.** Plugin-owned notes are grouped under a [plugin home](glossary.md#plugin-home) so an existing vault is not littered at the root. Recipes stay outside that group. A parent named `What's for Dinner` with Recipes inside is rejected. Today defaults are root-level `Pantry`, `Shopping`, and `Meal plan.md`, as in the test vault. This decision changes the page [Settings](../../architecture/settings.md) when the spec is written.
+5. **Onboarding includes vault setup, not only places.** Plugin-owned notes are grouped under a [plugin home](glossary.md) so an existing vault is not littered at the root. Recipes stay outside that group. A parent named `What's for Dinner` with Recipes inside is rejected. Today defaults are root-level `Pantry`, `Shopping`, and `Meal plan.md`, as in the test vault. This decision changes the page [Settings](../../architecture/settings.md) when the spec is written.
 6. **After places, first fill offers an optional checklist of common staples.** The user taps items to add and can set an amount or skip. The reason: a calm moment at the desk can batch-add food; add food still handles anything else. An option that was rejected: only the empty message and the plus button.
 7. **Recipes never live under the plugin home.** Onboarding selects or creates a recipes folder beside the home, such as an existing `Recipes/` folder. The reason: recipe notes must stay if the user deletes plugin-owned data. An option that was rejected: recipes as a child of the plugin home.
 8. **The plugin home holds only food items, shopping, items of your own, and the meal plan note.** Receipts stay in the shopping folder. The reason: one folder is the unit of removal. An option that was rejected: mixing other vault content into the home.

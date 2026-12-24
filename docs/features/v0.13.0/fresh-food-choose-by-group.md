@@ -2,7 +2,6 @@
 title: Choose a recipe by what you can do
 summary: "The recipes are in four groups, and each row has its name and one fact."
 parent: fresh-food-stories.md
-updated: 2026-12-23
 persona: Planner
 depends-on: [see-what-the-week-uses]
 status: built

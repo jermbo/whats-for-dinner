@@ -4,7 +4,7 @@ summary: 'The new words of the initiative "recipe intake", each with one meaning
 parent: decision-log.md
 ---
 
-[Wiki](../../README.md) / [Decision log: recipe intake](decision-log.md) / Glossary: recipe intake
+[Wiki](../../README.md) / [Initiatives](../README.md) / [Decision log: recipe intake](decision-log.md) / Glossary: recipe intake
 
 # Glossary: recipe intake
 

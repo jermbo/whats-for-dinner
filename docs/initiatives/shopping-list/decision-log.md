@@ -1,10 +1,12 @@
 ---
 title: "Decision log: shopping list"
 summary: "The options and the decisions for a list that has more than the meals, a note for each shopping trip, and a put away that records the price."
-parent: ../../README.md
+parent: ../README.md
+status: built
+versions: [v0.2.0]
 ---
 
-[Wiki](../../README.md) / Decision log: shopping list
+[Wiki](../../README.md) / [Initiatives](../README.md) / Decision log: shopping list
 
 # Decision log: shopping list
 

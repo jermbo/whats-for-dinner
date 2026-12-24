@@ -2,7 +2,6 @@
 title: Cook a note that has a few recipes
 summary: "A note with a turkey, a stock, and a gravy gives three dishes on the stove, and no step is lost."
 parent: connected-meals-stories.md
-updated: 2026-12-23
 persona: Cook
 depends-on: [connected-meals-cook-the-full-meal.md]
 status: built

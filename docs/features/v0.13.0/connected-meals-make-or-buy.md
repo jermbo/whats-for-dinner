@@ -2,7 +2,6 @@
 title: Make the food that a recipe needs, or buy it
 summary: "When a recipe needs food that a different recipe makes, the plugin plans to make it, and one tap changes it to buy."
 parent: connected-meals-stories.md
-updated: 2026-12-23
 persona: Planner
 depends-on: [connected-meals-finish-the-dishes.md]
 status: built

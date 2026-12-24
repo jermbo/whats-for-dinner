@@ -2,7 +2,6 @@
 title: Cook day
 summary: "How the plugin plans the day of an occasion: the time and the start of each dish, the screen that shows the day, the four states of a dish, and the alarm of a start."
 parent: occasion.md
-updated: 2026-12-23
 ---
 
 [Wiki](../README.md) / [Occasion](occasion.md) / Cook day
@@ -66,7 +65,7 @@ A dish that you open stays open behind the screen. Its page, its counter, its ch
 
 ## The alarm of a start
 
-At the start of a dish that is not open, the alarm of [Cook Mode](timers.md) rings one time, with a banner "Time to start Beef tacos". "Open" shows the dish and stops the alarm, and "OK" stops it. A dish that is already late when you open the screen has the colour and no alarm. The screen asks the device to keep the screen on, so the alarm can ring. A phone cannot ring when Obsidian is shut, so the colour that you see when you look is the part that always works.
+At the start of a dish that is not open, the alarm of Cook Mode rings one time, with a banner "Time to start Beef tacos". "Open" shows the dish and stops the alarm, and "OK" stops it. A dish that is already late when you open the screen has the colour and no alarm. The screen asks the device to keep the screen on, so the alarm can ring. A phone cannot ring when Obsidian is shut, so the colour that you see when you look is the part that always works.
 
 ## The session stays
 
@@ -80,7 +79,7 @@ At the start of a dish that is not open, the alarm of [Cook Mode](timers.md) rin
 
 **A timer that ended while you were away** shows "Time is up" when you come back. It makes no sound, unless the setting "Sound for a timer that ended while you were away" is on. A timer rings only while Cook day or Cook Mode is open. Exit with a running timer gives a notice about it.
 
-**It ends** when its dish is finished, with "Discard", when the occasion is no longer active, or after 36 hours. A session with no open dish and no tick is removed.
+**It ends** when its dish is finished, with "Discard", when the occasion is no longer active, or after 36 hours. A session with no open dish is removed.
 
 ## What the plugin writes
 
@@ -88,6 +87,4 @@ In the vault, "Cook day" changes the note of the occasion in three ways only: th
 
 ## Further reading
 
-- [Occasion note](occasion-note.md): the exact form of `serve`, the time, and the start.
-- [Cook Mode](cook-mode.md): the pages that "Cook day" shows for one dish.
 - [Cook day stories](../features/v0.12.0/cook-day-stories.md): each rule as a story with checks.

@@ -2,10 +2,9 @@
 title: "Glossary: unit tests"
 summary: 'The new words of the initiative "unit tests", each with one meaning, until the wiki glossary gets them.'
 parent: decision-log.md
-updated: 2026-10-20
 ---
 
-[Wiki](../../README.md) / [Decision log: unit tests](decision-log.md) / Glossary: unit tests
+[Wiki](../../README.md) / [Initiatives](../README.md) / [Decision log: unit tests](decision-log.md) / Glossary: unit tests
 
 # Glossary: unit tests
 

@@ -2,7 +2,6 @@
 title: Test the dates
 summary: "The maker gets tests of use soon and of past its date, with the clock of the test set to one day."
 parent: unit-test-stories.md
-updated: 2026-10-20
 persona: Maker
 depends-on: [unit-tests-run-the-tests.md]
 status: built

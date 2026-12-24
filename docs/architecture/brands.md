@@ -29,7 +29,7 @@ The plugin renames no photo and deletes no photo. The link in the note is the co
 | Moment                                | What the photo makes                                    |
 | ------------------------------------- | ------------------------------------------------------- |
 | The form of a food item in the Pantry | A brand that you can give a name and a new photo.       |
-| "Add to pantry", also in setup        | The same, for a new food item.                          |
+| "Add to pantry" in setup              | The same, for a new food item.                          |
 | The row of the stage Shop             | A brand with no name, shown large with "In cart".       |
 | The open line of put away             | A brand with no name, selected for the line.            |
 
@@ -39,7 +39,7 @@ Some brands you want again, and some you never want again. In the store, the que
 
 Each photo of a brand with a verdict has a small mark: an olive check for "Buy again", and a tomato cross for "Avoid". The mark shows in the Shop part and at put away, so you see it on the shelf in one look. A brand with no verdict has no mark.
 
-The note keeps the verdict after a middle dot, on the line of the brand: `- Brand A · buy again`, and `- Brand B · avoid`. The [food item note](food-item-note.md) page has the full form.
+The note keeps the verdict after a middle dot, on the line of the brand: `- Brand A · buy again`, and `- Brand B · avoid`. The food item note page has the full form.
 
 ## A barcode finds the package
 

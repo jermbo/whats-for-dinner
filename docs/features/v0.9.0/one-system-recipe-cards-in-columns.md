@@ -2,7 +2,6 @@
 title: Recipe cards in columns
 summary: "The recipe cards flow down in columns, as the bins of the Pantry, so an open card makes only its own column longer and no space is empty next to it."
 parent: one-system-stories.md
-updated: 2026-10-21
 persona: Planner
 depends-on: []
 status: built

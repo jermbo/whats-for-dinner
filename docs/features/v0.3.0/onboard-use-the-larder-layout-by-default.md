@@ -5,7 +5,6 @@ parent: onboard-stories.md
 persona: Writer
 depends-on: []
 status: built
-updated: 2026-10-17
 ---
 
 [Wiki](../../README.md) / [Features](../README.md) / [Onboard stories](onboard-stories.md) / Use the Larder layout by default

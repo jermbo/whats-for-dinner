@@ -2,7 +2,6 @@
 title: Space, lines, corners, and controls
 summary: "Six space jobs, three line widths, the corner tokens, and two control heights, so each part has the same gaps, edges, and targets."
 parent: look-stories.md
-updated: 2026-10-20
 persona: Keeper
 depends-on: [look-colour-roles-in-the-two-schemes.md]
 status: built

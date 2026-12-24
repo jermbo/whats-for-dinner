@@ -1,11 +1,12 @@
 ---
 title: "Decision log: style guide"
 summary: "The state of the look today, as counts from the code, and each decision that makes the look of the plugin uniform before version 1.0."
-parent: ../../README.md
-updated: 2026-10-20
+parent: ../README.md
+status: built
+versions: [v0.8.0]
 ---
 
-[Wiki](../../README.md) / Decision log: style guide
+[Wiki](../../README.md) / [Initiatives](../README.md) / Decision log: style guide
 
 # Decision log: style guide
 

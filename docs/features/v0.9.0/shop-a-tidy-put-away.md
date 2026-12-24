@@ -2,7 +2,6 @@
 title: A tidy Put away
 summary: "Put away keeps its form in the list and its receipt, with one chevron for each part that opens, plain buttons with a mark, and a count that runs up."
 parent: shop-stories.md
-updated: 2026-10-21
 persona: Keeper
 depends-on: []
 status: built

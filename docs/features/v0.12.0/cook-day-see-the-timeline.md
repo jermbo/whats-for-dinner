@@ -2,7 +2,6 @@
 title: See the day on a timeline
 summary: "Cook day has a timeline of the whole day, with one bar for each dish, also for a dish that is done."
 parent: cook-day-stories.md
-updated: 2026-11-21
 persona: Cook
 depends-on: [cook-day-cook-the-dishes.md]
 status: built

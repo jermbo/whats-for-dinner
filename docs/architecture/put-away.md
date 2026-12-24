@@ -56,7 +56,7 @@ No empty fact stops the two actions. The pantry must be correct first, and a pri
 
 ## The receipt keeps the work
 
-When the stage opens with a cart, the [receipt](receipt.md) starts as a note in the shopping folder, with `status: active`. Each line has a row with the facts that the plugin proposes. Each correction goes into its row, and a line that is in the pantry has "yes" in the column "Done". The stage reads the facts from that note. So a restart of Obsidian, or your phone after Obsidian Sync, shows the work where you stopped.
+When the stage opens with a cart, the receipt starts as a note in the shopping folder, with `status: active`. Each line has a row with the facts that the plugin proposes. Each correction goes into its row, and a line that is in the pantry has "yes" in the column "Done". The stage reads the facts from that note. So a restart of Obsidian, or your phone after Obsidian Sync, shows the work where you stopped.
 
 ## The trip ends with its last item
 

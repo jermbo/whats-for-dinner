@@ -2,7 +2,6 @@
 title: Look
 summary: "How the plugin keeps one look on each screen: three kinds of token, one naming rule, and shared pieces that hold the look."
 parent: ../README.md
-updated: 2026-10-20
 ---
 
 [Wiki](../README.md) / Look

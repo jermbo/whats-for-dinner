@@ -2,7 +2,6 @@
 title: Add the sides that you cooked before
 summary: "The cook adds the sides of a meal with one tap each, from the dishes of the last meals, on the card of the recipe or of the meal."
 parent: connected-meals-stories.md
-updated: 2026-12-23
 persona: Cook
 depends-on: []
 status: built

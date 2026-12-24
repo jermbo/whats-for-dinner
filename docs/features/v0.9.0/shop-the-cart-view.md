@@ -2,7 +2,6 @@
 title: The cart view
 summary: "A tap on the cart grows a dark circle into the cart view, which fills the stage. A tap on a row flies its name back to the shelf. Put away starts here."
 parent: shop-stories.md
-updated: 2026-10-21
 persona: Shopper
 depends-on: [shop-the-shelf-and-the-cart.md]
 status: built

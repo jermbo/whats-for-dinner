@@ -5,7 +5,6 @@ parent: recipes-stories.md
 persona: Writer
 depends-on: [recipes-add-a-recipe-one-line-at-a-time.md, recipes-pick-tags-and-see-a-title-in-use.md, recipes-keep-the-source-and-its-photos.md]
 status: built
-updated: 2026-10-18
 ---
 
 [Wiki](../../README.md) / [Features](../README.md) / [Recipes stories](recipes-stories.md) / Convert a note that fails

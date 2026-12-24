@@ -2,7 +2,6 @@
 title: Cook a meal
 summary: "The screen for a meal with more than one dish: which dishes it has, how you go from one to the other, when their food leaves the pantry, and what the session keeps."
 parent: cook-mode.md
-updated: 2026-12-23
 ---
 
 [Wiki](../README.md) / [Cook Mode](cook-mode.md) / Cook a meal
@@ -60,5 +59,4 @@ The beef tacos have the sides Refried beans and Mexican rice. You start the rice
 
 ## Further reading
 
-- [Made food](made-food.md): how a food finds its recipe.
 - [Cook day](cook-day.md): the screen for a party, with a start time for each dish.

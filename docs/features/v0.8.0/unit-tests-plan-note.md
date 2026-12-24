@@ -2,7 +2,6 @@
 title: Test the plan note
 summary: "The maker gets tests that a meal is added, changed, and removed in the plan note, that your own text stays, and that a bad line does not stop the reader."
 parent: unit-test-stories.md
-updated: 2026-10-20
 persona: Maker
 depends-on: [unit-tests-run-the-tests.md]
 status: built

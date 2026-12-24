@@ -2,7 +2,6 @@
 title: Plan stories
 summary: "The user stories of the weekly Plan in version 0.9.0: one list of meals as options, a meal with its sides, a day that is optional, and no week to reset."
 parent: ../README.md
-updated: 2026-10-21
 ---
 
 [Wiki](../../README.md) / [Features](../README.md) / Plan stories

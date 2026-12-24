@@ -2,7 +2,6 @@
 title: Start from a past occasion
 summary: "The planner starts a new occasion from a past one: the dishes, the persons, the scales, and the tasks with no day come into the new note."
 parent: occasion-stories.md
-updated: 2026-10-31
 persona: Planner
 depends-on: [occasion-start-an-occasion.md]
 status: built

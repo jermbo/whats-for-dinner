@@ -92,7 +92,7 @@ A brand with no name and a verdict is `- · avoid`, with its photo on the line b
 
 ## What the plugin changes
 
-The plugin writes the table, `aliases`, `different-from`, `staple`, `bought`, `size`, `check`, and the list items of the section "Brands". All other text stays, so you can write your own text in the note.
+The plugin writes the table, `aliases`, `different-from`, `staple`, `suggest`, `bought`, `size`, `check`, and the list items of the section "Brands". All other text stays, so you can write your own text in the note.
 
 The plugin writes the table again with the four columns of this page, in the sequence `Place`, `Left`, `Size`, `Use by`. A column of your own does not stay.
 

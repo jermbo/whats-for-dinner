@@ -7,7 +7,6 @@ depends-on:
   - onboard-use-the-larder-layout-by-default.md
   - onboard-keep-places-in-the-data-file.md
 status: built
-updated: 2026-10-17
 ---
 
 [Wiki](../../README.md) / [Features](../README.md) / [Onboard stories](onboard-stories.md) / Start setup and pick the recipes folder

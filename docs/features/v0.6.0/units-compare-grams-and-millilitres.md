@@ -2,7 +2,6 @@
 title: Compare grams and millilitres
 summary: "One rough rule, 1 ml = 1 g, lets a spoon of sugar compare with a bag of 250 g."
 parent: units-stories.md
-updated: 2026-10-19
 persona: Planner
 depends-on: []
 status: built

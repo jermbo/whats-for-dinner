@@ -2,7 +2,6 @@
 title: Use soon
 summary: "How a use-by date on one row moves through the plugin: a badge in the pantry, a recipe at the top, the first food out, and a suggestion when the date is past."
 parent: pantry.md
-updated: 2026-12-23
 ---
 
 [Wiki](../README.md) / [Pantry](pantry.md) / Use soon
@@ -45,9 +44,8 @@ At the end of a meal, the [open package](end-of-a-meal.md) gives its food first,
 
 ## What the Shop part shows
 
-A date that is near changes nothing on the list, because the meal uses the food. A date that is past is different. Food that a meal needs and that is [past its date](past-its-date.md) is a suggestion, so that you look at it before the day of the meal.
+A date changes nothing on the list, because the plugin cannot know if the food is good. But food with a date that is near is a suggestion, so that you look at it before you shop. Food that is [past its date](past-its-date.md) is one too.
 
 ## Further reading
 
 - [Recipes](recipes.md): the full rule for the sequence of the recipe list.
-- [End of a meal](end-of-a-meal.md): all that the plugin writes when you finish a meal.

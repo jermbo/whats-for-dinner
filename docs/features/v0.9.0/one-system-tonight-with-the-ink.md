@@ -2,7 +2,6 @@
 title: Tonight with the ink
 summary: "The flag Tonight spreads the ink from the star, as on an open recipe."
 parent: one-system-stories.md
-updated: 2026-10-21
 persona: Cook
 depends-on: [one-system-open-a-recipe-card.md]
 status: built

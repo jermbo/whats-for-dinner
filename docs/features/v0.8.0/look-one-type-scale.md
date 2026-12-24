@@ -2,7 +2,6 @@
 title: One type scale
 summary: "Six font sizes in rem and three line heights, so the name of an item has one size in each list, and the text follows the zoom of the reader."
 parent: look-stories.md
-updated: 2026-10-20
 persona: Shopper
 depends-on: [look-colour-roles-in-the-two-schemes.md]
 status: built

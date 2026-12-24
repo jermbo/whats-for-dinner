@@ -1,11 +1,12 @@
 ---
 title: "Decision log: pantry fill"
 summary: "The options and the decisions that make the first fill of the pantry fast: a barcode scan that fills in the facts, and a form that stays open for the next food."
-parent: ../../README.md
-updated: 2026-11-01
+parent: ../README.md
+status: built
+versions: [v0.10.0, v0.11.0]
 ---
 
-[Wiki](../../README.md) / Decision log: pantry fill
+[Wiki](../../README.md) / [Initiatives](../README.md) / Decision log: pantry fill
 
 # Decision log: pantry fill
 

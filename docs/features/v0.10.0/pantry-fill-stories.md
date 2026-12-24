@@ -2,7 +2,6 @@
 title: Pantry fill stories
 summary: "The user stories of version 0.10.0 that make the first fill of the pantry fast: a form that stays open with a count, and a barcode scan."
 parent: ../README.md
-updated: 2026-10-27
 ---
 
 [Wiki](../../README.md) / [Features](../README.md) / Pantry fill stories

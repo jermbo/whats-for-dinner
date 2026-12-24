@@ -1,11 +1,12 @@
 ---
 title: "Decision log: unit tests"
 summary: "The state of today and each decision about the unit tests that the plugin needs before version 1.0, with its reason."
-parent: ../../README.md
-updated: 2026-10-20
+parent: ../README.md
+status: built
+versions: [v0.8.0]
 ---
 
-[Wiki](../../README.md) / Decision log: unit tests
+[Wiki](../../README.md) / [Initiatives](../README.md) / Decision log: unit tests
 
 # Decision log: unit tests
 

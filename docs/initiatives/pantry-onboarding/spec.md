@@ -5,7 +5,7 @@ parent: decision-log.md
 status: agreed
 ---
 
-[Wiki](../../README.md) / [Decision log: pantry onboarding](decision-log.md) / Spec: pantry onboarding
+[Wiki](../../README.md) / [Initiatives](../README.md) / [Decision log: pantry onboarding](decision-log.md) / Spec: pantry onboarding
 
 # Spec: pantry onboarding
 

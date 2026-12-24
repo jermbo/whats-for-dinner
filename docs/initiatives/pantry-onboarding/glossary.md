@@ -4,7 +4,7 @@ summary: "Words for this initiative that are not on the wiki glossary yet."
 parent: decision-log.md
 ---
 
-[Wiki](../../README.md) / [Decision log](decision-log.md) / Glossary
+[Wiki](../../README.md) / [Initiatives](../README.md) / [Decision log](decision-log.md) / Glossary
 
 # Glossary: pantry onboarding
 

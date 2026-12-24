@@ -1,11 +1,12 @@
 ---
 title: "Decision log: fresh food"
 summary: "The decisions for a recipe list that starts from the food that goes bad: the fresh food board, the groups by what you can do, and the button that fills the week."
-parent: ../../README.md
-updated: 2026-12-23
+parent: ../README.md
+status: built
+versions: [v0.13.0]
 ---
 
-[Wiki](../../README.md) / Decision log: fresh food
+[Wiki](../../README.md) / [Initiatives](../README.md) / Decision log: fresh food
 
 # Decision log: fresh food
 

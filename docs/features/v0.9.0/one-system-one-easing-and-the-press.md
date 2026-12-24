@@ -2,7 +2,6 @@
 title: One easing and the press
 summary: "Each motion of the plugin lands with one soft easing and no bounce, and each button drops a small circle at the finger when you press it."
 parent: one-system-stories.md
-updated: 2026-10-21
 persona: Shopper
 depends-on: []
 status: built

@@ -20,14 +20,16 @@ The test of a page is one question: after 90 seconds, can a new reader tell what
 
 | Rule                | Meaning                                                                                             |
 | ------------------- | --------------------------------------------------------------------------------------------------- |
-| One thought         | A page explains one thing completely. A part that needs more words gets its own page.               |
+| One thought         | A page explains one thing completely. A different thing gets its own page.                          |
 | One altitude        | A page is at one of four [altitudes](altitudes.md), from the full picture to the exact rule.        |
-| 60 to 90 seconds    | About 270 to 350 words of text.                                                                     |
+| Simple and direct   | About 350 words is a guide, not a limit. On a longer page, ask: can I say this more simply?         |
 | It teaches          | It gives the problem, the mechanism, and an example. A list of rules does not teach.                |
 | It is not a copy    | It tells something that no other page tells.                                                        |
 | It tells the system | It tells what the system does, and why. It must agree with the code, but it does not copy the code. |
 | It has no status    | It does not tell what is planned or what is done.                                                   |
 | It comes first      | A new feature or a new rule gets its page first. The code comes after the page.                     |
+
+Some ideas need more room to explain. Do not divide a page only because it is long.
 
 ## How a page is built
 

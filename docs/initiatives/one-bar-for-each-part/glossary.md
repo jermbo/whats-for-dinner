@@ -4,7 +4,7 @@ summary: 'The new words of the initiative "one bar for each part", each with one
 parent: decision-log.md
 ---
 
-[Wiki](../../README.md) / [Decision log: one bar for each part](decision-log.md) / Glossary: one bar for each part
+[Wiki](../../README.md) / [Initiatives](../README.md) / [Decision log: one bar for each part](decision-log.md) / Glossary: one bar for each part
 
 # Glossary: one bar for each part
 

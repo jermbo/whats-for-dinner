@@ -2,7 +2,6 @@
 title: See the food of each place
 summary: "The keeper sees each food in the group of its place, with its amount."
 parent: pantry-stories.md
-updated: 2026-10-18
 persona: Keeper
 depends-on: []
 status: built

@@ -2,10 +2,9 @@
 title: "Glossary: connected meals"
 summary: "The new words of the initiative that connects recipes, each with one meaning."
 parent: decision-log.md
-updated: 2026-12-23
 ---
 
-[Wiki](../../README.md) / [Decision log: connected meals](decision-log.md) / Glossary
+[Wiki](../../README.md) / [Initiatives](../README.md) / [Decision log: connected meals](decision-log.md) / Glossary
 
 # Glossary: connected meals
 

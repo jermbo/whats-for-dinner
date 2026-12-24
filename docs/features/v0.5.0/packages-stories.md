@@ -2,7 +2,6 @@
 title: Packages stories
 summary: "The user stories of one row for each package in version 0.5.0: seven pieces of work, with the sequence in which they depend on each other."
 parent: ../README.md
-updated: 2026-10-18
 ---
 
 [Wiki](../../README.md) / [Features](../README.md) / Packages stories

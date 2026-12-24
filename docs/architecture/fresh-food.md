@@ -2,7 +2,6 @@
 title: Fresh food
 summary: "How the plugin counts how much of the food that goes bad a recipe and the week use, and how Fill my week selects the meals."
 parent: recipes.md
-updated: 2026-12-23
 ---
 
 [Wiki](../README.md) / [Recipes](recipes.md) / Fresh food
@@ -74,6 +73,5 @@ On 20 October, the fresh food is spinach, milk, and bread. The ground beef of 17
 
 ## Further reading
 
-- [Use soon](use-soon.md): what a use-by date does in the other parts.
 - [Food past its date](past-its-date.md): what the Shop part does with old food that a meal needs.
 - [Shopping](shopping.md): how the meals that you add change the list.

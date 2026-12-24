@@ -2,7 +2,6 @@
 title: Say if old food is still good
 summary: "The planner answers Still good or Gone for each food past its date, and the plugin plans no meal for it before that."
 parent: fresh-food-stories.md
-updated: 2026-12-23
 persona: Planner
 depends-on: [see-what-the-week-uses]
 status: built

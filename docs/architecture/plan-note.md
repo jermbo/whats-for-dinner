@@ -2,7 +2,6 @@
 title: Plan note
 summary: "The exact form of the note that holds the plan: one task for each meal, one indented line for each side, what the plugin reads, and what it changes."
 parent: plan.md
-updated: 2026-12-23
 ---
 
 [Wiki](../README.md) / [Plan](plan.md) / Plan note
@@ -24,7 +23,7 @@ Mum comes on Friday.
 - [ ] [[Recipes/Chicken curry|Chicken curry]]
 ```
 
-A setting gives the name of the note. It starts as `Meal plan.md`. If the note is not there, the plugin makes it with your first meal.
+A setting gives the name of the note. It starts as `Larder/Meal plan.md`. If the note is not there, the plugin makes it with your first meal.
 
 ## One task is one meal
 

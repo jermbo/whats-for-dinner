@@ -2,7 +2,6 @@
 title: Tick the items into the cart
 summary: "The shopper ticks each row of the list into the cart, and sees the cart as one closed line under the list."
 parent: shop-stories.md
-updated: 2026-10-17
 persona: Shopper
 depends-on: [shop-move-between-the-three-stages.md, shop-keep-the-cart-in-the-shopping-note.md, shop-see-the-staples-that-need-a-look.md]
 status: built

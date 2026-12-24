@@ -2,7 +2,6 @@
 title: Put away one item at a time
 summary: "The keeper corrects one line at put away against the paper receipt, and puts only that item into the pantry with "Put away" in the open line."
 parent: shop-stories.md
-updated: 2026-10-17
 persona: Keeper
 depends-on: [shop-give-the-facts-of-each-item.md, shop-sort-the-list-in-the-order-of-the-store.md]
 status: built

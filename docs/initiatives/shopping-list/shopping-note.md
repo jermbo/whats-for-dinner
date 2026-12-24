@@ -4,7 +4,7 @@ summary: "The form of the note of one trip: a list of tasks while the trip is op
 parent: decision-log.md
 ---
 
-[Wiki](../../README.md) / [Decision log: shopping list](decision-log.md) / Shopping note
+[Wiki](../../README.md) / [Initiatives](../README.md) / [Decision log: shopping list](decision-log.md) / Shopping note
 
 # Shopping note
 

@@ -2,7 +2,6 @@
 title: See the food to check
 summary: "Food that the plugin cannot count is in the pantry, with the mark Check on the recipe card, in Get out, and on the meal card."
 parent: units-stories.md
-updated: 2026-10-19
 persona: Cook
 depends-on: []
 status: built

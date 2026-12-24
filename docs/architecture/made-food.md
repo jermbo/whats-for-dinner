@@ -2,7 +2,6 @@
 title: Made food
 summary: "How the plugin finds the recipe that makes an ingredient, when it plans to make that food, and how you change it to buy."
 parent: recipes.md
-updated: 2026-12-23
 ---
 
 [Wiki](../README.md) / [Recipes](recipes.md) / Made food
@@ -49,4 +48,3 @@ The screen of an [occasion](occasion.md) has the part "Also to make", with the f
 ## Further reading
 
 - [Recipe note](recipe-note.md): the form of a note with recipe sections.
-- [Match](match.md): how an ingredient finds its food item.

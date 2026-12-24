@@ -2,7 +2,6 @@
 title: Keep the screen on while you cook
 summary: "Cook Mode keeps the screen on with a second method when the device refuses the first one, and tells you when the two fail."
 parent: connected-meals-stories.md
-updated: 2026-12-23
 persona: Cook
 depends-on: []
 status: built

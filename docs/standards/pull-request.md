@@ -2,7 +2,6 @@
 title: Pull request
 summary: "The form of the message of a pull request: what changed, the choices that no story has, and the danger of the merge."
 parent: workflow.md
-updated: 2026-10-20
 ---
 
 [Wiki](../README.md) / [Workflow](workflow.md) / Pull request

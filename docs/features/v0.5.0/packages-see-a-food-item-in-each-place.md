@@ -2,7 +2,6 @@
 title: See a food item in each place
 summary: "The pantry shows one line for each food item in each place, with the total of its packages, and not one line for each row."
 parent: packages-stories.md
-updated: 2026-10-18
 persona: Keeper
 depends-on: [packages-keep-one-row-for-each-package.md]
 status: built

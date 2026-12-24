@@ -2,7 +2,6 @@
 title: Add to the list from the Pantry
 summary: "The keeper sees low food in the Pantry part and puts it on the list with one tap."
 parent: shop-stories.md
-updated: 2026-10-17
 persona: Keeper
 depends-on: [shop-add-an-item-of-your-own.md]
 status: built

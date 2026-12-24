@@ -2,7 +2,6 @@
 title: Open the last part
 summary: "The kitchen opens on the part that you used last: after you close the tab, and after a restart of Obsidian. Each device keeps its own part."
 parent: ../README.md
-updated: 2026-10-19
 persona: Keeper
 depends-on: []
 status: built

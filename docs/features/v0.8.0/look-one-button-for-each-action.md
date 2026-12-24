@@ -2,7 +2,6 @@
 title: One button for each action
 summary: "Each action of each part uses the shared Button, so it looks and responds the same, and a screen file keeps only its layout."
 parent: look-stories.md
-updated: 2026-10-20
 persona: Shopper
 depends-on: [look-one-type-scale.md, look-space-lines-corners-and-controls.md]
 status: built

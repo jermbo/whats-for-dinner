@@ -2,7 +2,6 @@
 title: Match
 summary: "How one ingredient of a recipe finds its food item in the pantry, and how the plugin decides if you have sufficient of it."
 parent: recipes.md
-updated: 2026-12-23
 ---
 
 [Wiki](../README.md) / [Recipes](recipes.md) / Match
@@ -21,7 +20,7 @@ A recipe says "2 chicken thighs". The note of the food item has the name `Chicke
 2. It looks for each food item with that name, or with that name as one of its other names. "Pasta" finds the two kinds of pasta.
 3. If it finds more than one food item, it uses the one that has the most.
 
-An ingredient can also be a link to a note, such as `[[Pantry/Rice|rice]]`. Then the name is the name of that note, and text after the link, such as ", cooked", is not a part of it.
+An ingredient can also be a link to a note, such as `[[Larder/Pantry/Rice|rice]]`. Then the name is the name of that note, and text after the link, such as ", cooked", is not a part of it.
 
 With no link, the name stops at a comma or a parenthesis. "salt, to taste" is salt, and "onion (diced)" is onion. The rest is a note of the recipe, not a different food.
 
@@ -63,4 +62,3 @@ The chicken curry wants 300 g of rice. The pantry has 500 g in the kitchen pantr
 
 - [Use soon](use-soon.md): how a match can move a recipe to the top of the list.
 - [Made food](made-food.md): how an ingredient finds a recipe that makes it.
-- [Shopping](shopping.md): what occurs with an ingredient that is missing or low.

@@ -2,7 +2,6 @@
 title: Never ask about a food item
 summary: "The planner skips a suggestion, and with one more tap the plugin never asks about that food item again."
 parent: shop-stories.md
-updated: 2026-10-17
 persona: Planner
 depends-on: [shop-see-all-food-that-needs-a-look.md, shop-label-a-staple.md]
 status: built

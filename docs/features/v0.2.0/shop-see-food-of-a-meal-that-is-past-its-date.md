@@ -2,7 +2,6 @@
 title: See food of a meal that is past its date
 summary: "The planner gets a suggestion for food that a meal needs, when the pantry has it past its use-by date."
 parent: shop-stories.md
-updated: 2026-10-13
 persona: Planner
 depends-on: [shop-see-the-staples-that-need-a-look.md]
 status: built

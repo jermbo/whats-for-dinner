@@ -2,7 +2,6 @@
 title: See the prices and the total
 summary: "The shopper sees the regular price of each row and the total of the trip, in the store and at put away."
 parent: shop-stories.md
-updated: 2026-10-17
 persona: Shopper
 depends-on: [shop-start-from-the-last-receipt.md, shop-tick-the-items-into-the-cart.md]
 status: built

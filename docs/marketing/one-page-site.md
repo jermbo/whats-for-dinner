@@ -2,7 +2,6 @@
 title: One-page marketing site
 summary: "Requirements for a single-page explainer that shows off What's for Dinner: the goal, the audience, the story, the features to highlight, and the cool details."
 parent: ../README.md
-updated: 2026-11-07
 ---
 
 [Wiki](../README.md) / Marketing / One-page site

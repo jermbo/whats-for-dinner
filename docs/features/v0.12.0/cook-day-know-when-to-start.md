@@ -2,7 +2,6 @@
 title: Know when to start
 summary: "Cook day shows a running timer on its dish, colours a dish that must start soon, and rings the alarm at the start time."
 parent: cook-day-stories.md
-updated: 2026-11-21
 persona: Cook
 depends-on: [cook-day-cook-the-dishes.md]
 status: built

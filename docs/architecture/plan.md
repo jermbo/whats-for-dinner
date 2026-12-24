@@ -2,7 +2,6 @@
 title: Plan
 summary: "How the week works: one list of meals as options, each meal with its sides, a flag for tonight, and no week to reset."
 parent: ../README.md
-updated: 2026-12-23
 ---
 
 [Wiki](../README.md) / Plan
@@ -55,7 +54,7 @@ The Plan has no find field, no sequence, and no filters. A week has 7 to 10 meal
 
 ## "Add a meal" opens the recipes
 
-"Add a meal" is the first control of the Plan, in the same place with 0 meals or 20. It opens the [Recipes](recipes.md) part in the sequence "Best for the pantry", so the recipes that use up your food come first. The recipe card adds the meal.
+"Add a meal" is the first control of the Plan, in the same place with 0 meals or 20. It opens the Recipes part in the sequence "Best for the pantry", so the recipes that use up your food come first. The recipe card adds the meal.
 
 ## An occasion is not in the Plan
 
@@ -63,7 +62,7 @@ An [occasion](occasion.md), such as Thanksgiving, has a note and a part of its o
 
 ## A cooked meal leaves
 
-When you finish the meal, it leaves the plan with its sides. A dish that you cooked before that says "Cooked" on the card, and its food is not on the list. The record of the meal stays in the recipe note, below "Cooked", as the [end of a meal](end-of-a-meal.md) tells. A meal that you did not cook stays as an option until you cook it or tap "Remove". So the plan has no "new week" to start: you add meals when you plan, and the plan is never empty by accident.
+When you finish the meal, it leaves the plan with its sides. A dish that you cooked before that says "Cooked" on the card, and its food is not on the list. The record of the meal stays in the recipe note, below "Cooked", as the end of a meal tells. A meal that you did not cook stays as an option until you cook it or tap "Remove". So the plan has no "new week" to start: you add meals when you plan, and the plan is never empty by accident.
 
 ## The plan is one note
 
@@ -81,5 +80,4 @@ The plugin changes only these lines. All other text of the note stays, so the no
 
 ## Further reading
 
-- [Shopping](shopping.md): what the plan puts on the shopping list.
-- [Cook Mode](cook-mode.md): what the button "Cook" opens.
+- [Use soon](use-soon.md): what a use-by date does before the food goes bad.

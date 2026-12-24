@@ -2,7 +2,6 @@
 title: Record the store of a trip
 summary: "The keeper selects the store of a trip with one tap, and the receipt has it."
 parent: shop-stories.md
-updated: 2026-10-13
 persona: Keeper
 depends-on: [shop-give-the-facts-of-each-item.md]
 status: built

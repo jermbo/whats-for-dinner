@@ -2,7 +2,6 @@
 title: Cook the full meal on one screen
 summary: "The cook opens a meal, sees each of its dishes, and goes from one to the other while each dish keeps its page and its timers."
 parent: connected-meals-stories.md
-updated: 2026-12-23
 persona: Cook
 depends-on: [connected-meals-suggested-sides.md]
 status: built

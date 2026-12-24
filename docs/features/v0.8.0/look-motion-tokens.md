@@ -2,7 +2,6 @@
 title: Motion tokens
 summary: "Three durations, two easings, and a piece token for each piece with its own motion, so one change of a token changes the motion of each card."
 parent: look-stories.md
-updated: 2026-10-20
 persona: Keeper
 depends-on: [look-colour-roles-in-the-two-schemes.md]
 status: built
