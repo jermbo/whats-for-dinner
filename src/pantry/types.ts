@@ -15,6 +15,7 @@ export type Stock = {
 	left: string;
 	// The package size. The plugin fills it in, so it is null only when the amount has no number.
 	size: Amount | null;
+	// The text of the column `Size`. It stays when the plugin cannot read it.
 	sizeText: string;
 	// The date as year-month-day, or null.
 	useBy: string | null;

@@ -1,12 +1,10 @@
 // The food that goes out of the pantry at the end of a meal: the ingredients that the plugin can
-// count, the new rows of their food items, and the food items to check.
+// count, and the food items to check.
 
 import type { IngredientMatch } from '../match/match';
 import { foodNameOf, showName } from '../match/names';
 import { isWater } from '../match/state-words';
 import type { FoodNote } from '../note';
-import { takeOut } from '../pantry/total';
-import type { Stock } from '../pantry/types';
 import type { Measure } from '../units';
 import { optionsOf } from './pick-food';
 
@@ -44,17 +42,4 @@ export function countMeal(matches: IngredientMatch[], picked: (string | null)[])
 		}
 	}
 	return { counted, others, check };
-}
-
-// The new rows of each food item that the meal used, by the path of its note. `used` tells, for
-// each counted ingredient, if you used it.
-export function stocksAfterMeal(counted: Counted[], used: boolean[]): Map<string, Stock[]> {
-	// Two ingredients can use the same food item, so each one starts with the rows that are left.
-	const stocks = new Map<string, Stock[]>();
-	counted.forEach((row, at) => {
-		if (!used[at]) return;
-		const food = row.first;
-		stocks.set(food.path, takeOut(stocks.get(food.path) ?? food.item.stocks, row.need));
-	});
-	return stocks;
 }

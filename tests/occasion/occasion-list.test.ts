@@ -1,11 +1,12 @@
 import { describe, expect, it } from 'vitest';
-import { countMeal, stocksAfterMeal } from '../../src/cook/out-of-pantry';
+import { countMeal } from '../../src/cook/out-of-pantry';
 import { indexFoods, matchRecipe } from '../../src/match/match';
 import type { FoodNote } from '../../src/note';
 import { readOccasion } from '../../src/occasion/occasion-note';
 import { listedDishes, scaleMatches, yourDishes } from '../../src/occasion/occasion-list';
 import type { Occasion } from '../../src/occasion/occasions';
 import { withFood } from '../../src/pantry/empty-row';
+import { takeOut } from '../../src/pantry/total';
 import { readFoodItem } from '../../src/pantry/food-item';
 import { mealOf, type Meal } from '../../src/plan/types';
 import { readRecipe } from '../../src/recipemd/parse';
@@ -148,7 +149,7 @@ describe('the end of Cook Mode for a dish at ×2', () => {
 		const { counted } = countMeal(matches, matches.map(() => null));
 		const carrots = counted.find((row) => row.name === 'carrots');
 		expect(carrots?.need).toEqual({ kind: 'mass', value: 1000 });
-		const stocks = stocksAfterMeal(counted, counted.map(() => true));
-		expect(withFood(stocks.get(CARROTS.path) ?? [])).toEqual([]);
+		const after = takeOut(CARROTS.item.stocks, { kind: 'mass', value: carrots?.need.value ?? 0 });
+		expect(withFood(after)).toEqual([]);
 	});
 });

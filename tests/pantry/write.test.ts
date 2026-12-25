@@ -97,19 +97,33 @@ describe('a bad food item note', () => {
 		expect(readStocks(note)).toHaveLength(2);
 	});
 
-	// Bug 1: the reader cannot convert a level of a size with no unit, and the row is written empty.
-	it.fails('the rice with a size "2" and no unit keeps "3/4" and "2" at a write', () => {
+	it('the rice with a size "2" and no unit keeps "3/4" and "2" at a write', () => {
 		const note = RICE.replace('| 3/4  | 2 kg  |', '| 3/4  | 2     |');
 		const [bag] = readStocks(replaceStocks(note, readStocks(note)));
 
 		expect([bag.left, bag.sizeText]).toEqual(['3/4', '2']);
 	});
 
-	// Bug 1: the same loss, for a row with "half" in `Left`.
-	it.fails('the rice with a row of `Left` "half" keeps its size 900 g at a write', () => {
+	it('the rice with a row of `Left` "half" keeps its size 900 g at a write', () => {
 		const note = RICE.replace('| full | 900 g |', '| half | 900 g |');
 		const [, bag] = readStocks(replaceStocks(note, readStocks(note)));
 
 		expect([bag.left, bag.sizeText]).toEqual(['half', '900 g']);
+	});
+
+	it('the eggs with "full" of 12 have 12 eggs, also after a write', () => {
+		const note = '| Place | Left | Size | Use by |\n| - | - | - | - |\n| Fridge | full | 12 | 2026-11-16 |\n';
+		const [carton] = readStocks(replaceStocks(note, readStocks(note)));
+
+		expect([carton.left, carton.amount?.factor, carton.sizeText]).toEqual(['12', 12, '12']);
+	});
+
+	it('a table of your own above the packages of the rice stays the same text at a write', () => {
+		const own = '| Water | Time |\n| ----- | ---- |\n| 2 cups | 15 min |';
+		const note = RICE.replace('| Place  ', `${own}\n\n| Place  `);
+		const text = replaceStocks(note, readStocks(note));
+
+		expect(text).toContain(own);
+		expect(readStocks(text)).toHaveLength(2);
 	});
 });

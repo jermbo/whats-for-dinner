@@ -6,10 +6,9 @@
 	import { lookUpProduct } from '../../kitchen/product-lookup';
 	import { isWater } from '../../match/state-words';
 	import type { FoodNote } from '../../note';
-	import { fullPackage, nextSize } from '../../pantry/card';
+	import { fullPackage, nextSize, type StockChange } from '../../pantry/card';
 	import { isOut, withFood } from '../../pantry/empty-row';
 	import type { StapleLabel } from '../../pantry/staple';
-	import type { Stock } from '../../pantry/types';
 	import {
 		attentionOf,
 		byLow,
@@ -186,11 +185,11 @@
 	const isOnList = (path: string) =>
 		kitchen.list.some((row) => row.key === path) || kitchen.cart.some((row) => row.key === path);
 
-	// "Done" of a card writes the rows that changed. A change of a food item to check tells that you
+	// "Done" of a card writes the packages that changed. A change of a food item to check tells that you
 	// looked at it.
-	async function write(food: FoodNote, rows: Stock[] | null) {
-		if (!rows) return;
-		if (!(await kitchen.pantry.changeStocks(food.path, () => rows))) return;
+	async function write(food: FoodNote, change: StockChange | null) {
+		if (!change) return;
+		if (!(await kitchen.pantry.changeStocks(food.path, change))) return;
 		if (food.item.check) await kitchen.pantry.setCheck(food.path, false);
 	}
 

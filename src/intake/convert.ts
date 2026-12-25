@@ -59,6 +59,8 @@ export function convertNote(text: string, noteName: string): IntakeStart {
 	let firstHeading = true;
 
 	for (const block of blocks) {
+		// A line of "---" is not text, and in a recipe it starts the ingredients.
+		if (block.type === 'rule') continue;
 		if (block.type === 'heading') {
 			const isTitle = firstHeading && nameKey(showName(block.text)) === nameKey(noteName);
 			firstHeading = false;

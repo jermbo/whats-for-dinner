@@ -3,7 +3,7 @@
 	import { slide } from 'svelte/transition';
 	import {
 		cardPackages,
-		cardRows,
+		cardChange,
 		filledOf,
 		fullPackage,
 		nextSize,
@@ -11,7 +11,8 @@
 		withPlace,
 		withStop,
 		withUseBy,
-		type CardPackage
+		type CardPackage,
+		type StockChange
 	} from '../../pantry/card';
 	import { levelOf } from '../../pantry/level';
 	import { totalOf } from '../../pantry/total';
@@ -31,8 +32,8 @@
 		places: string[];
 		// False while the card closes: its ink goes back.
 		open?: boolean;
-		// The rows to write, or null when nothing changed.
-		ondone: (rows: Stock[] | null) => void;
+		// The change to write, or null when nothing changed.
+		ondone: (change: StockChange | null) => void;
 		oncancel: () => void;
 		// Opens the form of the food item: its size, its other names, its staple, and its brands.
 		onfood: () => void;
@@ -43,7 +44,8 @@
 	const duration = $derived(tokenTime('change'));
 
 	// The packages as the card opened, in a sequence that stays until it closes.
-	const first = () => cardPackages(item.stocks, place);
+	const opened = (() => item.stocks)();
+	const first = () => cardPackages(opened, place);
 	let packages = $state<CardPackage[]>(first());
 	const emptied = new SvelteSet<string>();
 	const shown = $derived(packages.filter(({ key }) => !emptied.has(key)));
@@ -143,7 +145,7 @@
 		selected = (shown[at + 1] ?? shown[at - 1])?.key ?? null;
 	}
 
-	const done = () => ondone(cardRows(item.stocks, packages, emptied));
+	const done = () => ondone(cardChange(opened, packages, emptied));
 </script>
 
 <!--

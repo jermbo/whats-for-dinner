@@ -52,7 +52,7 @@ A screen does not call a write directly. It calls an action of one subject of th
 | `kitchen.setup`   | `setup-actions.ts`  | The plugin home, its folders, the places, and the first food of setup.               |
 | `kitchen.occasion` | `occasion-actions.ts` | The notes of the [occasions](occasion.md): a new occasion, its dishes, their marks, its guests, its tasks, and its deletion. |
 
-Four more files help them. `photo-actions.ts` puts a photo of a recipe or of a brand in its folder `Photos`. `product-lookup.ts` asks the internet for the product of a barcode. `path-in-use.ts` tells if a name is taken. `tried.ts` shows a notice when a write fails.
+Five more files help them. `food-writes.ts` changes food as a part of a larger step, such as the end of a meal: when the step fails, the food goes back. `photo-actions.ts` puts a photo of a recipe or of a brand in its folder `Photos`. `product-lookup.ts` asks the internet for the product of a barcode. `path-in-use.ts` tells if a name is taken. `tried.ts` shows a notice when a write fails.
 
 The type of a host tells what a file needs, such as the paths and some calls of Obsidian. The kitchen state gives the file an object of that type. So you can read an action file with no knowledge of the state.
 

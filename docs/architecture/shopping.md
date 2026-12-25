@@ -24,6 +24,7 @@ A meal can need food that the list does not show:
 - **Food that you make.** The list has the ingredients of its recipe, as [made food](made-food.md) tells.
 - **The food of a dish that you cooked.** It left the pantry already.
 - **Food in a unit that does not [compare](amounts.md).** A meal needs 1 onion, and the pantry has 1 kg of onions. The plugin cannot tell if that is enough, so it does not ask for more.
+- **Food in grams and in cups.** One meal needs 500 g of flour, and a second one needs 2 cups. The two come out of the same bag, so the plugin adds them before it compares.
 
 ## A low staple comes back in time
 

@@ -65,25 +65,58 @@ export function newestPlace(item: FoodItem): string | null {
 	return item.stocks.filter((stock) => stock.place && !isEmpty(stock)).at(-1)?.place ?? null;
 }
 
-// The rows that "Done" writes, or null when nothing changed. A package at 0 is empty, and the
-// write takes its row out.
-export function cardRows(stocks: Stock[], packages: CardPackage[], emptied: Set<string>): Stock[] | null {
-	const rows = [...stocks];
-	let changed = false;
+// The new rows from the rows that the note has now.
+export type StockChange = (now: Stock[]) => Stock[];
+
+// What "Done" writes, or null when nothing changed. A meal or your other device can change the note
+// while the card is open. So the change goes into the rows of now: food that is gone does not come
+// back, and a new package stays. A package at 0 is empty, and the write takes its row out.
+export function cardChange(
+	opened: Stock[],
+	packages: CardPackage[],
+	emptied: Set<string>
+): StockChange | null {
+	const added: Stock[] = [];
+	const changed: { at: number; next: Stock }[] = [];
 	for (const { key, at, stock } of packages) {
 		const next = emptied.has(key) ? withStop(stock, 0) : stock;
 		if (at === null) {
-			if (!emptied.has(key)) rows.push(next);
-			changed ||= !emptied.has(key);
-			continue;
+			if (!emptied.has(key)) added.push(next);
+		} else if (!sameRow(opened[at], next)) {
+			changed.push({ at, next });
 		}
-		const before = stocks[at];
-		if (!before || sameRow(before, next)) continue;
-		rows[at] = next;
-		changed = true;
 	}
-	return changed ? rows : null;
+	if (!added.length && !changed.length) return null;
+
+	return (now) => {
+		const places = findRows(opened, now);
+		const rows = [...now];
+		for (const { at, next } of changed) {
+			const index = places[at];
+			if (index !== null) rows[index] = withChange(now[index], opened[at], next);
+		}
+		return [...rows, ...added];
+	};
 }
 
-const sameRow = (a: Stock, b: Stock) =>
-	a.place === b.place && a.left === b.left && a.sizeText === b.sizeText && a.useBy === b.useBy;
+// The number in `now` of each row that the card opened with, or null for a package that is gone. The
+// rows that are the same come first, so that two jugs with one date do not change places.
+function findRows(opened: Stock[], now: Stock[]): (number | null)[] {
+	const free = new Set(now.keys());
+	const take = (row: Stock, isIt: (a: Stock, b: Stock) => boolean) => {
+		const index = [...free].find((at) => isIt(row, now[at])) ?? null;
+		if (index !== null) free.delete(index);
+		return index;
+	};
+	const same = opened.map((row) => take(row, sameRow));
+	return same.map((index, at) => index ?? take(opened[at], samePackage));
+}
+
+// A package that you only moved keeps the level of now, because a meal can have used some of it.
+const withChange = (now: Stock, before: Stock, next: Stock): Stock =>
+	before.left === next.left ? { ...now, place: next.place, useBy: next.useBy } : next;
+
+const samePackage = (a: Stock, b: Stock) =>
+	a.place === b.place && a.sizeText === b.sizeText && a.useBy === b.useBy;
+
+const sameRow = (a: Stock, b: Stock) => samePackage(a, b) && a.left === b.left;

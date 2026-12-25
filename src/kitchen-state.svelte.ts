@@ -220,6 +220,7 @@ export class Kitchen {
 	private plugin: Component;
 	private started = false;
 	private vault = new VaultBuffer();
+	private openedNotes = new Map<string, string>();
 	private shopMutable: ShopMutable = { puttingAway: false, pendingFacts: new Map() };
 	private writeFacts = debounce(
 		() => void tried('The receipt did not change', () => flushReceiptFacts(this.shopHost)),
@@ -406,6 +407,7 @@ export class Kitchen {
 			get rejected() {
 				return kitchen.rejected;
 			},
+			opened: kitchen.openedNotes,
 			keepConverted: (line) => {
 				kitchen.converted = line;
 			}
@@ -573,6 +575,8 @@ export class Kitchen {
 			cancelFactsWrite: () => kitchen.writeFacts.cancel(),
 			writeStoreSoon: (store) => kitchen.writeStore(store),
 			cancelTripStoreWrite: () => kitchen.writeStore.cancel(),
+			processFile: (path, change) => kitchen.pantryHost.processFile(path, change),
+			createFile: (path, text) => kitchen.pantryHost.createFile(path, text),
 			addStockTo: (path, stock) => addStockTo(kitchen.pantryHost, path, stock),
 			setStaple: (path, label) => setStaple(kitchen.pantryHost, path, label)
 		};

@@ -2,6 +2,8 @@
 // kitchen reads it at once, and you can read it with no plugin.
 
 import { parseAmount, splitList } from '../recipemd/amount';
+import { readBlocks } from '../recipemd/blocks';
+import { tagsOrYieldsIn } from '../recipemd/parse';
 import { groupOf, readLine } from './line';
 
 export type IntakeIngredient =
@@ -74,15 +76,18 @@ export function recipeText(draft: IntakeDraft): string {
 	const yields = draft.yields.trim();
 	const tags = draft.tags.map((tag) => tag.trim()).filter(Boolean);
 	const source = draft.source.trim();
+	// The format has no field for a source or a photo. Its description is free text, and it is the
+	// first part of the note that you see.
+	const about = [
+		source ? `Source: ${source}` : '',
+		draft.sourcePhotos.map((name) => `![[${name}]]`).join('\n'),
+		draft.description.trim()
+	];
 
 	const blocks = [
 		`# ${draft.title.trim()}`,
-		// The format has no field for a source or a photo. Its description is free text, and it is
-		// the first part of the note that you see.
-		source ? `Source: ${source}` : '',
-		draft.sourcePhotos.map((name) => `![[${name}]]`).join('\n'),
-		draft.description.trim(),
-		tags.length ? `_${tags.join(', ')}_` : '',
+		freeText(about.filter(Boolean).join('\n\n')),
+		tagsText(tags),
 		yields ? `**${yields}**` : '',
 		'---',
 		...ingredientBlocks(draft.ingredients),
@@ -91,6 +96,25 @@ export function recipeText(draft: IntakeDraft): string {
 		draft.after.trim()
 	];
 	return `${blocks.filter(Boolean).join('\n\n')}\n`;
+}
+
+// In the format, a rule ends the description, and a paragraph that is only italics or only bold is
+// the tags or the yields. In your own text they mean nothing of that. So a rule goes, and such a
+// paragraph keeps its words with no emphasis. Else the ingredients below it are lost.
+function freeText(text: string): string {
+	const lines = text.split('\n');
+	for (const block of readBlocks(lines).reverse()) {
+		const plain = block.type === 'rule' ? '' : tagsOrYieldsIn(block);
+		if (plain !== null) lines.splice(block.start, block.end - block.start, plain);
+	}
+	return lines.join('\n').replace(/\n{3,}/g, '\n\n').trim();
+}
+
+// An underscore in a tag, such as "one_pot", ends italics that start with an underscore.
+function tagsText(tags: string[]): string {
+	if (!tags.length) return '';
+	const mark = tags.some((tag) => tag.includes('_')) ? '*' : '_';
+	return `${mark}${tags.join(', ')}${mark}`;
 }
 
 // A list for each group, with its heading above it.

@@ -48,7 +48,7 @@ The group "Known" is closed, but it is not hidden. Its head has the number of it
 
 ## Two actions put food away, and you take each one
 
-You check the food against the paper receipt, one package at a time. The open line has "Put away", next to "Not bought". It puts only that package into the pantry, and the line slides off the screen.
+You check the food against the paper receipt, one package at a time. The open line has "Put away", next to "Not bought". It puts only that package into the pantry, and the line slides off the screen. When a write fails, that package is not in the pantry, and its line stays. So you can tap again, and no food goes in two times.
 
 "Put away 9 known", at the lower edge, puts each line of the known items into the pantry. The number counts the lines. With no known item, the button does not show. The plugin never puts food away with no tap from you.
 

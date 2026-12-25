@@ -28,7 +28,7 @@ With no such heading, the first list gives the ingredients, and each later list 
 
 ## Nothing is lost
 
-Intake shows the description as a field, so you see each text that has no other field, and you can change it. A tag keeps its `#`, so the tag tree of Obsidian still finds the note.
+Intake shows the description as a field, so you see each text that has no other field, and you can change it. Only the line `---` goes, because in a recipe it starts the ingredients. A paragraph that is all bold or all italics keeps its words, but not its emphasis, because in a recipe it is the yield or the tags. A tag keeps its `#`, so the tag tree of Obsidian still finds the note.
 
 "Save" replaces the text of the same note. The property block stays as it was, and the note keeps its name, so each link to it still works. The core plugin "File recovery" of Obsidian keeps the old version. Intake that you close with no "Save" does not change the note.
 

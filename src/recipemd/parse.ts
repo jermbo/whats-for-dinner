@@ -107,8 +107,10 @@ function textIn(block: Block, emphasis: RegExp): string | null {
 	return match ? (match[1] ?? match[2]) : null;
 }
 
-const isTagsOrYields = (block: Block) =>
-	textIn(block, ITALICS) !== null || textIn(block, BOLD) !== null;
+// The text of a paragraph that is the tags or the yields, or null for each other block.
+export const tagsOrYieldsIn = (block: Block) => textIn(block, ITALICS) ?? textIn(block, BOLD);
+
+const isTagsOrYields = (block: Block) => tagsOrYieldsIn(block) !== null;
 
 function readYield(text: string): Amount {
 	const amount = parseAmount(text);

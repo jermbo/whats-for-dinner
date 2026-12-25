@@ -38,6 +38,8 @@ A dish of an [occasion](occasion.md) with the scale ×2 takes two times each amo
 
 A level is not exact, and that is OK: the weekly [audit](audit.md) corrects a small error.
 
+The plugin takes the food from what the note has at that moment. When a write fails, the food goes back and the page stays open, so you can tap the button again.
+
 ## Food that the plugin cannot compare
 
 The pasta asks for 1 onion, and the pantry has a bag of 1 kg. The plugin does not know the weight of one onion, so it does not change the bag. It marks the onions as food to check, and the audit shows them first.

@@ -47,6 +47,17 @@ describe('the recipe note that intake saves', () => {
 		expect(recipe.yields).toMatchObject([{ factor: 1, unit: 'serving' }]);
 	});
 
+	it('the tag "one_pot" and the tags next to it read back', () => {
+		const tags = ['dinner', '#05-Recipe/one_pot'];
+		expect(recipeOf(recipeText({ ...OMELETTE, tags })).tags).toEqual(tags);
+	});
+
+	it('a line "---" in the description does not take the ingredients away', () => {
+		const text = recipeText({ ...OMELETTE, description: 'For the weekend.\n\n---\n\nServe hot.' });
+		expect(recipeOf(text).ingredients).toHaveLength(6);
+		expect(recipeOf(text).description).toBe('For the weekend.\n\nServe hot.');
+	});
+
 	it('the spinach omelette reads back with the same 6 ingredients and amounts', () => {
 		expect(
 			recipe.ingredients.map(({ name, amount }) => [showName(name), amount?.factor, amount?.unit])

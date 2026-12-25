@@ -39,6 +39,12 @@ A recipe card often says "For the dough:" above its ingredients. So in intake, a
 - **The property block.** It stays as it was.
 - **The name of the note.** A new title changes only the heading of the note, so each link to the note still works.
 
+## A newer note stops the first "Save"
+
+You edit on the laptop, and the phone adds the record of tonight's meal to the same note. "Save" then writes nothing, and a notice tells you that the note changed. A second "Save" writes over that change. To keep it, close intake and open "Edit" again.
+
+## The form after "Save"
+
 The steps are a numbered list after "Save", with a new list below each heading. A source photo that you remove loses only its link: the photo stays in the folder `Photos`, because the plugin does not delete a file.
 
 ## An example

@@ -42,11 +42,6 @@ async function addStocksTo(host: PantryActionsHost, path: string, stocks: Stock[
 	await host.createFile(path, `${showStocks(stocks)}\n`);
 }
 
-export async function setStocks(host: PantryActionsHost, path: string, stocks: Stock[]) {
-	if (!host.fileAt(path)) return;
-	await host.processFile(path, (text) => replaceStocks(text, stocks));
-}
-
 // The new rows come from the rows of the text, so a second tap that comes before the screen
 // reads the note again does not lose the first one.
 async function changeStocks(

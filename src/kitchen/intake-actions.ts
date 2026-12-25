@@ -12,6 +12,8 @@ type Rejected = { path: string; reason: string };
 
 export type IntakeActionsHost = PhotoActionsHost & {
 	rejected: Rejected[];
+	// The text of each note as intake opened it, by its path.
+	opened: Map<string, string>;
 	// The line of the note that you converted. The Recipes part shows it once more.
 	keepConverted(line: Rejected | null): void;
 };
@@ -55,6 +57,9 @@ async function saveRecipe(
 // "Convert" and "Edit" replace the text of the same note. The note keeps its name, so each link to
 // it still works, and its property block stays. The core plugin "File recovery" keeps the old
 // version. New source photos come after the photos that the note has.
+//
+// The note can change while intake is open: your other device adds the record of a meal, or a step
+// photo. The first "Save" stops then, and the second one is your answer that it can go.
 async function replaceRecipe(
 	host: IntakeActionsHost,
 	path: string,
@@ -65,12 +70,20 @@ async function replaceRecipe(
 	const file = host.app.vault.getAbstractFileByPath(path);
 	if (!(file instanceof TFile)) throw new Error(`The note "${path}" is not in the vault now.`);
 
+	const now = await host.app.vault.read(file);
+	if (now !== host.opened.get(path)) {
+		host.opened.set(path, now);
+		throw new Error('The note changed after you opened it. Tap "Save" again to write over that change.');
+	}
+
 	const sourcePhotos = [...draft.sourcePhotos];
 	for (const photo of photos) {
 		sourcePhotos.push(await savePhoto(host, photo, file.basename, { is: 'source' }));
 	}
-	const text = recipeText({ ...draft, sourcePhotos });
-	await host.app.vault.process(file, () => (properties ? `${properties}\n${text}` : text));
+	const recipe = recipeText({ ...draft, sourcePhotos });
+	const text = properties ? `${properties}\n${recipe}` : recipe;
+	await host.app.vault.process(file, () => text);
+	host.opened.set(path, text);
 	await makeStubs(host, draft);
 }
 
@@ -95,6 +108,7 @@ export function intakeActions(host: IntakeActionsHost) {
 			const file = host.app.vault.getAbstractFileByPath(page.path);
 			if (!(file instanceof TFile)) return null;
 			const text = await host.app.vault.read(file);
+			host.opened.set(page.path, text);
 			return page.is === 'convert' ? convertNote(text, file.basename) : editNote(text);
 		}
 	};

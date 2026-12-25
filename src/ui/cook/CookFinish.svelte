@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { countMeal, stocksAfterMeal } from '../../cook/out-of-pantry';
+	import { countMeal } from '../../cook/out-of-pantry';
 	import type { CookResult } from '../../kitchen/types';
 	import { scaleMatches } from '../../occasion/occasion-list';
 	import type { RecipeEntry } from '../../recipes/types';
@@ -24,7 +24,8 @@
 
 	const uid = $props.id();
 
-	// The pantry as it is when this page opens. A change of a note after that does not move the rows.
+	// The lines as they are when this page opens, so that a change of a note does not move them. The
+	// food goes out of the rows that the notes have at the end.
 	const count = () => countMeal(scaleMatches(entry.match.ingredients, scale), picked);
 	const { counted, others, check } = count();
 	const rows = counted.map(({ name, need, options, first }) => ({
@@ -43,9 +44,9 @@
 		event.preventDefault();
 		busy = true;
 
-		const stocks = stocksAfterMeal(counted, used);
+		const taken = counted.filter((_, at) => used[at]);
 		try {
-			await ondone({ stocks, check, rating, note, photo: photos?.[0] ?? null });
+			await ondone({ used: taken, check, rating, note, photo: photos?.[0] ?? null });
 		} finally {
 			busy = false;
 		}

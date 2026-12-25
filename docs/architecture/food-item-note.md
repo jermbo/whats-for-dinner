@@ -57,7 +57,7 @@ The plugin does not read other properties. A property such as `full` or `low` fr
 
 ## The table: one row for each package
 
-The plugin reads the first table of the note. It finds each column by its name, so the sequence of the columns is free. Each row is one package that you can hold in your hand: two jugs of milk are two rows, also with the same place, size, and date.
+The plugin reads the first table that has the columns `Place` and `Left`. A table of your own, such as cooking times for rice, stays as it is. The plugin finds each column by its name, so the sequence of the columns is free. Each row is one package that you can hold in your hand: two jugs of milk are two rows, also with the same place, size, and date.
 
 | Column   | Value                                                                                  |
 | -------- | -------------------------------------------------------------------------------------- |
@@ -68,7 +68,7 @@ The plugin reads the first table of the note. It finds each column by its name, 
 
 The size tells the kind of the food item. A size with a unit is a measure, and `Left` is a [level](level.md): `full`, `3/4`, `1/2`, or `1/4`. A plain number is a count, and `Left` is a whole number from 1 to the size: `4` of `12` eggs. The unit of a size comes from the [unit list](amounts.md#the-units-of-a-package-size).
 
-A row with a text in `Left` that is not a level or a count, such as `tap` for water, is in the pantry. The plugin cannot count it, so a meal does not take from it.
+A row with a text in `Left` that is not a level or a count, such as `tap` for water, is in the pantry. The plugin cannot count it, so a meal does not take from it. The row keeps its text, also when the plugin writes a different row.
 
 ## An empty package goes out
 
