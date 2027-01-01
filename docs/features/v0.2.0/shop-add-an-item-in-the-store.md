@@ -2,7 +2,6 @@
 title: Add an item in the store
 summary: "The shopper types a name into the field to find, and puts an item that is not on the list into the cart with one tap."
 parent: shop-stories.md
-updated: 2026-10-17
 persona: Shopper
 depends-on: [shop-tick-the-items-into-the-cart.md, shop-add-an-item-of-your-own.md]
 status: built

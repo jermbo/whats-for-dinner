@@ -2,7 +2,6 @@
 title: Keep the cart in the shopping note
 summary: "The shopper taps a row, and the item is a task of the open note of the trip."
 parent: shop-stories.md
-updated: 2026-10-13
 persona: Shopper
 depends-on: []
 status: built

@@ -2,7 +2,6 @@
 title: See the amount that you usually buy
 summary: "The shopper sees on the list the amount of the last purchase, such as a box of 12 eggs, and put away starts from the same amount."
 parent: shop-stories.md
-updated: 2026-10-17
 persona: Shopper
 depends-on: [shop-start-from-the-last-receipt.md]
 status: built

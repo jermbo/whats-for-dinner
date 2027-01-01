@@ -2,11 +2,10 @@
 title: "Spec: one row for each package"
 summary: "The scope of the work on packages: a pantry row that is one package with its own size and date, a bar that fits the package, and put away, meals, and the list that agree with it."
 parent: decision-log.md
-updated: 2026-10-18
 status: agreed
 ---
 
-[Wiki](../../README.md) / [Decision log: one row for each package](decision-log.md) / Spec: one row for each package
+[Wiki](../../README.md) / [Initiatives](../README.md) / [Decision log: one row for each package](decision-log.md) / Spec: one row for each package
 
 # Spec: one row for each package
 

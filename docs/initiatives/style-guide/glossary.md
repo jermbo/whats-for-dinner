@@ -2,10 +2,9 @@
 title: "Glossary: style guide"
 summary: 'The new words of the initiative "style guide", which are in the wiki glossary now.'
 parent: decision-log.md
-updated: 2026-10-20
 ---
 
-[Wiki](../../README.md) / [Decision log: style guide](decision-log.md) / Glossary: style guide
+[Wiki](../../README.md) / [Initiatives](../README.md) / [Decision log: style guide](decision-log.md) / Glossary: style guide
 
 # Glossary: style guide
 

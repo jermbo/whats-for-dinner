@@ -1,14 +1,18 @@
 ---
 title: "Decision log: one bar for each part"
 summary: "The options and the decisions for one bar to find, to set the sequence, and to filter, in each of the four parts."
-parent: ../../README.md
+parent: ../README.md
+status: built
+versions: [v0.1.0]
 ---
 
-[Wiki](../../README.md) / Decision log: one bar for each part
+[Wiki](../../README.md) / [Initiatives](../README.md) / Decision log: one bar for each part
 
 # Decision log: one bar for each part
 
 Each part of the kitchen shows a list. You find, sort, and filter that list with different controls in each part, or with no controls. This page records each decision that gives the four parts one [bar](glossary.md), and the reason for it.
+
+> **Replaced in part.** The [meal plan](../meal-plan/decision-log.md) of version 0.9.0 replaces decision 9: the Plan has no bar, because a week has few meals and you see all of them. The Pantry, the Recipes, and the Shop keep the bar.
 
 ## The four parts are different today
 

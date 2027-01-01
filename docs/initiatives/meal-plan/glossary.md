@@ -4,7 +4,7 @@ summary: 'The words of the initiative "meal plan", which are all in the wiki glo
 parent: decision-log.md
 ---
 
-[Wiki](../../README.md) / [Decision log: meal plan](decision-log.md) / Glossary: meal plan
+[Wiki](../../README.md) / [Initiatives](../README.md) / [Decision log: meal plan](decision-log.md) / Glossary: meal plan
 
 # Glossary: meal plan
 

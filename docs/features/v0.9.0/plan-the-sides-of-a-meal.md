@@ -2,7 +2,6 @@
 title: The sides of a meal
 summary: "The planner adds a side to a meal, as a recipe or as a name. The side is an indented line in the plan note, and its food goes on the list."
 parent: plan-stories.md
-updated: 2026-10-21
 persona: Planner
 depends-on: [plan-one-list-of-meals.md]
 status: built

@@ -2,7 +2,6 @@
 title: Keep loose food in one row
 summary: "The chip Loose marks a food item with no packages, and its new food goes into the one row of its place."
 parent: packages-stories.md
-updated: 2026-10-18
 persona: Keeper
 depends-on: [packages-put-away-one-line-for-each-package.md, packages-set-what-is-left-in-a-package.md]
 status: built

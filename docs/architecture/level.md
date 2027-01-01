@@ -44,5 +44,4 @@ A row with a text such as `tap` is a package that the plugin cannot count. Water
 
 ## Further reading
 
-- [Staples](staples.md): how a food item that is low gets on the list.
 - [Amounts](amounts.md): the units of a package size.

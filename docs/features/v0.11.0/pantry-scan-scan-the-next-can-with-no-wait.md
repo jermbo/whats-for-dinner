@@ -2,7 +2,6 @@
 title: Scan the next can with no wait
 summary: "After a tap on \"Correct\", the camera opens for the next can at once. The note gets its packages and its brand behind the camera, and a second scan of the same can needs no lookup."
 parent: pantry-scan-stories.md
-updated: 2026-11-01
 persona: Keeper
 depends-on: [pantry-scan-check-and-add-a-package.md]
 status: built

@@ -2,7 +2,6 @@
 title: Open a recipe card
 summary: "A tap opens a recipe card as an ink card: the ink spreads from the finger, the card moves to the top of the screen, and the other cards step back."
 parent: one-system-stories.md
-updated: 2026-10-21
 persona: Planner
 depends-on: [one-system-one-easing-and-the-press.md, one-system-recipe-cards-in-columns.md]
 status: built

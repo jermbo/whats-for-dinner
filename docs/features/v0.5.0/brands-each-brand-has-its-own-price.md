@@ -5,7 +5,6 @@ parent: brands-stories.md
 persona: Keeper
 depends-on: [brands-check-the-brand-at-put-away.md]
 status: built
-updated: 2026-10-18
 ---
 
 [Wiki](../../README.md) / [Features](../README.md) / [Brands stories](brands-stories.md) / Each brand has its own price

@@ -2,7 +2,6 @@
 title: Open a food card
 summary: "The card of a food item opens with the ink from the finger, moves to the top, and the other lines step back, but its bar shows at once, ready to drag."
 parent: one-system-stories.md
-updated: 2026-10-21
 persona: Keeper
 depends-on: [one-system-open-a-recipe-card.md]
 status: built

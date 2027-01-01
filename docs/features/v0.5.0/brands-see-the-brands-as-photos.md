@@ -5,7 +5,6 @@ parent: brands-stories.md
 persona: Shopper
 depends-on: []
 status: built
-updated: 2026-10-18
 ---
 
 [Wiki](../../README.md) / [Features](../README.md) / [Brands stories](brands-stories.md) / See the brands of a food item as photos

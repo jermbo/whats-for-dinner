@@ -35,7 +35,7 @@ flowchart LR
 
 ## An example
 
-On Sunday, the pantry has rice, a can of coconut milk, and chicken that you must use soon. The plugin puts the chicken curry at the top of the recipes, with "7 of 9 in the pantry". You add it to the week. The shopping list gets the two missing items: limes and ginger.
+On Sunday, the pantry has rice, a can of coconut milk, and chicken that you must use soon. The plugin puts the chicken curry at the top of the recipes, because it uses all the chicken. You add it to the week. The shopping list gets the two missing items: limes and ginger.
 
 ## The way into the wiki
 
@@ -48,15 +48,19 @@ Start with the page that has your question. Each page goes one step down, to mor
 | Where is the data?                        | [Notes of the kitchen](architecture/notes-of-the-kitchen.md) |
 | How does the plugin know what you have?   | [Pantry](architecture/pantry.md)                             |
 | How does it select a recipe?              | [Recipes](architecture/recipes.md)                           |
+| How do you use food before it goes bad?   | [Fresh food](architecture/fresh-food.md)                     |
 | How does the week work?                   | [Plan](architecture/plan.md)                                 |
 | How does the list know what is missing?   | [Shopping](architecture/shopping.md)                         |
 | What occurs when you cook?                | [Cook Mode](architecture/cook-mode.md)                       |
+| How do you cook a meal with its sides?    | [Cook a meal](architecture/cook-a-meal.md)                   |
+| What if a recipe needs a different recipe? | [Made food](architecture/made-food.md)                      |
 | How do you cook many dishes in one day?   | [Cook day](architecture/cook-day.md)                         |
 | How does a new vault start?               | [Setup](architecture/setup.md)                               |
 | Which settings are there?                 | [Settings](architecture/settings.md)                         |
 | How does each screen get the same look?   | [Look](architecture/look.md)                                 |
 | What does a word mean?                    | [Glossary](glossary.md)                                      |
 | Who uses the plugin, and in which moment? | [Personas](personas.md)                                      |
+| Why is a part as it is?                   | [Initiatives](initiatives/README.md)                         |
 | How does an idea become code?             | [Workflow](standards/workflow.md)                            |
 | How is the code written?                  | [Code standards](standards/code-standards.md)                |
 | How is a rule tested?                     | [Unit tests](standards/unit-tests.md)                        |

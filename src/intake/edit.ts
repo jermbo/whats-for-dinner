@@ -3,12 +3,13 @@
 // the property block, the raw text of each ingredient, the photos of the steps, and each text of
 // the instructions that is not a step, such as the records of "Cooked".
 
-import { readSteps, stepBlocks } from '../cook/steps';
+import { readSteps, stepParts, type Step } from '../cook/steps';
 import { allIngredients } from '../match/match';
 import { showName } from '../match/names';
 import { readBlocks, type Block } from '../recipemd/blocks';
 import { readRecipe } from '../recipemd/parse';
 import { splitProperties } from '../recipemd/properties';
+import type { Recipe } from '../recipemd/types';
 import type { IntakeStart } from './recipe-text';
 
 const SOURCE = /^Source: /;
@@ -28,11 +29,8 @@ export function editNote(text: string): IntakeStart | null {
 		yields: recipe.yields.map((amount) => amount.text).join(', '),
 		...descriptionParts(recipe.description ?? ''),
 		ingredients: ingredientLines(body, allIngredients(recipe)),
-		steps: readSteps(recipe).map((step) => ({
-			text: step.text,
-			photos: step.photos.map((photo) => photo.link)
-		})),
-		after: afterSteps(recipe.instructions ?? '')
+		steps: stepLines(readSteps(recipe)),
+		after: afterSteps(recipe)
 	};
 }
 
@@ -77,13 +75,28 @@ function ingredientLines(body: string[], parsed: ReturnType<typeof allIngredient
 	return lines;
 }
 
-// Each block of the instructions that is not a step, in its sequence: the records, a note, a
-// heading of your own.
-function afterSteps(instructions: string): string {
-	const lines = instructions.split('\n');
-	const steps = new Set(stepBlocks(lines).blocks.map((block) => block.start));
+// A heading above steps is a line that ends with a colon, as the title of a group of ingredients.
+function stepLines(steps: Step[]): IntakeStart['steps'] {
+	return steps.flatMap((step, at) => {
+		const line = { text: step.text, photos: step.photos.map((photo) => photo.link) };
+		const isNew = step.heading !== null && step.heading !== steps[at - 1]?.heading;
+		return isNew ? [{ text: `${step.heading}:`, photos: [] }, line] : [line];
+	});
+}
+
+// Each block of the instructions that is not a step or its heading, in its sequence: the records, a
+// note, a heading of your own.
+function afterSteps({ instructions, groups }: Recipe): string {
+	const lines = (instructions ?? '').split('\n');
+	const parts = stepParts(
+		lines,
+		groups.map((group) => group.title)
+	);
+	const used = new Set(
+		parts.flatMap(({ heading, blocks }) => [heading?.start, ...blocks.map((block) => block.start)])
+	);
 	return readBlocks(lines)
-		.filter((block) => !steps.has(block.start))
+		.filter((block) => !used.has(block.start))
 		.map((block) => rawOf(lines, block).trimEnd())
 		.join('\n\n');
 }

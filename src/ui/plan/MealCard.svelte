@@ -1,73 +1,55 @@
 <script lang="ts">
-	import { slide } from 'svelte/transition';
-	import type { PlannedSide } from '../../plan/plan-note';
+	import type { Kitchen } from '../../kitchen-state.svelte';
+	import { dishesOf } from '../../plan/dishes';
 	import type { Meal } from '../../plan/types';
 	import { typeOf } from '../../recipes/browse';
+	import { isGoodPart } from '../../recipes/fresh-food';
 	import { showName } from '../../match/names';
-	import type { RecipeEntry } from '../../recipes/types';
 	import Button from '../parts/Button.svelte';
 	import Count from '../parts/Count.svelte';
 	import InkCard from '../parts/InkCard.svelte';
 	import Sticker from '../parts/Sticker.svelte';
 	import PrepNote from '../recipes/PrepNote.svelte';
 	import { coverThen } from '../cover';
-	import SideField from './SideField.svelte';
-	import { tokenTime } from '../motion';
+	import MealSides from './MealSides.svelte';
 
 	type Props = {
+		kitchen: Kitchen;
 		meal: Meal;
 		// The meal that you flagged for tonight: a large dark card, with its preparation.
 		tonight: boolean;
-		// The recipes that can be a side, in the sequence "best for the pantry".
-		recipes: RecipeEntry[];
 		ontonight: (on: boolean) => void;
 		onprep: (done: boolean) => void;
 		onremove: () => void;
 		oncook: (path: string) => void;
-		onaddside: (side: PlannedSide) => void;
-		onremoveside: (index: number) => void;
 	};
 	let {
+		kitchen,
 		meal,
 		tonight,
-		recipes,
 		ontonight,
 		onprep,
 		onremove,
-		oncook,
-		onaddside,
-		onremoveside
+		oncook
 	}: Props = $props();
 
-	const duration = $derived(tokenTime('change'));
-	const { path, entry, prepDone, sides } = $derived(meal);
+	const { path, entry, prepDone, done } = $derived(meal);
 	// Preparation that waits comes before "Cook": the main button is the one that you need next.
 	const ready = $derived(!entry?.prep || prepDone);
 	const type = $derived(entry ? typeOf(entry) : null);
 
-	// "2 to buy" counts each dish of the meal that has a recipe.
-	const dishes = $derived([entry, ...sides.map((side) => side.entry)].filter((one) => one !== null));
+	// "2 to buy" counts the dishes that you did not cook, and the food that you make is not to buy.
+	const dishes = $derived(dishesOf(meal, kitchen.recipes).dishes.filter((dish) => !dish.done));
+	const needs = $derived(
+		dishes.flatMap((dish) => dish.entry.match.ingredients).filter((one) => !one.isMade)
+	);
 	const toBuy = $derived(
-		dishes.reduce((sum, dish) => sum + dish.match.ingredients.length - dish.match.inPantry, 0)
+		needs.filter(({ status }) => status === 'missing' || status === 'short').length
 	);
-	const toCheck = $derived(
-		dishes.reduce(
-			(sum, dish) => sum + dish.match.ingredients.filter((one) => one.status === 'unknown').length,
-			0
-		)
-	);
-	const useSoon = $derived([...new Set(dishes.flatMap((dish) => dish.match.useSoon))]);
-
-	// A dish is in a meal one time, so the field does not offer the dishes that the meal has.
-	const inMeal = $derived(new Set([path, ...sides.map((side) => side.path)]));
-	const offered = $derived(recipes.filter((recipe) => !inMeal.has(recipe.path)));
-
-	let addingSide = $state(false);
-
-	function addSide(side: PlannedSide) {
-		addingSide = false;
-		onaddside(side);
-	}
+	const toCheck = $derived(needs.filter(({ status }) => status === 'unknown').length);
+	const saved = $derived([
+		...new Set(dishes.flatMap((dish) => dish.entry.fresh.filter(isGoodPart).map(({ name }) => name)))
+	]);
 </script>
 
 <!-- The meal of tonight is an open card: its ink spreads from the star. -->
@@ -80,57 +62,23 @@
 			{/if}
 		</div>
 
-		{#if type || (entry?.prep && !tonight)}
+		{#if type || done === 'all' || (entry?.prep && !tonight)}
 			<div class="wfd-meal__labels">
 				{#if type}<span class="wfd-meal__type wfd-label">{type}</span>{/if}
+				{#if done === 'all'}<Sticker label="Cooked" kind="olive" />{/if}
 				{#if entry?.prep && !tonight}<Sticker label="Prep" />{/if}
 			</div>
 		{/if}
 
-		{#if sides.length}
-			<ul class="wfd-meal__sides">
-				{#each sides as side, index (`${index}-${side.path ?? side.name}`)}
-					<li class="wfd-meal__side" transition:slide={{ duration }}>
-						<span class="wfd-meal__side-name">{showName(side.entry?.recipe.title ?? side.name)}</span>
-						{#if side.entry}
-							<Count have={side.entry.match.inPantry} of={side.entry.match.ingredients.length} />
-						{/if}
-						<span class="wfd-meal__side-actions">
-							{#if side.entry && side.path}
-								{@const sidePath = side.path}
-								<Button
-									kind="link"
-									onclick={(event) => coverThen(event, 'frame', () => oncook(sidePath))}>Cook</Button
-								>
-							{/if}
-							<Button
-								kind="link"
-								aria-label="Remove {side.name}"
-								onclick={() => onremoveside(index)}>Remove</Button
-							>
-						</span>
-					</li>
-				{/each}
-			</ul>
-		{/if}
-
-		{#if addingSide}
-			<div transition:slide={{ duration }}>
-				<SideField recipes={offered} onadd={addSide} oncancel={() => (addingSide = false)} />
-			</div>
-		{:else}
-			<div class="wfd-meal__add-side">
-				<Button kind="link" onclick={() => (addingSide = true)}>+ Side</Button>
-			</div>
-		{/if}
+		<MealSides {kitchen} {meal} />
 
 		<div class="wfd-meal__facts">
 			{#if entry}
 				<span class="wfd-label">
 					{toBuy ? `${toBuy} to buy` : 'All in the pantry'}{toCheck ? ` · ${toCheck} to check` : ''}
 				</span>
-				{#if useSoon.length}
-					<Sticker label="Uses {useSoon.join(' · ')}" kind="tomato" />
+				{#if saved.length}
+					<span class="wfd-meal__saved">Uses {saved.join(', ')}</span>
 				{/if}
 			{:else}
 				<span class="wfd-label">The note of this recipe is gone</span>
@@ -209,38 +157,12 @@
 		text-transform: capitalize;
 	}
 
-	.wfd-meal__sides {
-		margin: 0;
-		padding: 0;
-		list-style: none;
-	}
-
-	.wfd-meal__side {
-		display: grid;
-		grid-template-columns: 1fr auto auto;
-		gap: var(--wfd-space-group);
-		align-items: center;
-		min-block-size: var(--wfd-control);
-		border-block-start: var(--wfd-border-thin) solid var(--wfd-color-border);
-	}
-
-	.wfd-meal__side-name {
-		grid-column: 1;
-		color: var(--wfd-color-text);
-	}
-
-	.wfd-meal__side-actions {
-		display: flex;
-		grid-column: 3;
-		gap: var(--wfd-space-group);
-	}
-
-	.wfd-meal__add-side,
 	.wfd-meal__remove {
 		display: flex;
 	}
 
 	.wfd-meal__remove {
+		display: flex;
 		justify-content: center;
 	}
 
@@ -252,6 +174,16 @@
 		padding-block-end: var(--wfd-space-inset);
 		border-block-end: var(--wfd-border) solid var(--wfd-color-border);
 		color: var(--wfd-color-text-muted);
+	}
+
+	/* A list of food can be long, so it is a text that wraps, and not a sticker. */
+	.wfd-meal__saved {
+		min-inline-size: 0;
+		color: var(--wfd-color-text);
+		font-size: var(--wfd-font-size-small);
+		font-weight: 600;
+		line-height: var(--wfd-line-height-text);
+		overflow-wrap: anywhere;
 	}
 
 	.wfd-meal__actions {

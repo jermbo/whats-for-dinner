@@ -5,7 +5,6 @@ parent: brands-stories.md
 persona: Keeper
 depends-on: [brands-add-a-brand-with-the-camera.md, brands-check-the-brand-at-put-away.md]
 status: built
-updated: 2026-10-18
 ---
 
 [Wiki](../../README.md) / [Features](../README.md) / [Brands stories](brands-stories.md) / Take a photo of a brand at put away

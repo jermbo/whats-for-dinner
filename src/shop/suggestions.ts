@@ -4,6 +4,7 @@
 // has the reason of its purchase date.
 
 import { daysBetween, showDate } from '../dates';
+import { isWater } from '../match/state-words';
 import type { FoodNote } from '../note';
 import { isOut } from '../pantry/empty-row';
 import { levelOf } from '../pantry/level';
@@ -32,7 +33,7 @@ type Trip = {
 
 export function suggestionsOf(foods: FoodNote[], when: When, { hidden }: Trip): Suggestion[] {
 	return foods
-		.filter((food) => !hidden.has(food.path) && !food.item.neverAsk)
+		.filter((food) => !hidden.has(food.path) && !food.item.neverAsk && !isWater(food.item.name))
 		.flatMap((food) => {
 			const reason = reasonOf(food.item, when);
 			return reason ? [{ food, reason }] : [];

@@ -5,7 +5,7 @@
 	import Button from '../parts/Button.svelte';
 	import Struck from '../parts/Struck.svelte';
 	import Tick from '../parts/Tick.svelte';
-	import TimerBadge, { type TimerInfo } from './TimerBadge.svelte';
+	import TimerBadge, { type TimerInfo } from '../cook/TimerBadge.svelte';
 
 	// The schedule: your dishes in the sequence of their starts. A dish that you opened has an olive
 	// edge, the place where you are, and a line of progress. A running timer shows on its dish. A

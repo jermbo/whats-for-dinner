@@ -2,7 +2,6 @@
 title: See the staples that need a look
 summary: "The planner sees each staple that needs a look, with its reason, and accepts it or skips it."
 parent: shop-stories.md
-updated: 2026-10-17
 persona: Planner
 depends-on: [shop-keep-the-cart-in-the-shopping-note.md]
 status: built

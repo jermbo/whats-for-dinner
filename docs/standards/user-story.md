@@ -20,7 +20,7 @@ Markdown has no list with letters. So the letter is text after a bullet, and eac
 
 | Part                | Form                                                                             |
 | ------------------- | -------------------------------------------------------------------------------- |
-| Metadata            | The four fields of a page, and `persona`, `depends-on`, and `status`.            |
+| Metadata            | The three fields of a page, and `persona`, `depends-on`, and `status`.            |
 | The story           | One sentence: "As the keeper, I want …, so that …". It names one persona.        |
 | Requirements        | A numbered list, with letters for the details.                                   |
 | Acceptance criteria | A numbered list of checks, with letters for more results.                        |

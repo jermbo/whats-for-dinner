@@ -2,7 +2,6 @@
 title: The pill
 summary: "Each action that completes a task or goes forward is one pill in the accent colour, with an arrow in a circle when it opens a different screen."
 parent: one-system-stories.md
-updated: 2026-10-21
 persona: Cook
 depends-on: [one-system-one-easing-and-the-press.md]
 status: built

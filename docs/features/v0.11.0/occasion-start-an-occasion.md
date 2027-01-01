@@ -2,7 +2,6 @@
 title: Start an occasion
 summary: "The planner starts an occasion with a name and a day, from the head of the Plan or with a command, and the plugin writes its note."
 parent: occasion-stories.md
-updated: 2026-10-31
 persona: Planner
 depends-on: [occasion-see-an-occasion.md]
 status: built

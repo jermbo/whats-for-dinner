@@ -2,7 +2,6 @@
 title: Colour
 summary: "Each colour role of the plugin, its job in the kitchen, and how the light and the dark scheme change it."
 parent: look.md
-updated: 2026-10-20
 ---
 
 [Wiki](../README.md) / [Look](look.md) / Colour

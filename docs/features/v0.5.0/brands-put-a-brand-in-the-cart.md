@@ -5,7 +5,6 @@ parent: brands-stories.md
 persona: Shopper
 depends-on: [brands-see-the-brands-as-photos.md]
 status: built
-updated: 2026-10-18
 ---
 
 [Wiki](../../README.md) / [Features](../README.md) / [Brands stories](brands-stories.md) / Put a brand in the cart

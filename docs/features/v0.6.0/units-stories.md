@@ -2,7 +2,6 @@
 title: Units stories
 summary: "The user stories of the units in version 0.6.0: a rough rule between grams and millilitres, and the mark for food that the plugin cannot count."
 parent: ../README.md
-updated: 2026-10-19
 ---
 
 [Wiki](../../README.md) / [Features](../README.md) / Units stories

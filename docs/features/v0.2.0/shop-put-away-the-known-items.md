@@ -2,7 +2,6 @@
 title: Put away the known items with one button
 summary: "The keeper sees only the items that the plugin cannot know as lines, and puts the known items away with one tap."
 parent: shop-stories.md
-updated: 2026-10-17
 persona: Keeper
 depends-on: [shop-put-away-one-item.md]
 status: built

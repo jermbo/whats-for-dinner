@@ -2,7 +2,6 @@
 title: Kitchen stories
 summary: "The user stories of the layout in version 0.7.0: each place of the pantry is a bin, and the top of each part stays in view."
 parent: ../README.md
-updated: 2026-10-19
 ---
 
 [Wiki](../../README.md) / [Features](../README.md) / Kitchen stories

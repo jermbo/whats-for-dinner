@@ -2,7 +2,6 @@
 title: The list in bins
 summary: "The rows of the Shop are labels in bins, as the Larder images: the photo of the package, the name, and the amount in one column. One bin for A to Z, one bin for each meal."
 parent: shop-stories.md
-updated: 2026-10-21
 persona: Shopper
 depends-on: []
 status: built

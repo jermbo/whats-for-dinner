@@ -2,7 +2,6 @@
 title: Add an item of your own
 summary: "The planner adds an item to the list on any day, as a link to the note of that item."
 parent: shop-stories.md
-updated: 2026-10-13
 persona: Planner
 depends-on: [shop-keep-the-cart-in-the-shopping-note.md]
 status: built

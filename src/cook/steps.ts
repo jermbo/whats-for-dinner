@@ -2,7 +2,7 @@
 // the plugin has its own rule: each item of a list is a step. With no list, each paragraph is a step.
 
 import { allIngredients } from '../match/match';
-import { foodNameOf, nameKey } from '../match/names';
+import { foodNameOf, nameKey, showName } from '../match/names';
 import { parseAmount } from '../recipemd/amount';
 import { readBlocks, type Block } from '../recipemd/blocks';
 import type { Ingredient, Recipe } from '../recipemd/types';
@@ -13,6 +13,8 @@ export type StepPhoto = { name: string; best: boolean; link: string };
 
 export type Step = {
 	text: string;
+	// The heading above the step, such as "Gravy", or null.
+	heading: string | null;
 	// In the sequence of the note: the newest photo is the last.
 	photos: StepPhoto[];
 	// The photo that the step page shows: the best photo, or the newest.
@@ -58,21 +60,47 @@ function secondsIn(text: string): number | null {
 	return Math.round(seconds);
 }
 
-// The blocks of the instructions that have the steps: the lists, or with no list, the paragraphs.
-// The writer of a step photo uses the same blocks, so that a photo goes to the step that you see.
-export function stepBlocks(lines: string[]): { kind: 'list' | 'paragraph'; blocks: Block[] } {
+// Steps that are together in the instructions, with the heading above them. `blocks` has the lists,
+// or with no list, the paragraphs.
+export type StepPart = { heading: { text: string; start: number } | null; blocks: Block[] };
+
+const LEAD = /^(?:for|make|to make|prepare)\s+/i;
+const ARTICLE = /^the\s+/i;
+
+// "For the gravy:" and "Gravy" name the same recipe section.
+export const sectionKey = (heading: string) =>
+	nameKey(showName(heading).trim().replace(LEAD, '').replace(ARTICLE, ''));
+
+// The parts of the instructions that have steps. The first part is the text up to the second
+// heading. A later part counts only if its list has numbers, or if a group of ingredients has the
+// name of its heading. Thus "Tips" with bullets is no step. The writer of a step photo and "Edit"
+// use the same parts, so that a photo goes to the step that you see.
+export function stepParts(lines: string[], groups: string[]): StepPart[] {
 	const all = readBlocks(lines);
 	const record = all.findIndex(
 		(block) => block.type === 'heading' && block.text === RECORD_HEADING
 	);
 	const own = record === -1 ? all : all.slice(0, record);
-	// Text below a heading, such as tips, is not a step.
-	const heading = own.findIndex((block, at) => block.type === 'heading' && at > 0);
-	const blocks = heading === -1 ? own : own.slice(0, heading);
+	const sections = new Set(groups.map(sectionKey));
 
-	const lists = blocks.filter((block) => block.type === 'list');
-	if (lists.length) return { kind: 'list', blocks: lists };
-	return { kind: 'paragraph', blocks: blocks.filter((block) => block.type === 'paragraph') };
+	// A callout, such as the preparation, can be above the first heading.
+	const first = own.findIndex((block) => block.type !== 'other');
+	const starts = own.flatMap((block, at) => (block.type === 'heading' && at > first ? [at] : []));
+	return [0, ...starts].flatMap((from, part): StepPart[] => {
+		const blocks = own.slice(from, starts[part]);
+		const top = blocks.find((block) => block.type !== 'other');
+		const heading =
+			top?.type === 'heading' ? { text: showName(top.text), start: top.start } : null;
+		const isSection = heading !== null && sections.has(sectionKey(heading.text));
+
+		const lists = blocks.filter(
+			(block) => block.type === 'list' && (part === 0 || isSection || block.numbered)
+		);
+		if (lists.length) return [{ heading, blocks: lists }];
+		const paragraphs = blocks.filter((block) => block.type === 'paragraph');
+		const counts = paragraphs.length > 0 && (part === 0 || isSection);
+		return counts ? [{ heading, blocks: paragraphs }] : [];
+	});
 }
 
 // A photo in a step is a link to an image. It is not text of the step, so the step page does not
@@ -91,18 +119,23 @@ function withoutPhotos(text: string): { text: string; photos: StepPhoto[] } {
 export function readSteps(recipe: Recipe): Step[] {
 	if (!recipe.instructions) return [];
 
-	const { kind, blocks } = stepBlocks(recipe.instructions.split(/\r?\n/));
-	const texts = blocks.flatMap((block) => {
-		if (block.type === 'list' && kind === 'list') return block.items;
-		return block.type === 'paragraph' ? [block.text.replace(/\n/g, ' ')] : [];
-	});
+	const groups = recipe.groups.map((group) => group.title);
+	const parts = stepParts(recipe.instructions.split(/\r?\n/), groups);
+	const sources = parts.flatMap(({ heading, blocks }) =>
+		blocks
+			.flatMap((block) => {
+				if (block.type === 'list') return block.items;
+				return block.type === 'paragraph' ? [block.text.replace(/\n/g, ' ')] : [];
+			})
+			.map((source) => ({ source, heading: heading?.text ?? null }))
+	);
 
 	const ingredients = allIngredients(recipe).map((ingredient) => {
 		const key = nameKey(foodNameOf(ingredient.name));
 		return { ingredient, key, lastWord: key.split(' ').pop() ?? '' };
 	});
 
-	return texts.map((source) => {
+	return sources.map(({ source, heading }) => {
 		const { text, photos } = withoutPhotos(source);
 		const best = photos.find((photo) => photo.best) ?? photos.at(-1);
 		const words = ` ${nameKey(text)} `;
@@ -112,6 +145,7 @@ export function readSteps(recipe: Recipe): Step[] {
 		);
 		return {
 			text,
+			heading,
 			photos,
 			photo: best?.name ?? null,
 			ingredients: named.map(({ ingredient }) => ingredient),

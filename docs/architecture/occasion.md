@@ -2,7 +2,6 @@
 title: Occasion
 summary: "A day with many dishes, such as Thanksgiving: one note, the Occasions part, guests and who brings what, and your dishes on the list a week before."
 parent: ../README.md
-updated: 2026-10-31
 ---
 
 [Wiki](../README.md) / Occasion
@@ -39,13 +38,14 @@ The screen is one page. The ink card of "Next up" is its top, with "⋯" to open
 
 Only your dishes put food on the [list](shopping.md), because Mum buys her own pumpkins. An open job and a thing put nothing there. Your dishes go on the list 7 days before the date, so a plan in October does not put a turkey on each list for five weeks. Before that, "To buy" shows what is missing, and "Add to the list" puts one row on the list early.
 
-On the day, "Cook" opens a dish of yours in [Cook Mode](cook-mode.md), with its scale at the top. Each dish has a check: a dish is ready when you cooked it, or when it came.
+A dish can need [made food](made-food.md), such as the stock for a gravy. "Also to make" shows it, with "Add as a dish" and "Buy it". With no tap, "To buy" has the ingredients of its recipe.
+
+"Cook" opens a dish of yours in [Cook Mode](cook-mode.md), with its scale at the top. Each dish has a check: a dish is ready when you cooked it, or when it came.
 
 ## The day: time, start, and "Cook day"
 
-The occasion has a serve time, and each of your dishes has a time and a start. "Cook day" is the screen that shows the day: your dishes in the sequence of their starts, the state of each one, and a timeline of the whole day. The [Cook day](cook-day.md) page tells the rules.
+The occasion has a serve time, and each of your dishes has a time and a start. "Cook day" is the screen that shows the day: your dishes in the sequence of their starts, and the state of each one. The [Cook day](cook-day.md) page tells the rules.
 
 ## Further reading
 
-- [Cook day](cook-day.md): the serve time, the start of each dish, and the screen of the day.
 - [Preparation](preparation.md): the work before the day, which the part shows for each of your dishes.

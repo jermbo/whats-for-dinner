@@ -2,7 +2,6 @@
 title: Find a food item
 summary: "The shopper types a name, a brand, or a different name of a food, and sees at once if the pantry has it."
 parent: pantry-stories.md
-updated: 2026-10-18
 persona: Shopper
 depends-on:
   [

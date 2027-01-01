@@ -2,7 +2,6 @@
 title: A sideways drag stays in the kitchen
 summary: "A drag on the bar of a card and a swipe on a photo of the gallery move the thing under the finger, and Obsidian does not open a side panel."
 parent: phone-stories.md
-updated: 2026-10-27
 persona: Keeper
 depends-on: []
 status: built

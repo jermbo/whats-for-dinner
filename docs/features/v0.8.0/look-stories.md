@@ -2,7 +2,6 @@
 title: Look stories
 summary: "The user stories of the style guide in version 0.8.0: one design system of tokens and shared pieces that each screen of the plugin follows."
 parent: ../README.md
-updated: 2026-10-20
 ---
 
 [Wiki](../../README.md) / [Features](../README.md) / Look stories

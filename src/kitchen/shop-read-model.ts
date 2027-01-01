@@ -1,3 +1,4 @@
+import { sameFoodOf } from '../match/same-food';
 import type { FoodNote } from '../note';
 import { cartItemOf, type CartItem, type Facts } from '../shop/facts';
 import { lastRows } from '../shop/last-receipt';
@@ -5,6 +6,7 @@ import type { Receipt } from '../shop/read-receipt';
 import { lineOf, type ReceiptLine } from '../shop/receipt';
 import { isAllDone, isLineOf } from '../shop/receipt-line';
 import type { calculatedList } from '../shop/calculated-list';
+import type { ShoppingRow } from '../shop/shopping-list';
 import { suggestionsOf } from '../shop/suggestions';
 import { storeOrderOf } from '../shop/store-order';
 import { storesOf } from '../shop/stores';
@@ -56,16 +58,36 @@ export function putAwayCartItems(
 	});
 }
 
-// A food that you skipped, or that is on the trip or on the list already, is no suggestion.
-export type NotSuggested = { skipped: string[]; trip: TripItem[]; missingKeys: string[] };
+// A food that you skipped, or that is on the trip, on the list, or a question already, is no
+// suggestion.
+export type NotSuggested = { skipped: string[]; trip: TripItem[]; onList: string[] };
 
 export function tripSuggestions(
 	foods: FoodNote[],
 	when: { today: string; soonDays: number },
-	{ skipped, trip, missingKeys }: NotSuggested
+	{ skipped, trip, onList }: NotSuggested
 ) {
 	return suggestionsOf(foods, when, {
-		hidden: new Set([...skipped, ...trip.map((item) => item.key), ...missingKeys])
+		hidden: new Set([...skipped, ...trip.map((item) => item.key), ...onList])
+	});
+}
+
+// "Have it" and "Buy" both answer the question: the first is a skip, and the second is a task.
+export function stapleQuestions(
+	asked: ShoppingRow[],
+	{ skipped, trip }: Pick<NotSuggested, 'skipped' | 'trip'>
+): ShoppingRow[] {
+	const answered = new Set([...skipped, ...trip.map((item) => item.key)]);
+	return asked.filter((row) => !answered.has(row.key));
+}
+
+// A row of the list with a new name, and the staple that it can be.
+export type SameFoodQuestion = { row: ShoppingRow; staple: FoodNote };
+
+export function sameFoodQuestions(missing: ShoppingRow[], foods: FoodNote[]): SameFoodQuestion[] {
+	return missing.flatMap((row) => {
+		const staple = sameFoodOf(row.name, foods);
+		return staple ? [{ row, staple }] : [];
 	});
 }
 

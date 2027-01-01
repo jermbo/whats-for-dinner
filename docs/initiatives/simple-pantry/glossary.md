@@ -2,10 +2,9 @@
 title: "Glossary: a simple pantry"
 summary: 'The new words of the initiative "a simple pantry", each with one meaning, until the wiki glossary gets them.'
 parent: decision-log.md
-updated: 2026-10-19
 ---
 
-[Wiki](../../README.md) / [Decision log: a simple pantry](decision-log.md) / Glossary: a simple pantry
+[Wiki](../../README.md) / [Initiatives](../README.md) / [Decision log: a simple pantry](decision-log.md) / Glossary: a simple pantry
 
 # Glossary: a simple pantry
 

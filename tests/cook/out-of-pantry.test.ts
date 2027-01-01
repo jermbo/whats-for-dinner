@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'vitest';
-import { countMeal, stocksAfterMeal } from '../../src/cook/out-of-pantry';
+import { countMeal } from '../../src/cook/out-of-pantry';
 import { indexFoods, matchRecipe } from '../../src/match/match';
 import type { FoodNote } from '../../src/note';
 import { isEmpty } from '../../src/pantry/empty-row';
 import { readFoodItem } from '../../src/pantry/food-item';
+import { takeOut } from '../../src/pantry/total';
 import type { Stock } from '../../src/pantry/types';
 import { parseAmount } from '../../src/recipemd/amount';
 
@@ -32,9 +33,12 @@ function endMeal(amount: string, name: string, pantry: FoodNote[]) {
 		groups: [],
 		instructions: null
 	};
-	const { ingredients } = matchRecipe(recipe, indexFoods(pantry), '2026-10-20', 5);
+	const { ingredients } = matchRecipe(recipe, indexFoods(pantry));
 	const count = countMeal(ingredients, []);
-	return { ...count, stocks: stocksAfterMeal(count.counted, count.counted.map(() => true)) };
+	const stocks = new Map(
+		count.counted.map(({ first, need }) => [first.path, takeOut(first.item.stocks, need)])
+	);
+	return { ...count, stocks };
 }
 
 const rowsOf = (stocks: Map<string, Stock[]>, food: FoodNote) =>

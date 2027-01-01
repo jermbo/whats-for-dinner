@@ -2,7 +2,6 @@
 title: Plan note
 summary: "The exact form of the note that holds the plan: one task for each meal, one indented line for each side, what the plugin reads, and what it changes."
 parent: plan.md
-updated: 2026-10-21
 ---
 
 [Wiki](../README.md) / [Plan](plan.md) / Plan note
@@ -24,7 +23,7 @@ Mum comes on Friday.
 - [ ] [[Recipes/Chicken curry|Chicken curry]]
 ```
 
-A setting gives the name of the note. It starts as `Meal plan.md`. If the note is not there, the plugin makes it with your first meal.
+A setting gives the name of the note. It starts as `Larder/Meal plan.md`. If the note is not there, the plugin makes it with your first meal.
 
 ## One task is one meal
 
@@ -37,6 +36,7 @@ The plugin reads each line that is a task with a link to a note. That task is th
 | The link              | The note of the recipe, with the name that the plan shows.  |
 | A date                | The day on which you flagged the meal for tonight, as year-month-day. |
 | The words "prep done" | You confirmed the preparation of the recipe.                |
+| The word "cooked"     | The dish is done, and its food left the pantry. With [recipe sections](recipe-note.md), it names them: `cooked: Stock, Gravy`. |
 
 The date has an effect only on that day. On each other day, the meal is an option with no flag, and the date stays in the note as text. A new flag takes the date off the task that had the flag.
 
@@ -51,7 +51,18 @@ Each line below a task that starts with a tab or spaces, and then `- `, is a sid
 | `	- [[Recipes/Honey glazed carrots\|Honey glazed carrots]]` | A side that is a recipe. Its food goes on the list. |
 | `	- Salad`                                             | A side with only a name. It needs nothing. |
 
-A side has no box: it is ready when its meal is cooked.
+A side has no box. A side that you [cooked](cook-a-meal.md) before the end of the meal ends with `· cooked`.
+
+## A line "make" or "buy" is made food
+
+Such a line is for food that a different recipe makes, such as the stock for the gravy. See [made food](made-food.md).
+
+| The line                                              | Meaning                                              |
+| ----------------------------------------------------- | ---------------------------------------------------- |
+| `	- make: [[Recipes/Turkey stock\|Turkey stock]]`      | You make it. `· cooked` tells that you made it.       |
+| `	- buy: [[Recipes/Turkey stock\|Turkey stock]]`       | You buy it, so the food is on the list.               |
+
+With no such line, you make the food. The plugin writes the line when you tap "Buy it" or "Make it", or when you cook the food.
 
 ## What the plugin changes
 
@@ -59,11 +70,13 @@ The plugin changes only the lines of the meals and their sides.
 
 - **A new meal** is a new line after the last meal and its sides. With no meal in the note, it goes at the end.
 - **A change of a meal** writes its task again. The link stays as you wrote it. Other text on that line does not stay. The sides do not change.
-- **A new side** is a new line after the last side of its meal.
+- **A new side** is a new line after the last line of its meal.
+- **A dish that is done** gets the word "cooked", and loses it when you take its mark off.
+- **"Buy it" and "Make it"** write the line of that food.
 - **"Remove" on a side** takes its line out.
 - **A recipe is in the plan one time as a main dish.** A recipe can be a side of more than one meal.
 - **"Remove" on a meal** takes its task and its sides out.
-- **The end of a meal** takes its task and its sides out. A side that you cooked alone changes nothing.
+- **The end of a meal** takes its task and its sides out.
 
 Each change starts from the text that the note has at that moment. So two taps, one directly after the other, do not lose a meal.
 

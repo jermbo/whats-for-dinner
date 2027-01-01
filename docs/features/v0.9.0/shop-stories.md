@@ -2,7 +2,6 @@
 title: Shop stories
 summary: "The user stories of version 0.9.0 that bring the stages Shop and Put away into the one system: the list in bins, a tick that flies the name to the cart, the shelf and the cart, the cart view, the undo, and a tidy Put away."
 parent: ../README.md
-updated: 2026-10-21
 ---
 
 [Wiki](../../README.md) / [Features](../README.md) / Shop stories

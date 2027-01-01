@@ -2,7 +2,6 @@
 title: Set the package size with a chip
 summary: "The form of the food item has the package size as a number and a unit chip, the other names, the staple, and the brands. No unit is typed."
 parent: pantry-stories.md
-updated: 2026-10-19
 persona: Keeper
 depends-on: [pantry-drag-a-package-on-the-card.md]
 status: built

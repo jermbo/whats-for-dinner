@@ -1,12 +1,12 @@
 // Compares the ingredients of a recipe with the pantry.
 
-import { daysBetween } from '../dates';
 import type { FoodNote } from '../note';
 import { isOut } from '../pantry/empty-row';
-import { available, firstUseBy } from '../pantry/total';
+import { available } from '../pantry/total';
 import type { Ingredient, IngredientGroup, Recipe } from '../recipemd/types';
 import { measure, type Measure } from '../units';
-import { foodNameOf, nameKey } from './names';
+import { foodKey, foodNameOf, nameKey } from './names';
+import { isWater } from './state-words';
 
 // enough: the pantry has the amount. unknown: the pantry has the food, but the plugin cannot count
 // it, such as 1 onion against 500 g, or a row of "tap". The screens show "Check" for it. short:
@@ -21,13 +21,19 @@ export type IngredientMatch = {
 	food: FoodNote | null;
 	status: Status;
 	need: Measure | null;
+	// What makes this food: a different recipe, or a recipe section of the same note. Null: you can
+	// only buy it.
+	maker: Maker | null;
+	// You make the food for this meal, so it is not on the list, and the pantry does not have it.
+	isMade: boolean;
 };
+
+// The recipe note, and the name that the screens show.
+export type Maker = { path: string; name: string };
 
 export type RecipeMatch = {
 	ingredients: IngredientMatch[];
 	inPantry: number;
-	// The names of the food items of this recipe that you must use soon.
-	useSoon: string[];
 };
 
 export type FoodIndex = Map<string, FoodNote[]>;
@@ -35,7 +41,7 @@ export type FoodIndex = Map<string, FoodNote[]>;
 export function indexFoods(foods: FoodNote[]): FoodIndex {
 	const index: FoodIndex = new Map();
 	for (const food of foods) {
-		const keys = new Set([food.item.name, ...food.item.aliases].map(nameKey));
+		const keys = new Set([food.item.name, ...food.item.aliases].map(foodKey));
 		for (const key of keys) index.set(key, [...(index.get(key) ?? []), food]);
 	}
 	return index;
@@ -47,45 +53,47 @@ export function allIngredients(recipe: Recipe): Ingredient[] {
 	return [...recipe.ingredients, ...inGroups(recipe.groups)];
 }
 
+// Of the notes with no food, the one that has the name of the recipe line comes first. "Cold butter"
+// can have an empty note of its own from before the plugin knew that it is butter.
+function emptyNote(candidates: FoodNote[], key: string): FoodNote | null {
+	return candidates.find(({ item }) => nameKey(item.name) === key) ?? candidates[0] ?? null;
+}
+
+// The status of food that the pantry has, for one amount.
+export function statusOf(food: FoodNote, need: Measure): Status {
+	const has = available(food.item.stocks, need.kind);
+	if (has >= need.value) return 'enough';
+	return has > 0 ? 'short' : 'unknown';
+}
+
 function matchIngredient(ingredient: Ingredient, index: FoodIndex): IngredientMatch {
-	const key = nameKey(foodNameOf(ingredient.name));
+	const name = foodNameOf(ingredient.name);
+	const key = nameKey(name);
 	const candidates = index.get(key) ?? [];
 	const need = ingredient.amount ? measure(ingredient.amount) : null;
+	const facts = { ingredient, candidates, need, maker: null, isMade: false };
 	const stocked = candidates.filter((food) => !isOut(food.item));
 
-	// The plugin does not assume that a food is there. Only a row in the pantry says so, and that
-	// is the rule for water too.
-	if (!stocked.length) {
-		return { ingredient, candidates, food: candidates[0] ?? null, status: 'missing', need };
-	}
+	// The plugin does not assume that a food is there. Only a row in the pantry says so. Water is the
+	// one exception, because it comes from the tap.
+	if (isWater(name)) return { ...facts, food: stocked[0] ?? null, status: 'enough' };
+	if (!stocked.length) return { ...facts, food: emptyNote(candidates, key), status: 'missing' };
 	// An ingredient with no amount, such as salt, needs only that the pantry has the food.
-	if (!need) return { ingredient, candidates, food: stocked[0], status: 'enough', need };
+	if (!need) return { ...facts, food: stocked[0], status: 'enough' };
 
 	const has = (food: FoodNote) => available(food.item.stocks, need.kind);
 	const food = [...stocked].sort((a, b) => has(b) - has(a))[0];
-	const status = has(food) >= need.value ? 'enough' : has(food) > 0 ? 'short' : 'unknown';
-	return { ingredient, candidates, food, status, need };
+	return { ...facts, food, status: statusOf(food, need) };
 }
 
 const isInPantry = (match: IngredientMatch) =>
 	match.status === 'enough' || match.status === 'unknown';
 
-// Food with a use-by date in `soonDays` days, or less, is food to use soon.
-export function matchRecipe(
-	recipe: Recipe,
-	index: FoodIndex,
-	today: string,
-	soonDays: number
-): RecipeMatch {
+export function matchRecipe(recipe: Recipe, index: FoodIndex): RecipeMatch {
 	const ingredients = allIngredients(recipe).map((ingredient) =>
 		matchIngredient(ingredient, index)
 	);
-
-	const useSoon = new Set<string>();
-	for (const { food, status } of ingredients) {
-		const useBy = food && status !== 'missing' ? firstUseBy(food.item.stocks) : null;
-		if (food && useBy && daysBetween(today, useBy) <= soonDays) useSoon.add(food.item.name);
-	}
-
-	return { ingredients, inPantry: ingredients.filter(isInPantry).length, useSoon: [...useSoon] };
+	return { ingredients, inPantry: countInPantry(ingredients) };
 }
+
+export const countInPantry = (ingredients: IngredientMatch[]) => ingredients.filter(isInPantry).length;

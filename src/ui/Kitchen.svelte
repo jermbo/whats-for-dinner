@@ -4,12 +4,15 @@
 	import './hidden.css';
 	import { fade, fly } from 'svelte/transition';
 	import type { Kitchen, Part } from '../kitchen-state.svelte';
+	import { dishesOf } from '../plan/dishes';
+	import { mealOf } from '../plan/types';
 	import type { CookedDish } from '../kitchen/cook-actions';
 	import type { Only as PantryOnly, Sort as PantrySort } from '../pantry/views';
 	import type { Only as RecipeOnly, Sort as RecipeSort } from '../recipes/browse';
 	import type { Only as ShopOnly, Sort as ShopSort } from '../shop/browse';
 	import { BarState } from './bar-state.svelte';
 	import CookMode from './cook/CookMode.svelte';
+	import MealCook from './cook/MealCook.svelte';
 	import CookDay from './occasion/CookDay.svelte';
 	import PantryPart from './pantry/PantryPart.svelte';
 	import Button from './parts/Button.svelte';
@@ -80,7 +83,20 @@
 	type Cooking = { path: string; scale: number; dish: CookedDish | null };
 	let cooking = $state<Cooking | null>(null);
 	const cooked = $derived(kitchen.recipes.find((entry) => entry.path === cooking?.path));
-	const cook = (path: string) => (cooking = { path, scale: 1, dish: null });
+	const mealAt = (path: string) => {
+		const entry = kitchen.recipes.find((one) => one.path === path);
+		return kitchen.meals.find((one) => one.path === path) ?? (entry ? mealOf(entry) : null);
+	};
+	// A meal with more than one dish has its own screen. It is decided one time, so that the screen
+	// stays when the meal leaves the plan, or when the stock that you made is in the pantry.
+	let mealPath = $state<string | null>(null);
+	const cookedMeal = $derived(mealPath === null ? null : mealAt(mealPath));
+	function cook(path: string) {
+		const meal = mealAt(path);
+		const isFull = meal !== null && dishesOf(meal, kitchen.recipes).dishes.length > 1;
+		if (isFull || kitchen.readMealSession(path)) mealPath = path;
+		else cooking = { path, scale: 1, dish: null };
+	}
 	const cookDish = (path: string, scale: number, dish: CookedDish) => (cooking = { path, scale, dish });
 
 	// Cook day: the occasion whose dishes are in Cook Mode together. The note can go, so the occasion is found each time.
@@ -154,6 +170,8 @@
 	<Gallery {kitchen} entry={inGallery} onclose={() => kitchen.closePage()} />
 {:else if day}
 	<CookDay {kitchen} occasion={day} onclose={() => (dayPath = null)} />
+{:else if cookedMeal}
+	<MealCook {kitchen} meal={cookedMeal} onclose={() => (mealPath = null)} />
 {:else if cooked}
 	<CookMode
 		{kitchen}
@@ -178,7 +196,12 @@
 				{#if part === 'pantry'}
 					<PantryPart {kitchen} bar={bars.pantry} />
 				{:else if part === 'recipes'}
-					<RecipesPart {kitchen} oncook={cook} bar={bars.recipes} />
+					<RecipesPart
+						{kitchen}
+						oncook={cook}
+						onplan={() => show('plan')}
+						bar={bars.recipes}
+					/>
 				{:else if part === 'plan'}
 					<PlanPart {kitchen} oncook={cook} onadd={addMeal} />
 				{:else if part === 'occasion'}

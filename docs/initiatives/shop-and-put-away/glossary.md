@@ -2,10 +2,9 @@
 title: "Glossary: Shop and Put away"
 summary: "The new words of the initiative Shop and Put away: the tick, the flying name, the shelf, the cart view, and the undo bar."
 parent: decision-log.md
-updated: 2026-10-21
 ---
 
-[Wiki](../../README.md) / [Decision log: Shop and Put away](decision-log.md) / Glossary: Shop and Put away
+[Wiki](../../README.md) / [Initiatives](../README.md) / [Decision log: Shop and Put away](decision-log.md) / Glossary: Shop and Put away
 
 # Glossary: Shop and Put away
 

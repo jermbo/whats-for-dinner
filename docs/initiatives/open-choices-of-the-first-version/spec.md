@@ -5,7 +5,7 @@ parent: decision-log.md
 status: agreed
 ---
 
-[Wiki](../../README.md) / [Decision log: open choices of the first version](decision-log.md) / Spec: units of the vault
+[Wiki](../../README.md) / [Initiatives](../README.md) / [Decision log: open choices of the first version](decision-log.md) / Spec: units of the vault
 
 # Spec: units of the vault
 

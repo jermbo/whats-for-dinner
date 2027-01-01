@@ -2,7 +2,6 @@
 title: A linked title shows its name
 summary: "A recipe title such as `# [[Apple Pie]]` shows as Apple Pie in each place of the kitchen, and the note keeps its brackets."
 parent: phone-stories.md
-updated: 2026-10-27
 persona: Writer
 depends-on: []
 status: built

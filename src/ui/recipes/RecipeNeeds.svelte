@@ -1,5 +1,6 @@
 <script lang="ts">
-	import type { Status } from '../../match/match';
+	import type { Snippet } from 'svelte';
+	import type { IngredientMatch } from '../../match/match';
 	import { showName } from '../../match/names';
 	import { withoutPrep } from '../../recipes/prep';
 	import { toGetFirst } from '../../recipes/to-get';
@@ -12,52 +13,58 @@
 	// have is a quiet group of chips.
 	type Props = {
 		entry: RecipeEntry;
-		// When the meter starts, and the time of one piece. The count of the head uses the same times.
-		start: number;
+		// The time between two stickers.
 		step: number;
 		oncook: (event: MouseEvent) => void;
 		onedit: () => void;
 		onnote: () => void;
 		onclose: () => void;
+		// The sides, for a recipe that is in the week.
+		children?: Snippet;
 	};
-	let { entry, start, step, oncook, onedit, onnote, onclose }: Props = $props();
+	let { entry, step, oncook, onedit, onnote, onclose, children }: Props = $props();
 	const { recipe, match } = $derived(entry);
 	const description = $derived(withoutPrep(recipe.description ?? ''));
 
 	const toGet = $derived(toGetFirst(match.ingredients));
-	const have = $derived(match.ingredients.filter((one) => one.status === 'enough'));
-	// The pieces that the count counts come first: what you have, then what you must check.
-	const meterOrder: Status[] = ['enough', 'unknown', 'short', 'missing'];
-	const meter = $derived(
-		[...match.ingredients].sort(
-			(a, b) => meterOrder.indexOf(a.status) - meterOrder.indexOf(b.status)
-		)
-	);
+	const have = $derived(match.ingredients.filter((one) => one.status === 'enough' && !one.isMade));
+	// Food that a section of this note makes for a different section.
+	const made = $derived(match.ingredients.filter((one) => one.isMade));
 </script>
 
-<div class="wfd-needs" style:--wfd-needs-step="{step}ms" style:--wfd-needs-start="{start}ms">
+{#snippet chips(title: string, rows: IngredientMatch[])}
+	{#if rows.length}
+		<section class="wfd-needs__group">
+			<h4 class="wfd-needs__head wfd-label">{title} · {rows.length}</h4>
+			<ul class="wfd-needs__chips">
+				{#each rows as one}
+					<li class="wfd-needs__chip">
+						{showName(one.ingredient.name)}
+						{#if one.ingredient.amount}<span class="wfd-needs__chip-amount"
+								>{one.ingredient.amount.text}</span
+							>{/if}
+					</li>
+				{/each}
+			</ul>
+		</section>
+	{/if}
+{/snippet}
+
+<div class="wfd-needs" style:--wfd-needs-step="{step}ms">
 	<div class="wfd-needs__food">
 		{#if !match.ingredients.length}
 			<p class="wfd-needs__head wfd-label">No ingredients</p>
 		{:else}
-			<div
-				class="wfd-needs__meter"
-				role="img"
-				aria-label="{match.inPantry} of {match.ingredients.length} in the pantry"
-			>
-				{#each meter as one, index}
-					<span class="wfd-needs__piece wfd-needs__piece--{one.status}" style:--wfd-needs-n={index}
-					></span>
-				{/each}
-			</div>
-
 			{#if toGet.length}
 				<section class="wfd-needs__group">
 					<h4 class="wfd-needs__head wfd-label">To get or check · {toGet.length}</h4>
 					<ul class="wfd-needs__rows">
 						{#each toGet as one, index}
 							<li class="wfd-needs__row" style:--wfd-needs-n={index}>
-								<span class="wfd-needs__name">{showName(one.ingredient.name)}</span>
+								<span class="wfd-needs__name">
+									{showName(one.ingredient.name)}
+									{#if one.maker}<span class="wfd-needs__maker">You can make it</span>{/if}
+								</span>
 								<span class="wfd-needs__amount">{one.ingredient.amount?.text ?? ''}</span>
 								<span class="wfd-needs__stamp">
 									{#if one.status === 'missing'}
@@ -79,21 +86,8 @@
 			{/if}
 		{/if}
 
-		{#if have.length}
-			<section class="wfd-needs__group">
-				<h4 class="wfd-needs__head wfd-label">In the pantry · {have.length}</h4>
-				<ul class="wfd-needs__chips">
-					{#each have as one}
-						<li class="wfd-needs__chip">
-							{showName(one.ingredient.name)}
-							{#if one.ingredient.amount}<span class="wfd-needs__chip-amount"
-									>{one.ingredient.amount.text}</span
-								>{/if}
-						</li>
-					{/each}
-				</ul>
-			</section>
-		{/if}
+		{@render chips('In the pantry', have)}
+		{@render chips('You make it', made)}
 	</div>
 
 	<div class="wfd-needs__method">
@@ -103,6 +97,7 @@
 		{#if entry.prep}
 			<div><PrepNote text={entry.prep} /></div>
 		{/if}
+		{@render children?.()}
 		<div class="wfd-needs__actions">
 			<div class="wfd-needs__cook">
 				<Button kind="olive" arrow onclick={oncook}>Cook</Button>
@@ -140,42 +135,6 @@
 	@container (max-width: 34rem) {
 		.wfd-needs__method {
 			margin-block-start: var(--wfd-space-section);
-		}
-	}
-
-	/* The meter fills from the left: one piece for each step of the count in the head. */
-	.wfd-needs__meter {
-		display: flex;
-		gap: 3px;
-		block-size: 10px;
-	}
-
-	.wfd-needs__piece {
-		flex: 1;
-		border-radius: var(--wfd-radius-sticker);
-		background: var(--wfd-color-text);
-		transform-origin: left;
-		animation: wfd-needs-fill calc(var(--wfd-needs-step) * 3) var(--wfd-ease-out) backwards;
-		animation-delay: calc(var(--wfd-needs-start) + var(--wfd-needs-n) * var(--wfd-needs-step));
-	}
-
-	.wfd-needs__piece--unknown {
-		background: var(--wfd-color-text-faint);
-	}
-
-	.wfd-needs__piece--short {
-		background: var(--wfd-color-warning);
-	}
-
-	.wfd-needs__piece--missing {
-		border: var(--wfd-border) dashed var(--wfd-color-text-faint);
-		background: none;
-	}
-
-	@keyframes wfd-needs-fill {
-		from {
-			opacity: 0;
-			scale: 0 1;
 		}
 	}
 
@@ -237,6 +196,13 @@
 	.wfd-needs__name,
 	.wfd-needs__amount {
 		overflow-wrap: anywhere;
+	}
+
+	.wfd-needs__maker {
+		display: block;
+		color: var(--wfd-color-text-muted);
+		font-size: var(--wfd-font-size-small);
+		font-weight: 500;
 	}
 
 	.wfd-needs__name {

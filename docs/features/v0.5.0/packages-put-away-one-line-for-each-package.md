@@ -2,7 +2,6 @@
 title: Put away one line for each package
 summary: "Put away shows one line for each package that you bought, each with its own date, and each line makes its own row in the pantry and in the receipt."
 parent: packages-stories.md
-updated: 2026-10-18
 persona: Keeper
 depends-on: [packages-keep-one-row-for-each-package.md]
 status: built

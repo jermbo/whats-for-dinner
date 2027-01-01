@@ -2,7 +2,6 @@
 title: Set what is left in a package
 summary: "The open line of a food item shows its sealed packages as a count and a bar for each open package, as long as the package, with a step of 1/8 or of 1."
 parent: packages-stories.md
-updated: 2026-10-18
 persona: Keeper
 depends-on: [packages-see-a-food-item-in-each-place.md]
 status: built

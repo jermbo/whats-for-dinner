@@ -2,7 +2,6 @@
 title: See all food that needs a look
 summary: "The planner sees each food item that is out or low, staple or not, in groups by reason, with its level."
 parent: shop-stories.md
-updated: 2026-10-18
 persona: Planner
 depends-on: [shop-decide-the-extras.md]
 status: built

@@ -2,7 +2,6 @@
 title: See the preparation and the tasks
 summary: "The planner sees the preparation of each of your dishes with \"Prep is done\", and the tasks of the occasion in the sequence of their days."
 parent: occasion-stories.md
-updated: 2026-10-31
 persona: Planner
 depends-on: [occasion-see-an-occasion.md]
 status: built

@@ -2,7 +2,6 @@
 title: Test the end of a meal
 summary: "The maker moves the rule of the food that goes out of the pantry from Cook Mode to the domain, and gets tests of it and of the record of a meal."
 parent: unit-test-stories.md
-updated: 2026-10-20
 persona: Maker
 depends-on: [unit-tests-run-the-tests.md]
 status: built

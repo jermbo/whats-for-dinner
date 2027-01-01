@@ -1,10 +1,12 @@
 ---
 title: "Decision log: brands and photos"
 summary: "The state of today and the questions to start with, for the brand of an item that you buy and for the photos of the kitchen."
-parent: ../../README.md
+parent: ../README.md
+status: built
+versions: [v0.5.0]
 ---
 
-[Wiki](../../README.md) / Decision log: brands and photos
+[Wiki](../../README.md) / [Initiatives](../README.md) / Decision log: brands and photos
 
 # Decision log: brands and photos
 

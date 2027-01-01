@@ -19,7 +19,9 @@ const matches = (rows: [string, Status][]): IngredientMatch[] =>
 		candidates: [],
 		food: null,
 		status,
-		need: null
+		need: null,
+		maker: null,
+		isMade: false
 	}));
 
 const names = (rows: IngredientMatch[]) => rows.map((one) => one.ingredient.name);

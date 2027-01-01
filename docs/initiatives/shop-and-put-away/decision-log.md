@@ -1,11 +1,12 @@
 ---
 title: "Decision log: Shop and Put away"
 summary: "The decisions that give the stages Shop and Put away the look and the motion of the other parts: surfaces, the ink tick, the open line, and the end of a trip."
-parent: ../../README.md
-updated: 2026-10-21
+parent: ../README.md
+status: built
+versions: [v0.9.0]
 ---
 
-[Wiki](../../README.md) / Decision log: Shop and Put away
+[Wiki](../../README.md) / [Initiatives](../README.md) / Decision log: Shop and Put away
 
 # Decision log: Shop and Put away
 

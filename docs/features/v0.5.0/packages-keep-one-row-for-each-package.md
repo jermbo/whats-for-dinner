@@ -2,7 +2,6 @@
 title: Keep one row for each package
 summary: "The table of a food item note has one row for each package, with its size, and an empty row keeps the slot of a package that is used up."
 parent: packages-stories.md
-updated: 2026-10-18
 persona: Keeper
 depends-on: []
 status: built

@@ -2,7 +2,6 @@
 title: See the food that is out
 summary: "The keeper still sees a food item that has no row, and can add it again with one tap."
 parent: pantry-stories.md
-updated: 2026-10-18
 persona: Keeper
 depends-on: [pantry-see-the-food-of-each-place.md, pantry-add-food.md]
 status: built

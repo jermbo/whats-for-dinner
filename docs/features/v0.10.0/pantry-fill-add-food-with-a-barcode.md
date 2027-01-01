@@ -2,7 +2,6 @@
 title: Add food with a barcode
 summary: "A scan of the barcode fills in the food item, the brand, the size, and the photo of a package, from the vault or from Open Food Facts."
 parent: pantry-fill-stories.md
-updated: 2026-10-27
 persona: Keeper
 depends-on: [pantry-fill-fill-a-shelf-in-a-row.md]
 status: built

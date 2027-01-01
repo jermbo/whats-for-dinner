@@ -2,7 +2,7 @@
 
 **Plan dinner when you're calm. Eat well when you're not.**
 
-<!-- Screenshot: the four parts on a phone, side by side (Pantry, Recipes, Plan, Shop), and Cook Mode. -->
+<!-- Screenshot: the parts on a phone, side by side (Pantry, Recipes, Plan, Shop, Occasions), and Cook Mode. -->
 
 ## 6:14 pm, Wednesday
 
@@ -20,7 +20,7 @@ I got tired of letting a bad day at work decide what I ate. So I built something
 
 It lives in Obsidian, next to the recipes I already had. Here's what changes.
 
-**On Sunday, you plan in peace.** You pick the week's meals from what's already in your pantry. Every recipe tells you how close you are, like "7 of 9 in the pantry", and the ones that use food about to turn float to the top.
+**On Sunday, you plan in peace.** You pick the week's meals from what's already in your pantry. Every recipe tells you what's missing, like "Get parmesan", and the ones that use food about to turn float to the top.
 
 **On Wednesday, you have a backup.** Forgot the chicken? Meals aren't pinned to days, so you pick another one from the week. The black bean soup is ready to go, and everything for it is on the shelf. Takeout isn't the easy choice anymore. Dinner is.
 
@@ -53,6 +53,10 @@ Everything is plain Markdown in your vault: every recipe, every food, every rece
 **Cook Mode.** One step at a time in large type, with big buttons for messy hands. The screen stays on and timers start from the step. When you finish, the food comes out of the pantry on its own. Add a photo, a rating, or a note for next time.
 
 <!-- Screenshot: Cook Mode, one step with a running timer. -->
+
+**Occasions.** For Thanksgiving or a birthday, keep the guests, the menu, and who's bringing what in one place. A week ahead, the food for your own dishes joins your shopping list. On the day, **Cook day** works back from when you want to eat and tells you when to start each dish, so the turkey and the green beans land on the table together.
+
+<!-- Screenshot: Cook day, with "Serve in 3h 12m" and one dish that must start soon. -->
 
 ## Recipes that last
 
@@ -100,6 +104,7 @@ Larder/
   Pantry/Photos/      brand photos
   Shopping/           the next trip and past receipts
   Shopping/Items/     non-food items, such as batteries
+  Occasions/          one note per holiday or party
   Meal plan.md        this week's meals
 ```
 
@@ -109,8 +114,9 @@ The plugin also writes to your recipes folder: new recipes, their photos, and a 
 
 | Command          | What it does                                     |
 | ---------------- | ------------------------------------------------ |
-| Open the kitchen | Opens Pantry, Recipes, Plan, and Shop.           |
+| Open the kitchen | Opens Pantry, Recipes, Plan, Shop, and Occasions. |
 | Add recipe       | Adds a new recipe, line by line.                 |
+| New occasion     | Starts a holiday or a party with a name and a day. |
 | Edit recipe      | Edits the recipe note you have open.             |
 | Open the gallery | Shows past meals of the open recipe, with photos. |
 

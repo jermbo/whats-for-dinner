@@ -2,7 +2,6 @@
 title: Take a meal from the open package
 summary: "The end of a meal takes food from the open package first, rounds a level to a quarter, and marks food that compares with nothing as 'to check'."
 parent: pantry-stories.md
-updated: 2026-10-19
 persona: Cook
 depends-on: [pantry-keep-a-level-or-a-count.md]
 status: built

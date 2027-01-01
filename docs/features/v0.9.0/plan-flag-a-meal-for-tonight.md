@@ -2,7 +2,6 @@
 title: Flag a meal for tonight
 summary: "The cook flags one of the planned meals for tonight. It goes into the section Tonight at the top, as a large dark card with its preparation. Each card keeps Cook."
 parent: plan-stories.md
-updated: 2026-10-21
 persona: Cook
 depends-on: [plan-one-list-of-meals.md]
 status: built

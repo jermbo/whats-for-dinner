@@ -2,7 +2,6 @@
 title: Cook day stories
 summary: "The user stories of version 0.12.0 for the day of an occasion: a serve time, a time and a start for each dish, and one screen to cook many dishes at the same time, with a place card, the state of each dish, and a timeline of the whole day."
 parent: ../README.md
-updated: 2026-11-21
 ---
 
 [Wiki](../../README.md) / [Features](../README.md) / Cook day stories

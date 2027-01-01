@@ -2,7 +2,6 @@
 title: Open the camera at once
 summary: "Where Obsidian gives no live view, such as on Android, the camera of the phone opens by itself for each package, so that a scan is the shutter and \"OK\"."
 parent: pantry-scan-stories.md
-updated: 2026-11-01
 persona: Keeper
 depends-on: [pantry-scan-check-and-add-a-package.md]
 status: built

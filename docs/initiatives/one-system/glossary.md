@@ -2,10 +2,9 @@
 title: "Glossary: one system"
 summary: "The new words of the initiative one system: the circle, the ink, the paper, the meter, the pill, and the step back."
 parent: decision-log.md
-updated: 2026-10-21
 ---
 
-[Wiki](../../README.md) / [Decision log: one system](decision-log.md) / Glossary: one system
+[Wiki](../../README.md) / [Initiatives](../README.md) / [Decision log: one system](decision-log.md) / Glossary: one system
 
 # Glossary: one system
 

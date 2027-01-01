@@ -2,7 +2,6 @@
 title: Occasion stories
 summary: "The user stories of version 0.11.0 for an occasion with many dishes, such as Thanksgiving: eleven pieces of work, with the sequence in which they depend on each other."
 parent: ../README.md
-updated: 2026-11-01
 ---
 
 [Wiki](../../README.md) / [Features](../README.md) / Occasion stories

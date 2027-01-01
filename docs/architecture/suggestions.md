@@ -23,6 +23,8 @@ A food item is a suggestion when the pantry is out of it, low on it, or has it n
 
 This is true also for a food item that you never bought, such as the [stub](intake.md) that intake makes for a new ingredient. A recipe needs it, so you see it. "Skip" takes it away with one tap, and "Never ask" keeps it away.
 
+Water is never a suggestion, because it comes from the tap.
+
 ## A staple adds reminders
 
 Nothing tells the pantry that the bread is gone. So a [staple](staples.md) has more reasons, from its purchase date.
@@ -38,6 +40,13 @@ A suggestion shows one reason: the first line that is true, with "Out", "Low", a
 ## Four groups, with the need first
 
 The stage Extras shows the groups in this sequence: "Out", "Low", "Use-by date", and "Time to check". Food that you have none of comes first, and a reminder of time comes last. The head of a group has its number of lines.
+
+## Two questions come first
+
+Above the suggestions, the stage can have two groups of questions. An answer can take a row off the list, so they come first. The count of the stage counts them too.
+
+- **"Same food?"** is for a new name on the list that can be a staple, such as "Kosher salt". The [match](match.md) page tells what "Same as Salt" and "Different" write.
+- **"Do you have these?"** is for the staples of the kind "Seldom" that a meal needs.
 
 ## You see the facts, and you decide
 

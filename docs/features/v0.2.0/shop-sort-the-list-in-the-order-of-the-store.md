@@ -2,7 +2,6 @@
 title: Sort the list in the order of the store
 summary: "The plugin records the order in which you take the items, and the next trip in that store sorts the list in that order."
 parent: shop-stories.md
-updated: 2026-10-17
 persona: Shopper
 depends-on: [shop-pick-the-store-at-the-start.md]
 status: built

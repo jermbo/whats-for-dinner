@@ -2,7 +2,6 @@
 title: Test put away
 summary: "The maker moves the rule of the start of put away to the domain, and gets tests of the lines of the receipt and of the package that goes into the pantry."
 parent: unit-test-stories.md
-updated: 2026-10-20
 persona: Maker
 depends-on: [unit-tests-run-the-tests.md]
 status: built

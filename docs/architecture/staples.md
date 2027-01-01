@@ -32,7 +32,17 @@ The three kinds are steps of one question: "how often do you buy it?". The plugi
 
 Each food item that is out, low, or near its use-by date is a [suggestion](suggestions.md), with or with no label. The label adds the reminders that the amount and the date cannot give: the time since the purchase. A staple is not on the list at each trip. When it needs a look, you accept it or you skip it. Thus you look at the food before you buy it.
 
-A staple that is low or out, and that a meal of the week needs, is not a suggestion. The meal uses what is left, so the staple is on the list with no action from you, as the [shopping](shopping.md) page tells.
+A staple that is low or out, and that a meal of the week needs, is not a suggestion. The kind decides what occurs:
+
+- **"Often" and "Sometimes".** The meal uses what is left, so the staple is on the list with no action from you, as the [shopping](shopping.md) page tells.
+- **"Seldom".** The staple is a question: "Do you have these?". You look at the salt before you go, and you do not carry it in your list each week.
+
+## "Do you have these?"
+
+The question is in the stage Extras, above the suggestions, with the meals that need the staple.
+
+- **"Have it"** ends the question for this trip. If the pantry has no row of the staple, the plugin adds a row with the text "some", because the food is there and you do not weigh it.
+- **"Buy"** puts the staple on the list.
 
 Food that is low and that is not a staple is a suggestion "Low" too. When a meal needs it, the meal puts it on the list.
 

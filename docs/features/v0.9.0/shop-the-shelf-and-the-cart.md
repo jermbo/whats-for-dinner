@@ -2,7 +2,6 @@
 title: The shelf and the cart
 summary: "Two buttons at the top of the stage Shop: the shelf at the left, with the count of the items to get, and the cart at the right, with its count. A bar below them has one piece for each item."
 parent: shop-stories.md
-updated: 2026-10-21
 persona: Shopper
 depends-on: []
 status: built

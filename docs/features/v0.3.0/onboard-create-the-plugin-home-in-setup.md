@@ -6,7 +6,6 @@ persona: Writer
 depends-on:
   - onboard-start-setup-and-pick-recipes-folder.md
 status: built
-updated: 2026-10-17
 ---
 
 [Wiki](../../README.md) / [Features](../README.md) / [Onboard stories](onboard-stories.md) / Create the plugin home in setup

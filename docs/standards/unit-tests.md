@@ -2,7 +2,6 @@
 title: Unit tests
 summary: "Which code gets a unit test, where a test file is, what a fixture is, and how a test is named."
 parent: code-standards.md
-updated: 2026-10-20
 ---
 
 [Wiki](../README.md) / [Code standards](code-standards.md) / Unit tests

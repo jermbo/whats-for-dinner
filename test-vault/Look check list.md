@@ -59,7 +59,6 @@ Go to: Shop, the stage "Put away", after a trip with onions.
 Go to: Recipes, then Plan.
 
 - [ ] "Mashed potatoes" has the same size in the Recipes and in the Plan. (2, AC 2)
-- [ ] A recipe that uses a food to use soon has a tomato sticker "Uses …" with white text. (1, AC 5)
 - [ ] Each recipe card and each meal card has the same corner. (6)
 
 ## F. Cook Mode and the gallery
@@ -91,7 +90,7 @@ Go to: the settings tab, and start setup again in a test vault, or look at the s
 
 Do these on the desktop, in `src/ui/tokens.css`. Build, look, and change the value back.
 
-- [ ] `--wfd-palette-olive` to a different colour: each sticker "Ready" has the new colour. (1, AC 7)
+- [ ] `--wfd-palette-olive` to a different colour: each "Cook" button has the new colour. (1, AC 7)
 - [ ] `--wfd-font-size-name` to `1.25rem`: each name of an item is larger, and no other text changes. (2, AC 5)
 - [ ] `--wfd-space-stack` to `16px`: the gap between two lines is larger in the Pantry and in the Shop. (3, AC 3)
 - [ ] `--wfd-border` to `3px`: each chip and each field has a thicker edge. (3, AC 4)

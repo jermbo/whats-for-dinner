@@ -2,7 +2,6 @@
 title: Start from the facts of the last receipt
 summary: "The screen of put away starts each item with the amount, the place, and the days of its last receipt, and with its regular price."
 parent: shop-stories.md
-updated: 2026-10-17
 persona: Keeper
 depends-on: [shop-give-the-facts-of-each-item.md]
 status: built

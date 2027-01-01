@@ -2,7 +2,6 @@
 title: Move between the three stages of a trip
 summary: "The shopper sees the Shop part as three stages, Extras, Shop, and Put away, each with its count, and opens each stage with one tap."
 parent: shop-stories.md
-updated: 2026-10-17
 persona: Shopper
 depends-on: [shop-keep-the-cart-in-the-shopping-note.md, shop-see-the-staples-that-need-a-look.md, shop-give-the-facts-of-each-item.md]
 status: built

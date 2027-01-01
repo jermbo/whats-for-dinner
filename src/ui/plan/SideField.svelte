@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { showName } from '../../match/names';
-	import type { PlannedSide } from '../../plan/plan-note';
+	import type { NewSide } from '../../plan/plan-note';
 	import { typeOf } from '../../recipes/browse';
 	import type { RecipeEntry } from '../../recipes/types';
 	import Button from '../parts/Button.svelte';
@@ -10,10 +10,16 @@
 	type Props = {
 		// The recipes in the sequence "best for the pantry", less the dishes that the meal has.
 		recipes: RecipeEntry[];
-		onadd: (side: PlannedSide) => void;
-		oncancel: () => void;
+		onadd: (side: NewSide) => void;
+		ondone: () => void;
 	};
-	let { recipes, onadd, oncancel }: Props = $props();
+	let { recipes, onadd, ondone }: Props = $props();
+
+	// The field stays open, because tacos can have two sides. The text goes with each side.
+	function add(side: NewSide) {
+		find = '';
+		onadd(side);
+	}
 
 	const SHOWN = 5;
 	let find = $state('');
@@ -37,7 +43,7 @@
 				<button
 					class="wfd-side-field__row"
 					type="button"
-					onclick={() => onadd({ path: entry.path, name: showName(entry.recipe.title) })}
+					onclick={() => add({ path: entry.path, name: showName(entry.recipe.title) })}
 				>
 					<span class="wfd-side-field__name">{showName(entry.recipe.title)}</span>
 					<Count have={entry.match.inPantry} of={entry.match.ingredients.length} />
@@ -46,9 +52,9 @@
 		{/each}
 	</ul>
 	<div class="wfd-side-field__actions">
-		<Button kind="link" onclick={oncancel}>Cancel</Button>
+		<Button kind="link" onclick={ondone}>Done</Button>
 		{#if text}
-			<Button onclick={() => onadd({ path: null, name: text })}>Add "{text}"</Button>
+			<Button onclick={() => add({ path: null, name: text })}>Add "{text}"</Button>
 		{/if}
 	</div>
 </div>

@@ -2,7 +2,6 @@
 title: Motion
 summary: "The three durations and the one easing of the plugin, the press of a button, the motion of each piece, the rule for less motion, and the transitions of Svelte that stay."
 parent: look.md
-updated: 2026-11-01
 ---
 
 [Wiki](../README.md) / [Look](look.md) / Motion
@@ -42,7 +41,7 @@ The ink and the paper of an [open card](open-card.md) take two moves, with `--wf
 
 ## A motion of a script reads the tokens
 
-The circles of the [open card](open-card.md), the glide of the things around it, and the circle that covers the window are scripts, not style blocks. Each one reads `--wfd-motion-move` and `--wfd-ease-out` of the element that it moves. So a change of a token changes them too, and with less motion they take no time.
+The circles of the open card, the glide of the things around it, and the circle that covers the window are scripts, not style blocks. Each one reads `--wfd-motion-move` and `--wfd-ease-out` of the element that it moves. So a change of a token changes them too, and with less motion they take no time.
 
 | Motion | Time |
 | ------ | ---- |

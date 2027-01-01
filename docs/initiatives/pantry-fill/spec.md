@@ -2,11 +2,10 @@
 title: "Spec: pantry fill"
 summary: "The scope that is agreed for a fast first fill: a barcode scan with an online lookup, and a form that stays open with a count."
 parent: decision-log.md
-updated: 2026-11-01
 status: agreed
 ---
 
-[Wiki](../../README.md) / [Decision log: pantry fill](decision-log.md) / Spec: pantry fill
+[Wiki](../../README.md) / [Initiatives](../README.md) / [Decision log: pantry fill](decision-log.md) / Spec: pantry fill
 
 # Spec: pantry fill
 

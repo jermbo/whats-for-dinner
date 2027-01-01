@@ -20,6 +20,8 @@ export const keyOf = (item: Item, pathOf: (link: string) => string) =>
 export type Calculated = {
 	// What the pantry does not have. These rows are on the list.
 	missing: ShoppingRow[];
+	// The staples that you seldom buy. These rows are not on the list until you say "Buy".
+	asked: ShoppingRow[];
 	// The food that the pantry has past its use-by date, with all that the meals need. These rows
 	// are not on the list: an item of the open note gets its amount from them.
 	past: ShoppingRow[];
@@ -86,8 +88,8 @@ const byName = (a: ShoppingRow, b: ShoppingRow) => a.name.localeCompare(b.name);
 
 // An item that the plugin calculates too has the amount and the meals of that row. Food that is
 // past its date comes first: you put it in the note to replace it.
-function rowOf(item: TripItem, { missing, past }: Calculated, foods: FoodNote[]): ShoppingRow {
-	const row = [...past, ...missing].find((row) => row.key === item.key);
+function rowOf(item: TripItem, { missing, asked, past }: Calculated, foods: FoodNote[]): ShoppingRow {
+	const row = [...past, ...missing, ...asked].find((row) => row.key === item.key);
 	if (row) return row;
 
 	const food = foods.find((food) => food.path === item.key) ?? null;

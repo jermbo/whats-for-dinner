@@ -1,10 +1,10 @@
+import type { Counted } from '../cook/out-of-pantry';
 import type { Settings } from '../settings';
 import type { Setup } from '../setup/screen';
-import type { Stock } from '../pantry/types';
 
 export type CookResult = {
-	// The new rows of each food item that the meal used, by the path of its note.
-	stocks: Map<string, Stock[]>;
+	// The ingredients that you used, each with its amount and its food item.
+	used: Counted[];
 	// The food items that the meal could not take food from, by the path of the note.
 	check: string[];
 	rating: number | null;

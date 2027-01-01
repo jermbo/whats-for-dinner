@@ -2,7 +2,6 @@
 title: Pantry stories
 summary: "The user story of the Pantry in version 0.9.0: one ledger that fills a wide screen, with no card around each place."
 parent: ../README.md
-updated: 2026-10-21
 ---
 
 [Wiki](../../README.md) / [Features](../README.md) / Pantry stories

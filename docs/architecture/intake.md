@@ -18,6 +18,8 @@ The plugin does not divide a line. "salt and pepper" is one line, so type two li
 
 An ingredient line that ends with a colon, such as "Dry:", is a group. "Save" writes it as the heading `## Dry`, and the ingredients below it are in that group.
 
+A step that ends with a colon, such as "Gravy:", is a heading too. "Save" writes `## Gravy`, and the numbers of the steps start again below it. With a group of ingredients of the same name, it is a recipe section.
+
 ## Each line shows what the plugin read
 
 Below each ingredient line, the plugin shows its result while you type:
@@ -31,6 +33,7 @@ A range, such as "1 1/2 - 2 cups sugar" or "2 to 3 cloves garlic", has no form i
 | -------------------------------------- | ------------------------------------ | --------------------------------------- |
 | One food item with that name           | "200 g · Flour"                      | `_200 g_ [[Larder/Pantry/Flour\|flour]]` |
 | Two food items, such as two pastas     | "300 g · Elbow pasta or Shell pasta" | `_300 g_ pasta`                         |
+| No food item, and the line is water     | "Water"                              | `_250 ml_ water`                        |
 | No food item                           | The chip "New: Buttermilk"           | `_250 ml_ [[Larder/Pantry/Buttermilk\|buttermilk]]` |
 
 A line with two food items gets no link. The best pasta depends on the pantry on the day that you cook, so [Cook Mode](cook-mode.md) selects it then.
@@ -39,7 +42,9 @@ A line with two food items gets no link. The best pasta depends on the pantry on
 
 A line with no food item shows the chip "New: Buttermilk". With no tap, "Save" makes a stub: a [food item note](food-item-note.md) with that name in the pantry folder, with no property and no row. So the ingredient connects to the pantry, and the Shop part shows the food as [out](suggestions.md). Two lines with the same new food make one stub.
 
-A line such as "kosher salt" must not become a second food item when the pantry has salt. A tap on the chip opens a find field with the food items of the pantry. Tap "Salt", and the line links to it: `_1 tsp_ [[Larder/Pantry/Salt|kosher salt]]`.
+A line such as "kosher salt" must not become a second food item when the pantry has salt. When Salt is a staple, the line also has the button "Same as Salt". It makes "Kosher salt" an other name of Salt for each recipe, as the match page tells.
+
+For one line only, a tap on the chip opens a find field with the food items of the pantry. Tap "Salt", and the line links to it: `_1 tsp_ [[Larder/Pantry/Salt|kosher salt]]`.
 
 An old recipe can have a long name, such as "lemons plus more for garnishing if desired". The find field then also gives the text that you type as the name of the new food: type "lemons", and tap "New: Lemons". The text of the line does not change. When you change the text of a line, the line finds its food item again.
 
@@ -69,6 +74,5 @@ You type "Crepes", "6 crepes", "200 g flour", "2 eggs", and the step "Mix all th
 
 ## Further reading
 
-- [Recipe note](recipe-note.md): each part of the format that "Save" writes.
 - [Convert](convert.md): how intake starts with the text of a note that is not a recipe.
 - [Edit](edit.md): how intake starts with the text of a recipe, and what stays.

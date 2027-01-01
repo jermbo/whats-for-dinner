@@ -37,7 +37,7 @@ A timer is part of Cook Mode. If you exit Cook Mode, all timers stop. So while a
 
 ## A timer that ended while you were away
 
-On "Cook day", the session is saved with the end time of each timer, so it survives "Exit" and a restart of Obsidian. A timer rings only while Cook day or Cook Mode is open. A timer that ended in the time between shows "Time is up" when you come back. It also rings, when the [setting](settings.md) "Sound for a timer that ended while you were away" is on. See [Cook day](cook-day.md#the-session-stays).
+On "Cook day", the session is saved with the end time of each timer, so it survives "Exit" and a restart of Obsidian. A timer rings only while Cook day or Cook Mode is open. A timer that ended in the time between shows "Time is up" when you come back. It also rings, when the [setting](settings.md) "Sound for a timer that ended while you were away" is on.
 
 ## The alarm rings until you answer
 
@@ -50,11 +50,11 @@ When the time is up, four things occur:
 
 The alarm stops when you tap "OK", or after one minute. If a second timer ends in that minute, the minute starts again.
 
-The sound, the volume, and the vibration are [settings](settings.md). A device lets a page make sound only after a touch. Your tap on "Start" is that touch, so the alarm can sound later.
+The sound, the volume, and the vibration are settings. A device lets a page make sound only after a touch. Your tap on "Start" is that touch, so the alarm can sound later.
 
 ## The screen stays on
 
-A timer is of no use on a dark screen. While Cook Mode is open, the plugin asks the device to keep the screen on. This is a setting too.
+A timer is of no use on a dark screen. While Cook Mode is open, the plugin asks the device to keep the screen on. [Cook Mode](cook-mode.md) tells how. This is a setting too.
 
 ## Further reading
 

@@ -1,10 +1,12 @@
 ---
 title: "Decision log: open choices of the first version"
 summary: "The choices that the first version made with no decision from the owner, and the decision for each of them."
-parent: ../../README.md
+parent: ../README.md
+status: built
+versions: [v0.6.0]
 ---
 
-[Wiki](../../README.md) / Decision log: open choices of the first version
+[Wiki](../../README.md) / [Initiatives](../README.md) / Decision log: open choices of the first version
 
 # Decision log: open choices of the first version
 

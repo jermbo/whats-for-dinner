@@ -2,7 +2,6 @@
 title: Keep put away in the receipt note
 summary: "The receipt note starts at its final place with the first fact, keeps each correction, and continues after a restart or on a different device."
 parent: shop-stories.md
-updated: 2026-10-17
 persona: Keeper
 depends-on: [shop-put-away-one-item.md]
 status: built

@@ -2,7 +2,6 @@
 title: Types
 summary: "Why the code has no `!` and few `as`, and how a value from outside gets a true type."
 parent: code-standards.md
-updated: 2026-11-01
 ---
 
 [Wiki](../README.md) / [Code standards](code-standards.md) / Types
@@ -32,5 +31,4 @@ The settings tab has a dropdown with three fonts. Obsidian gives the selected op
 
 ## Further reading
 
-- [Errors](errors.md): what a reader gives when a value from a note is bad.
 - [Unit tests](unit-tests.md): the tests that call a function with complete values.

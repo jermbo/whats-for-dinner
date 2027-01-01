@@ -32,15 +32,13 @@
 
 {#snippet card(meal: Meal, isTonight: boolean)}
 	<MealCard
+		{kitchen}
 		{meal}
 		tonight={isTonight}
-		recipes={kitchen.recipes}
 		ontonight={(on) => kitchen.plan.setTonight(meal.path, on)}
 		onprep={(done) => kitchen.plan.setPrepDone(meal.path, done)}
 		onremove={() => kitchen.plan.removeFromPlan(meal.path)}
 		{oncook}
-		onaddside={(side) => kitchen.plan.addSide(meal.path, side)}
-		onremoveside={(index) => kitchen.plan.removeSide(meal.path, index)}
 	/>
 {/snippet}
 

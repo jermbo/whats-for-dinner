@@ -17,7 +17,7 @@
 	import { tilesOf } from '../brand-tiles';
 	import { flyTo } from '../fly';
 	import { glide, glideOnNextChange } from '../glide';
-	import { keepScreenOn } from '../keep-screen-on';
+	import { keepScreenOn } from '../keep-screen-on.svelte';
 	import { timeOf } from '../motion';
 	import Bar from '../parts/Bar.svelte';
 	import BrandPhoto from '../parts/BrandPhoto.svelte';

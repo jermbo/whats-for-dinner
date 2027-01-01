@@ -1,15 +1,15 @@
 # Check list: cook day
 
-This list tests the five cook day stories of version 0.12.0, on the phone and on the desktop. Each line has one action and what you must see. The text in brackets is the story and its criterion.
+This list tests the first four cook day stories of version 0.12.0, on the phone and on the desktop. Each line has one action and what you must see. The text in brackets is the story and its criterion.
 
-The stories are: 1 [Set the serve time and the times of the dishes](../docs/features/v0.12.0/cook-day-set-the-times.md), 2 [Cook the dishes at the same time](../docs/features/v0.12.0/cook-day-cook-the-dishes.md), 3 [Know when to start](../docs/features/v0.12.0/cook-day-know-when-to-start.md), 4 [See where the day is](../docs/features/v0.12.0/cook-day-see-where-the-day-is.md), 5 [See the day on a timeline](../docs/features/v0.12.0/cook-day-see-the-timeline.md).
+The stories are: 1 [Set the serve time and the times of the dishes](../docs/features/v0.12.0/cook-day-set-the-times.md), 2 [Cook the dishes at the same time](../docs/features/v0.12.0/cook-day-cook-the-dishes.md), 3 [Know when to start](../docs/features/v0.12.0/cook-day-know-when-to-start.md), 4 [See where the day is](../docs/features/v0.12.0/cook-day-see-where-the-day-is.md). Version 0.13.0 took the timeline out.
 
 ## Before you start
 
 - [ ] The build made `main.js` again. Put the plugin off and on, or restart Obsidian.
 - [ ] `Larder/Occasions/Thanksgiving 2026.md` has the property `serve: "15:00"` and the lines of the [cook day stories](../docs/features/v0.12.0/cook-day-stories.md#the-test-data): Beef tacos with `3h`, Apple crumble with `start 13:30`, Gravy with `20 min`.
 - [ ] The recipe "Honey glazed carrots" has no time in its steps. The recipe "Beef tacos" has a step with a time, such as "Cook for 8 minutes".
-- [ ] The note `Cook day trial` is for 2026-11-21 only: serve 12:00, and the starts are from 10:45 to 11:55. Use it for parts C, E, and F on that day. On a later day, set its `date` to today, and change `serve` and the `start` of Cranberry sauce to a time near now.
+- [ ] The note `Cook day trial` is for 2026-11-21 only: serve 12:00, and the starts are from 10:45 to 11:55. Use it for parts C and E on that day. On a later day, set its `date` to today, and change `serve` and the `start` of Cranberry sauce to a time near now.
 - [ ] For the colours and the alarm (part C), set the `date` of the note to today, and set the starts a few minutes after the time of the device.
 
 ## A. The serve time and the times
@@ -61,26 +61,6 @@ Open Thanksgiving 2026.
 - [ ] Go to step 2. Tap "Schedule" at the top of the chips: the row of Cranberry sauce has an olive edge, "Cooking · Step 2 of 4", and a bar. Its chip has an olive edge and a line of progress. (4, AC 4)
 - [ ] Tap "Running late: serve 15 min later". The sticker says "Serve 12:15", and the note has `serve: "12:15"`. The starts of the dishes with no `start` field move 15 minutes. Cranberry sauce stays at 10:45. (4, AC 9)
 - [ ] Tick the check of Gravy. The bar of the card says "1 of 7 done". (4, AC 3)
-
-## F. The timeline
-
-- [ ] Tap "Timeline". The axis has the hour marks, a dashed "Serve" line, and a red "Now" line. (5, AC 1 to 3)
-- [ ] Each bar goes from the start to the end of the time. The bar of Cranberry sauce is tomato, and the bar of a dish that is open is olive. (5, AC 1)
-- [ ] Gravy has a hatched bar. A tap does nothing. (5, AC 6)
-- [ ] Tap the bar of Honey glazed carrots. Its Cook Mode shows. (5, AC 5)
-- [ ] On the note `Thanksgiving Feast` (date in 5 days), the timeline has no "Now" line. (5, AC 4)
-- [ ] Tick Gravy in "Schedule" (or finish a dish). Its line in the note ends with `· done HH:MM` (the hour now). Open "Timeline": Gravy stays, muted, with a check, a struck name, and the label "Done HH:MM · 20 min". The axis did not change. Untick it: the field is gone, and the bar is a normal bar again. (5, AC 8, 9, 13)
-- [ ] Finish a dish in Cook Mode. Its line has `done`, and its bar is muted in the timeline. (5, AC 8)
-- [ ] The red "Now" line is in view, also when all dishes are done or late. (5, AC 10)
-- [ ] A dish that you opened has a darker share up to the red line. (5, AC 11)
-- [ ] Tap "Running late". The bars of done dishes do not move. (5, AC 14)
-- [ ] The bars go in the sequence of their starts, from top to bottom. (5, req 1 l)
-- [ ] Phone (about 360 px): each name is on one line above its bar, and its label is on a second line. The hour marks are 2 hours apart (or more), and no two labels touch. (5, AC 15 and 17)
-- [ ] Tablet (about 768 px) and desktop: the names are in a column at the left, and the bars are at their right. (5, AC 16)
-- [ ] Make the window narrow and wide again. The layout changes by itself, with no reload, at about 640 px. Open the occasion in a split view: the chart follows the width of its own pane. (decision 57)
-- [ ] The tags of "Now" and "Serve" are in two rows, and none of them is cut by the card. When the serve time is within about 15 minutes, there is one tag, "Now · Serve". (5, AC 18 and 19)
-- [ ] The bar of a short dish (10 minutes on a long axis) is a visible block. A tap on its name, or on its bar, opens the dish. (5, AC 20 and 21)
-- [ ] On a phone, the bars, the names, and the hour marks fit. Nothing runs out of the card. The last hour mark is complete.
 
 ## H. Timer badge with a short timer (use `Timer test toast`)
 

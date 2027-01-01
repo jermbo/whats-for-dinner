@@ -2,7 +2,6 @@
 title: Set the place and the date
 summary: "The link 'Place and date' opens the place chips and the date field of the package with the handle, inside the card."
 parent: pantry-stories.md
-updated: 2026-10-19
 persona: Keeper
 depends-on: [pantry-drag-a-package-on-the-card.md]
 status: built

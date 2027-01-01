@@ -2,7 +2,6 @@
 title: Keep a level or a count
 summary: "The food item note gets the column Left: a level for a measured package, a count for a counted one. An empty package goes out, and low and out get simple rules."
 parent: pantry-stories.md
-updated: 2026-10-19
 persona: Keeper
 depends-on: []
 status: built

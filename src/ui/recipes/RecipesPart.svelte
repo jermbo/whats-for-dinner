@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { flushSync } from 'svelte';
+	import { SvelteSet } from 'svelte/reactivity';
 	import { slide } from 'svelte/transition';
 	import type { RecipeEntry } from '../../recipes/types';
 	import type { Kitchen } from '../../kitchen-state.svelte';
@@ -12,6 +13,9 @@
 		type Only,
 		type Sort
 	} from '../../recipes/browse';
+	import { fillWeek } from '../../recipes/fill-week';
+	import { pantryGroups, type RecipeGroup } from '../../recipes/pantry-groups';
+	import { showName } from '../../match/names';
 	import type { BarState } from '../bar-state.svelte';
 	import Bar from '../parts/Bar.svelte';
 	import Button from '../parts/Button.svelte';
@@ -23,14 +27,17 @@
 	import { coverThen } from '../cover';
 	import { glide } from '../glide';
 	import { timeOf, tokenTime } from '../motion';
+	import FreshBoard from './FreshBoard.svelte';
+	import OldFood from './OldFood.svelte';
 	import RecipeCard from './RecipeCard.svelte';
 
 	type Props = {
 		kitchen: Kitchen;
 		oncook: (path: string) => void;
+		onplan: () => void;
 		bar: BarState<Sort, Only>;
 	};
-	let { kitchen, oncook, bar }: Props = $props();
+	let { kitchen, oncook, onplan, bar }: Props = $props();
 	const headId = $props.id();
 
 	const duration = $derived(tokenTime('change'));
@@ -75,6 +82,26 @@
 	const count = $derived(bar.only.size + (typeOn ? 1 : 0));
 	const readyCount = $derived(kitchen.recipes.filter(isReady).length);
 
+	// The food of the board that you tapped: the list shows its recipes. Food that is used up is not
+	// fresh food any more, so it cannot be chosen. A text looks in all recipes, because the board is
+	// not there to take the choice back.
+	let chosenPath = $state<string | null>(null);
+	const chosen = $derived(
+		text ? null : (kitchen.freshFoods.find(({ food }) => food.path === chosenPath)?.food ?? null)
+	);
+	const useOfChosen = (entry: RecipeEntry) =>
+		entry.fresh.find((use) => use.path === chosen?.path)?.share ?? 0;
+
+	// Food that a recipe can use comes first on the board.
+	const usable = $derived(
+		new Set(kitchen.recipes.flatMap((entry) => entry.fresh.map((use) => use.path)))
+	);
+	const boardFoods = $derived(
+		[...kitchen.freshFoods].sort(
+			(a, b) => Number(usable.has(b.food.path)) - Number(usable.has(a.food.path))
+		)
+	);
+
 	// A recipe shows only if it passes the text and each filter that is on.
 	const shown = $derived(
 		inSequence(
@@ -82,15 +109,21 @@
 				(entry) =>
 					isFound(entry, bar.find) &&
 					(!bar.only.has('ready') || isReady(entry)) &&
-					(!bar.only.has('soon') || entry.match.useSoon.length > 0) &&
+					(!chosen || entry.fresh.some((use) => use.path === chosen.path)) &&
 					(!typeOn || typeOf(entry) === typeOn)
 			),
 			bar.sort
 		)
 	);
 
-	// The sequence by type has one group for each type. Each other sequence is one group.
-	const groups = $derived.by((): { title: string; entries: RecipeEntry[] }[] => {
+	// "Best for the pantry" has a group for each thing that you can do, and "By type" has one for each
+	// type. Each other sequence is one group.
+	const groups = $derived.by((): RecipeGroup[] => {
+		if (chosen) {
+			const entries = [...shown].sort((a, b) => useOfChosen(b) - useOfChosen(a));
+			return shown.length ? [{ title: `With ${chosen.item.name}`, entries }] : [];
+		}
+		if (bar.sort === 'match') return pantryGroups(shown);
 		if (bar.sort !== 'type') return [{ title: '', entries: shown }];
 		return typesOf(shown).map((title) => ({
 			title,
@@ -140,8 +173,34 @@
 		if (event.key === 'Escape') close();
 	}
 
-	const toggleWeek = (path: string) =>
-		kitchen.plan.isPlanned(path) ? kitchen.plan.removeFromPlan(path) : kitchen.plan.addToPlan(path);
+	// A meal that you take out is not what you want now, so "Fill my week" offers a different one.
+	const refused = new SvelteSet<string>();
+	let added = $state.raw<RecipeEntry[]>([]);
+	const picks = $derived(
+		fillWeek(
+			kitchen.recipes,
+			kitchen.freshFoods,
+			kitchen.weekIngredients,
+			new Set([...refused, ...kitchen.meals.map((meal) => meal.path)])
+		)
+	);
+
+	function toggleWeek(path: string) {
+		added = [];
+		if (!kitchen.plan.isPlanned(path)) return kitchen.plan.addToPlan(path);
+		refused.add(path);
+		return kitchen.plan.removeFromPlan(path);
+	}
+
+	async function fill() {
+		const meals = picks;
+		if (await kitchen.plan.addToPlan(...meals.map((entry) => entry.path))) added = meals;
+	}
+
+	async function undoFill() {
+		const paths = added.map((entry) => entry.path);
+		if (await kitchen.plan.removeFromPlan(...paths)) added = [];
+	}
 </script>
 
 <svelte:window {onkeydown} />
@@ -175,7 +234,6 @@
 					on={bar.only.has('ready')}
 					onclick={() => bar.flip('ready')}
 				/>
-				<Chip label="Uses food soon" on={bar.only.has('soon')} onclick={() => bar.flip('soon')} />
 				{#each types as option (option)}
 					<Chip
 						label={option.charAt(0).toUpperCase() + option.slice(1)}
@@ -187,11 +245,34 @@
 		</Bar>
 	</PartTop>
 
+	<!-- While you look for one recipe, the results are at the top. -->
+	{#if kitchen.recipes.length && !text}
+		<div class="wfd-recipes__fresh" transition:slide={{ duration }}>
+			<FreshBoard
+				foods={boardFoods}
+				inWeek={kitchen.freshInWeek}
+				today={kitchen.today}
+				soonDays={kitchen.settings.soonDays}
+				meals={kitchen.meals.length}
+				chosen={chosen?.path ?? null}
+				onchoose={(path) => (chosenPath = chosen?.path === path ? null : path)}
+				offers={picks.length}
+				onfill={fill}
+				added={added.map((entry) => showName(entry.recipe.title))}
+				onundo={undoFill}
+				{onplan}
+			/>
+			<OldFood {kitchen} />
+		</div>
+	{/if}
+
 	{#if !shown.length}
 		<div class="wfd-recipes__none" aria-live="polite">
 			<p class="wfd-recipes__empty">
 				{#if !kitchen.recipes.length}
 					The vault has no recipes.
+				{:else if chosen && !count}
+					No recipe uses {chosen.item.name}.
 				{:else if text && !count}
 					No recipe has "{text}" in its name or in its ingredients.
 				{:else}
@@ -227,6 +308,7 @@
 						{kitchen}
 						{entry}
 						planned={kitchen.plan.isPlanned(entry.path)}
+						stars={bar.sort === 'rating'}
 						open={entry.path === openPath}
 						leaving={entry.path === closingPath}
 						ontoggle={() => toggle(entry.path)}
@@ -275,6 +357,12 @@
 		gap: var(--wfd-space-stack);
 	}
 
+	.wfd-recipes__fresh {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		gap: var(--wfd-space-stack);
+	}
+
 	.wfd-recipes__side {
 		display: flex;
 		flex-wrap: wrap;
@@ -306,7 +394,7 @@
 	}
 
 	.wfd-recipes__item {
-		margin-block-end: var(--wfd-space-stack);
+		margin-block-end: var(--wfd-space-group);
 		break-inside: avoid;
 		transition: opacity var(--wfd-card-motion);
 	}

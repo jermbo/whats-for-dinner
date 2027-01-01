@@ -2,7 +2,6 @@
 title: Put an item of your own into the pantry
 summary: "The keeper puts an item that the pantry does not have into the pantry, with one tap on the screen of put away."
 parent: shop-stories.md
-updated: 2026-10-14
 persona: Keeper
 depends-on: [shop-add-an-item-of-your-own.md, shop-give-the-facts-of-each-item.md]
 status: built

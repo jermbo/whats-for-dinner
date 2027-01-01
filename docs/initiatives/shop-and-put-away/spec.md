@@ -2,11 +2,10 @@
 title: "Spec: Shop and Put away"
 summary: "The scope of Shop and Put away: the list in bins, a tick that flies the name to the cart, the shelf and the cart at the top, the dark cart view, the undo in two places, and a tidy Put away."
 parent: decision-log.md
-updated: 2026-10-21
 status: agreed
 ---
 
-[Wiki](../../README.md) / [Decision log: Shop and Put away](decision-log.md) / Spec: Shop and Put away
+[Wiki](../../README.md) / [Initiatives](../README.md) / [Decision log: Shop and Put away](decision-log.md) / Spec: Shop and Put away
 
 # Spec: Shop and Put away
 

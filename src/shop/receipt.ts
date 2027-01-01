@@ -3,7 +3,7 @@
 // a different device continues the work. It is complete when each item is in the pantry. Your own
 // text stays.
 
-import { formatMarkdownTable, replaceTable } from '../pantry/table';
+import { formatMarkdownTable, RECEIPT_COLUMNS, replaceTable } from '../pantry/table';
 import { amountOf, type Facts } from './facts';
 import { showPrice } from './price';
 import { readReceipt, type ReceiptRow } from './read-receipt';
@@ -86,7 +86,7 @@ export function leftOf(text: string): string {
 
 const linesOf = (text: string) => text.split(/\r?\n/);
 
-const withTable = (text: string, table: string) => replaceTable(text, table);
+const withTable = (text: string, table: string) => replaceTable(text, table, RECEIPT_COLUMNS);
 
 function cellsOf({ link, name, facts, done }: ReceiptLine): string[] {
 	const pantry = facts.intoPantry;

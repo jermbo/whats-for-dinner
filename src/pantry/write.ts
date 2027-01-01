@@ -2,7 +2,7 @@
 
 import { isEmpty } from './empty-row';
 import { readStocks } from './food-item';
-import { formatMarkdownTable, replaceTable } from './table';
+import { formatMarkdownTable, PACKAGE_COLUMNS, replaceTable } from './table';
 import type { Stock } from './types';
 
 const COLUMNS = ['Place', 'Left', 'Size', 'Use by'];
@@ -16,7 +16,7 @@ export function showStocks(stocks: Stock[]): string {
 }
 
 export function replaceStocks(text: string, stocks: Stock[]): string {
-	return replaceTable(text, showStocks(stocks));
+	return replaceTable(text, showStocks(stocks), PACKAGE_COLUMNS);
 }
 
 // A new package is a new row. It never adds to a row that has food, because each package has its

@@ -2,7 +2,6 @@
 title: Decide the extras before the trip
 summary: "The planner sees that the meals are on the list already, with the low staples that they need, and decides only the suggestions and the items of their own, in the stage Extras."
 parent: shop-stories.md
-updated: 2026-10-17
 persona: Planner
 depends-on: [shop-move-between-the-three-stages.md, shop-see-the-staples-that-need-a-look.md, shop-see-food-of-a-meal-that-is-past-its-date.md, shop-add-an-item-of-your-own.md]
 status: built

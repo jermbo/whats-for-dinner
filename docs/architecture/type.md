@@ -2,7 +2,6 @@
 title: Type
 summary: "The six font sizes of the plugin, each with its job, the three line heights, and why the sizes follow the zoom of the reader."
 parent: look.md
-updated: 2026-10-20
 ---
 
 [Wiki](../README.md) / [Look](look.md) / Type

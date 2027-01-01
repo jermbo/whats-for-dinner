@@ -2,7 +2,6 @@
 title: Audit the pantry each week
 summary: "The audit walks one place at a time. 'Right' confirms a food item, a tap opens its card, and food to check comes first. It remembers where you stopped."
 parent: pantry-stories.md
-updated: 2026-10-19
 persona: Planner
 depends-on: [pantry-take-a-meal-from-the-open-package.md, pantry-drag-a-package-on-the-card.md]
 status: built

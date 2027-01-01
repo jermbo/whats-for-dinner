@@ -2,7 +2,6 @@
 title: Add new food to the pantry
 summary: "'Add to pantry' asks for a name. A known food opens its card with a new package. A new food asks for its package size first."
 parent: pantry-stories.md
-updated: 2026-10-19
 persona: Keeper
 depends-on: [pantry-add-a-package.md, pantry-set-the-package-size-with-a-chip.md]
 status: built

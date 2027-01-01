@@ -2,7 +2,6 @@
 title: Colour roles in the two schemes
 summary: "Each colour of the plugin comes from a role token, so each screen reads well in the light and the dark scheme, and one change of a palette token changes each screen."
 parent: look-stories.md
-updated: 2026-10-20
 persona: Cook
 depends-on: []
 status: built

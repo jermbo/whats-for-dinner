@@ -1,6 +1,8 @@
 import type { App, TFile } from 'obsidian';
 import type { FoodNote } from '../note';
 import { notePathIn } from '../note-path';
+import { isOut } from '../pantry/empty-row';
+import { makeStock } from '../pantry/food-item';
 import type { StapleLabel } from '../pantry/staple';
 import type { Stock } from '../pantry/types';
 import { stocksOf, type CartItem, type Facts } from '../shop/facts';
@@ -33,7 +35,8 @@ import { readProperties } from '../read-properties';
 import type { VaultBuffer } from './vault-buffer';
 import type { KitchenWhere } from './note-kind';
 import { fallbackPutAwayFacts } from './shop-read-model';
-import { foodPath } from './pantry-actions';
+import { allOrNone, makeFoodNote, type ChangeFood } from './food-writes';
+import { foodPath, type PantryActionsHost } from './pantry-actions';
 import { entriesOf } from '../pantry/unit-list';
 import { tried, triedFor } from './tried';
 
@@ -42,7 +45,7 @@ export type ShopMutable = {
 	pendingFacts: Map<string, Facts>;
 };
 
-export type ShopActionsHost = {
+export type ShopActionsHost = Pick<PantryActionsHost, 'processFile' | 'createFile'> & {
 	app: App;
 	vault: VaultBuffer;
 	where: KitchenWhere;
@@ -100,14 +103,19 @@ async function makeReceipt(host: ShopActionsHost, lines: ReceiptLine[]) {
 	await host.app.vault.create(path, newReceipt(host.today, host.tripStore.trim(), lines));
 }
 
-async function buy(host: ShopActionsHost, item: TripItem, facts: Facts): Promise<string | null> {
+async function buy(
+	host: ShopActionsHost,
+	change: ChangeFood,
+	{ item, facts }: GivenLine
+): Promise<string | null> {
 	if (!facts.intoPantry) return item.link;
 
 	const own = !isPantryItem(item, host.where.pantry);
 	const path = own ? foodPath(host, item.name) : item.key;
 	// The line can only put away an amount that the vault permits, so each part has a text here.
 	const amount = entriesOf(facts.amount) ?? facts.amount;
-	for (const stock of stocksOf({ ...facts, amount })) await host.addStockTo(path, stock);
+	await makeFoodNote(host, path);
+	await change(path, (rows) => [...rows, ...stocksOf({ ...facts, amount })]);
 
 	const file = host.fileAt(path);
 	if (file) {
@@ -174,6 +182,17 @@ async function addNewItem(host: ShopActionsHost, name: string) {
 	await addExtra(host, notePathIn(host.where.items, name));
 }
 
+// You looked, and the food is there. The question is over for this trip. A food item with no row gets
+// one, because the pantry was wrong. You do not weigh the salt, so the row has a word and no number.
+const SOME = 'some';
+
+async function haveIt(host: ShopActionsHost, path: string) {
+	const food = host.foods.find((one) => one.path === path);
+	if (food && isOut(food.item)) await host.addStockTo(path, makeStock(host.newPlace, SOME, ''));
+	host.setSkipped([...host.skipped, path]);
+	await host.save();
+}
+
 async function removeExtra(host: ShopActionsHost, key: string) {
 	const item = host.trip.find((item) => item.key === key);
 	if (item) await host.writeTrip((text) => removeTasks(text, [item]));
@@ -233,7 +252,6 @@ async function putAway(host: ShopActionsHost, given: Map<string, Facts>) {
 	try {
 		await flushReceiptFacts(host);
 		const done = await buyEach(host, lines);
-		await markDone(host, done);
 		const notice = putAwayNotice(namesInPantry(done));
 		if (notice) host.notify(notice);
 		if (isLast) await completeTrip(host);
@@ -251,25 +269,29 @@ function givenLines(host: ShopActionsHost, given: Map<string, Facts>): GivenLine
 	});
 }
 
-// One after the other, so that two lines of one food do not write its note at the same time.
+// One after the other, so that two lines of one food do not write its note at the same time. Each
+// line is done in the receipt before the next one starts. So when a line fails, the lines before it
+// are done, and "Put away" again adds only the food that is not in the pantry.
 async function buyEach(host: ShopActionsHost, lines: GivenLine[]): Promise<DoneLine[]> {
 	const done: DoneLine[] = [];
-	for (const { item, at, facts } of lines) {
-		const link = await buy(host, item, facts);
-		done.push({ item, at, line: { link, name: item.name, facts, done: true } });
+	for (const given of lines) {
+		const one = await allOrNone(host, async (change) => {
+			const link = await buy(host, change, given);
+			const { item, at, facts } = given;
+			const bought = { item, at, line: { link, name: item.name, facts, done: true } };
+			await markDone(host, bought);
+			return bought;
+		});
+		done.push(one);
 	}
 	return done;
 }
 
-function markDone(host: ShopActionsHost, done: DoneLine[]) {
+function markDone(host: ShopActionsHost, { item, at, line }: DoneLine) {
 	return changeReceipt(host, (rows) => {
-		const next = [...rows];
-		for (const { item, at, line } of done) {
-			const index = rowsOf(next, item, host.pathOf)[at];
-			if (index === undefined) next.push(line);
-			else next[index] = line;
-		}
-		return next;
+		const index = rowsOf(rows, item, host.pathOf)[at];
+		if (index === undefined) return [...rows, line];
+		return rows.map((row, other) => (other === index ? line : row));
 	});
 }
 
@@ -363,6 +385,7 @@ export function shopActions(host: ShopActionsHost) {
 		},
 		skip: (path: string) => skipped([...host.skipped, path]),
 		unskip: (path: string) => skipped(host.skipped.filter((other) => other !== path)),
+		haveIt: (path: string) => tried('The pantry did not change', () => haveIt(host, path)),
 		neverAsk: (path: string) =>
 			tried('The staple did not change', () => host.setStaple(path, 'never')),
 		startPutAway: () => tried(receiptChanged, () => startPutAway(host)),

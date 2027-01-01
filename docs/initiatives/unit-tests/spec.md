@@ -2,11 +2,10 @@
 title: "Spec: unit tests"
 summary: "The scope of the unit tests before version 1.0: the critical paths of the domain, the bad notes, the folder of the tests, and the test run before a pull request."
 parent: decision-log.md
-updated: 2026-10-20
 status: agreed
 ---
 
-[Wiki](../../README.md) / [Decision log: unit tests](decision-log.md) / Spec: unit tests
+[Wiki](../../README.md) / [Initiatives](../README.md) / [Decision log: unit tests](decision-log.md) / Spec: unit tests
 
 # Spec: unit tests
 

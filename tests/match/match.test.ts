@@ -36,7 +36,7 @@ function match(amount: string, name: string): IngredientMatch {
 		groups: [],
 		instructions: null
 	};
-	return matchRecipe(recipe, indexFoods(PANTRY), '2026-10-20', 5).ingredients[0];
+	return matchRecipe(recipe, indexFoods(PANTRY)).ingredients[0];
 }
 
 describe('the match of an ingredient', () => {
@@ -74,8 +74,8 @@ describe('the match of an ingredient', () => {
 		expect(match('1', 'onion').status).toBe('unknown');
 	});
 
-	it('"1 l water" against the row "tap" is in the pantry with "Check"', () => {
-		expect(match('1 l', 'water').status).toBe('unknown');
+	it.each(['water', 'cold water', 'lukewarm water', 'room temp water'])('"1 l %s" is always there', (name) => {
+		expect(match('1 l', name).status).toBe('enough');
 	});
 
 	it('"salt" with no amount is in the pantry, because the salt has a row', () => {

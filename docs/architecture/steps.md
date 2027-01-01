@@ -23,15 +23,24 @@ The plugin has two rules, in this sequence:
 
 So in a recipe with a list, a paragraph between the items is not a step. Use it for a remark.
 
+## A heading divides the steps
+
+A recipe from the web often has "Mix" and "Bake", or a turkey, a stock, and a gravy. So the text below a later heading can have steps too. It has steps in two cases:
+
+1. The heading has the name of a group of ingredients. "For the gravy" and "Gravy" are the same name. This is a recipe section, and the two rules above apply to it.
+2. The text has a list with numbers. The items of that list are steps.
+
+The page of the step shows its heading above the text.
+
 ## What is not a step
 
 | Text                                        | Why                                           |
 | ------------------------------------------- | --------------------------------------------- |
-| All text below a heading, such as "Tips"    | It is not part of the work at the stove.      |
+| Bullets or text below a later heading, such as "Tips" | It is not part of the work at the stove. |
 | The heading "Cooked" and the lines below it | It is the record of your meals.               |
 | A callout, such as the preparation          | You do it before the day, not while you cook. |
 
-A heading at the start of the instructions, such as "Method", is permitted. The text below each later heading is not a step.
+A heading at the start of the instructions, such as "Method", changes nothing for the steps below it.
 
 ## A photo in a step is not text
 
@@ -60,4 +69,4 @@ Step 5 of the chicken curry is "Cut the chicken thighs into pieces and add them.
 
 ## Further reading
 
-- [Cook Mode](cook-mode.md): the pages before the first step and after the last step.
+- [Convert](convert.md): how a recipe that you wrote before the plugin gets its steps.

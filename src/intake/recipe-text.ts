@@ -2,7 +2,9 @@
 // kitchen reads it at once, and you can read it with no plugin.
 
 import { parseAmount, splitList } from '../recipemd/amount';
-import { readLine } from './line';
+import { readBlocks } from '../recipemd/blocks';
+import { tagsOrYieldsIn } from '../recipemd/parse';
+import { groupOf, readLine } from './line';
 
 export type IntakeIngredient =
 	// "Dry:" in intake is the heading `## Dry` in the note: the ingredients below it are a group.
@@ -19,6 +21,7 @@ export type IntakeIngredient =
 			raw: string | null;
 	  };
 
+// A text that ends with a colon, such as "Gravy:", is a heading above the next steps.
 export type IntakeStep = {
 	text: string;
 	// The photo links of the step, such as `![[Pancakes - step 3 2026-10-18.jpg|best]]`. "Edit"
@@ -73,23 +76,45 @@ export function recipeText(draft: IntakeDraft): string {
 	const yields = draft.yields.trim();
 	const tags = draft.tags.map((tag) => tag.trim()).filter(Boolean);
 	const source = draft.source.trim();
+	// The format has no field for a source or a photo. Its description is free text, and it is the
+	// first part of the note that you see.
+	const about = [
+		source ? `Source: ${source}` : '',
+		draft.sourcePhotos.map((name) => `![[${name}]]`).join('\n'),
+		draft.description.trim()
+	];
 
 	const blocks = [
 		`# ${draft.title.trim()}`,
-		// The format has no field for a source or a photo. Its description is free text, and it is
-		// the first part of the note that you see.
-		source ? `Source: ${source}` : '',
-		draft.sourcePhotos.map((name) => `![[${name}]]`).join('\n'),
-		draft.description.trim(),
-		tags.length ? `_${tags.join(', ')}_` : '',
+		freeText(about.filter(Boolean).join('\n\n')),
+		tagsText(tags),
 		yields ? `**${yields}**` : '',
 		'---',
 		...ingredientBlocks(draft.ingredients),
 		steps.length || draft.after.trim() ? '---' : '',
-		steps.map((step, at) => stepText(step, at + 1)).join('\n'),
+		...stepBlocks(steps),
 		draft.after.trim()
 	];
 	return `${blocks.filter(Boolean).join('\n\n')}\n`;
+}
+
+// In the format, a rule ends the description, and a paragraph that is only italics or only bold is
+// the tags or the yields. In your own text they mean nothing of that. So a rule goes, and such a
+// paragraph keeps its words with no emphasis. Else the ingredients below it are lost.
+function freeText(text: string): string {
+	const lines = text.split('\n');
+	for (const block of readBlocks(lines).reverse()) {
+		const plain = block.type === 'rule' ? '' : tagsOrYieldsIn(block);
+		if (plain !== null) lines.splice(block.start, block.end - block.start, plain);
+	}
+	return lines.join('\n').replace(/\n{3,}/g, '\n\n').trim();
+}
+
+// An underscore in a tag, such as "one_pot", ends italics that start with an underscore.
+function tagsText(tags: string[]): string {
+	if (!tags.length) return '';
+	const mark = tags.some((tag) => tag.includes('_')) ? '*' : '_';
+	return `${mark}${tags.join(', ')}${mark}`;
 }
 
 // A list for each group, with its heading above it.
@@ -119,6 +144,28 @@ function ingredientText({ text, link, raw }: Extract<IntakeIngredient, { is: 'fo
 	const { amount, name, extra } = readLine(text);
 	const shown = link ? `[[${link.replace(/\.md$/, '')}|${name}]]` : name;
 	return `- ${amount ? `_${amount.text}_ ` : ''}${shown}${extra}`;
+}
+
+// A list for each heading. The numbers start again below a heading, as in a cookbook.
+function stepBlocks(steps: IntakeStep[]): string[] {
+	const blocks: string[] = [];
+	let list: string[] = [];
+	const endList = () => {
+		if (list.length) blocks.push(list.join('\n'));
+		list = [];
+	};
+	for (const step of steps) {
+		// A step with a photo is a step, also when its text ends with a colon.
+		const heading = step.photos.length ? null : groupOf(step.text);
+		if (heading) {
+			endList();
+			blocks.push(`## ${heading}`);
+		} else {
+			list.push(stepText(step, list.length + 1));
+		}
+	}
+	endList();
+	return blocks;
 }
 
 // A photo continues its list item, so its indent is the width of the number: "3. " is 3 spaces.

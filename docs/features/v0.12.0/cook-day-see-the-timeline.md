@@ -2,7 +2,6 @@
 title: See the day on a timeline
 summary: "Cook day has a timeline of the whole day, with one bar for each dish, also for a dish that is done."
 parent: cook-day-stories.md
-updated: 2026-11-21
 persona: Cook
 depends-on: [cook-day-cook-the-dishes.md]
 status: built
@@ -11,6 +10,8 @@ status: built
 [Wiki](../../README.md) / [Features](../README.md) / [Cook day stories](cook-day-stories.md) / See the day on a timeline
 
 # See the day on a timeline
+
+Version 0.13.0 replaces this story with [Plan a party with no chart](../v0.13.0/connected-meals-no-timeline.md). The timeline is not in the plugin now.
 
 As the [cook](../../personas.md), I want to see all dishes on one axis of hours, so that I see what is done, what overlaps, and what is late.
 

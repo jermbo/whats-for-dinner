@@ -2,7 +2,6 @@
 title: Add and remove a dish
 summary: "The planner adds a dish from the recipes or by name with one field, and removes a dish with one tap, and the plugin writes the occasion note."
 parent: occasion-stories.md
-updated: 2026-10-31
 persona: Planner
 depends-on: [occasion-see-an-occasion.md]
 status: built

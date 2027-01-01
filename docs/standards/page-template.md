@@ -36,7 +36,7 @@ The explanation, with [a link](food-item-note.md) in the sentence where the read
 
 | Part            | Rules                                                                                                                                                                 |
 | --------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Metadata        | Four fields, see below. It is for tools and agents, so keep it exact.                                                                                                 |
+| Metadata        | Three fields, see below. It is for tools and agents, so keep it exact.                                                                                                 |
 | Breadcrumb      | The path from the wiki home to this page, with `/` between the parts. Each part is a link, but the last part is not. It must agree with the chain of `parent` fields. |
 | Title           | The same text as `title`. It is the only heading of level 1.                                                                                                          |
 | Description     | The explanation. Each heading of level 2 names one part of the thought.                                                                                               |
@@ -49,7 +49,6 @@ The explanation, with [a link](food-item-note.md) in the sentence where the read
 | `title`   | The name of the page. A short noun phrase.                                                     |
 | `summary` | One sentence that tells what the reader learns. Put it in quotes, because it can have a colon. |
 | `parent`  | The file of the page above this one, as a relative path. The wiki home has no parent.          |
-| `updated` | The date of the last change of the content, as year-month-day.                                 |
 
 ## The file
 
@@ -60,7 +59,7 @@ The folder tells the kind of a page. The links tell how the pages connect.
 | `docs/`               | The wiki home, the vision, the glossary, and the personas.                                       |
 | `architecture/`       | The system as it is: what each part does, how a mechanism decides, and the exact form of a note. |
 | `features/<version>/` | The user stories of that version.                                                                |
-| `initiatives/<slug>/` | The discussion of one piece of work: a glossary, a decision log, detail, and a spec at its end.  |
+| `initiatives/<slug>/` | The discussion of one piece of work: a glossary, a decision log, detail, and a spec at its end. The decision log also has the fields `status` and `versions`. |
 | `standards/`          | The rules for the pages of the wiki, for the flow of the work, and for the code.                 |
 
 The [workflow](workflow.md) tells how a piece of work goes through these folders.

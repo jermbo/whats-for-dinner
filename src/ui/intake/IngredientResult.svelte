@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { fade } from 'svelte/transition';
 	import type { IngredientLine } from '../../intake/line';
+	import { isWater } from '../../match/state-words';
 	import type { FoodNote } from '../../note';
 	import { tokenTime } from '../motion';
 
@@ -9,10 +10,11 @@
 
 	const duration = $derived(tokenTime('change'));
 	// Two food items get no link: Cook Mode selects one on the day. A line of "Edit" that keeps its
-	// text can have no food item.
-	const food = $derived(
-		foods.length ? foods.map((one) => one.item.name).join(' or ') : 'No food item'
-	);
+	// text can have no food item. Water needs none.
+	const food = $derived.by(() => {
+		if (foods.length) return foods.map((one) => one.item.name).join(' or ');
+		return isWater(line.name) ? 'Water' : 'No food item';
+	});
 </script>
 
 <!-- What the plugin read in the line: "200 g · Flour". -->

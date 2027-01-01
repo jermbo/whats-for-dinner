@@ -5,7 +5,6 @@ parent: recipes-stories.md
 persona: Writer
 depends-on: []
 status: built
-updated: 2026-10-18
 ---
 
 [Wiki](../../README.md) / [Features](../README.md) / [Recipes stories](recipes-stories.md) / Keep each photo of a recipe with the recipe

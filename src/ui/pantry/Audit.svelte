@@ -4,11 +4,11 @@
 	import { fade, slide } from 'svelte/transition';
 	import type { FoodNote } from '../../note';
 	import { auditPlaces, foodsIn, startOf } from '../../pantry/audit';
+	import type { StockChange } from '../../pantry/card';
 	import { withFood } from '../../pantry/empty-row';
 	import { barOf, levelOf } from '../../pantry/level';
 	import { barParts } from '../../pantry/pantry-bar';
 	import { totalOf } from '../../pantry/total';
-	import type { Stock } from '../../pantry/types';
 	import Button from '../parts/Button.svelte';
 	import Sticker from '../parts/Sticker.svelte';
 	import FoodCard from './FoodCard.svelte';
@@ -22,7 +22,7 @@
 		places: string[];
 		// The last place that an audit finished.
 		done: string;
-		onwrite: (food: FoodNote, rows: Stock[] | null) => Promise<void>;
+		onwrite: (food: FoodNote, change: StockChange | null) => Promise<void>;
 		onright: (food: FoodNote) => Promise<unknown>;
 		onfinish: (place: string) => Promise<void>;
 		onopen: (path: string) => void;
@@ -57,10 +57,10 @@
 		if (food.item.check) await onright(food);
 	}
 
-	async function write(food: FoodNote, rows: Stock[] | null) {
+	async function write(food: FoodNote, change: StockChange | null) {
 		open = null;
 		confirmed.add(food.path);
-		await onwrite(food, rows);
+		await onwrite(food, change);
 	}
 
 	async function next() {
@@ -99,7 +99,7 @@
 							item={food.item}
 							{place}
 							places={walk}
-							ondone={(rows) => write(food, rows)}
+							ondone={(change) => write(food, change)}
 							oncancel={() => (open = null)}
 							onfood={() => onopen(food.path)}
 						/>

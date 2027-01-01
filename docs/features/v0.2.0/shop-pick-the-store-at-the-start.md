@@ -2,7 +2,6 @@
 title: Pick the store at the start of the trip
 summary: "The shopper selects the store in the stage Shop, the open note keeps it, and put away and the receipt have it."
 parent: shop-stories.md
-updated: 2026-10-17
 persona: Shopper
 depends-on: [shop-record-the-store-of-a-trip.md, shop-tick-the-items-into-the-cart.md]
 status: built

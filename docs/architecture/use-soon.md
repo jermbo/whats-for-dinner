@@ -36,17 +36,16 @@ The head of the pantry counts the lines that are soon. The filter "Use soon" sho
 
 ## What the recipes show
 
-Here the first date of a food item counts. A recipe that [finds](match.md) the spinach gets the sticker "Uses Spinach". In the sequence "Best for the pantry", such a recipe comes before all others. Thus the spinach omelette is at the top on 11 October, and the plan proposes it.
+The Recipes part starts with the food that is soon: the [fresh food](fresh-food.md). It shows how much of the spinach your week uses. A recipe that uses a quarter or more of it is in the first group, "Uses the most fresh food". Thus the spinach omelette is near the top on 11 October, and a recipe with one leaf of spinach is not. Food past its date does not bring a recipe to the top: the part asks "Still good?" first.
 
 ## What Cook Mode does
 
-At the end of a meal, the package with the first date gives its food first. The omelette takes its spinach from the kitchen fridge. With the same date, the open package gives before a sealed one, so the carton with 2 eggs is used before a new carton. A package with no date is the last to give.
+At the end of a meal, the [open package](end-of-a-meal.md) gives its food first, so the carton with 2 eggs is used before a new carton. Then the package with the first date gives: the omelette takes its spinach from the kitchen fridge. A package with no date is the last to give.
 
 ## What the Shop part shows
 
-A date that is near changes nothing on the list, because the meal uses the food. A date that is past is different. Food that a meal needs and that is [past its date](past-its-date.md) is a suggestion, so that you look at it before the day of the meal.
+A date changes nothing on the list, because the plugin cannot know if the food is good. But food with a date that is near is a suggestion, so that you look at it before you shop. Food that is [past its date](past-its-date.md) is one too.
 
 ## Further reading
 
 - [Recipes](recipes.md): the full rule for the sequence of the recipe list.
-- [End of a meal](end-of-a-meal.md): all that the plugin writes when you finish a meal.

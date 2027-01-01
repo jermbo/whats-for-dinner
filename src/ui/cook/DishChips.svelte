@@ -1,13 +1,9 @@
-<script lang="ts">
+<script lang="ts" module>
 	import type { Urgency } from '../../occasion/cook-plan';
-	import TimerBadge, { type TimerInfo } from './TimerBadge.svelte';
+	import type { TimerInfo } from './TimerBadge.svelte';
 
-	// The row of "Cook day": the two views, and one chip for each dish with a recipe. A dish that you
-	// opened is olive, with a line of its progress, and a dish with a running timer shows the timer.
-	// A dish that must start soon is amber, and a dish that is late is tomato.
-	export type DayKey = 'schedule' | 'timeline' | number;
-	export type DayChip = {
-		key: DayKey;
+	export type DishChip<Key> = {
+		key: Key;
 		label: string;
 		start: string | null;
 		urgency: Urgency;
@@ -16,11 +12,19 @@
 		fraction: number;
 		timers: TimerInfo[];
 	};
-	type Props = { chips: DayChip[]; active: DayKey; onpick: (key: DayKey) => void };
+</script>
+
+<script lang="ts" generics="Key extends string | number">
+	import TimerBadge from './TimerBadge.svelte';
+
+	// The row of Cook day and of a full meal: the overview, and one chip for each dish. A dish that you
+	// opened is olive, with a line of its progress, and a dish with a running timer shows the timer.
+	// A dish that must start soon is amber, and a dish that is late is tomato.
+	type Props = { chips: DishChip<Key>[]; active: Key; onpick: (key: Key) => void };
 	let { chips, active, onpick }: Props = $props();
 </script>
 
-<div class="wfd-chips" role="group" aria-label="Views and dishes">
+<div class="wfd-chips" role="group" aria-label="Dishes">
 	{#each chips as chip (chip.key)}
 		<button
 			class="wfd-chips__chip wfd-chips__chip--{chip.urgency}"

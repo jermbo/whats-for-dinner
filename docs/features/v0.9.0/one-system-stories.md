@@ -2,7 +2,6 @@
 title: One system stories
 summary: "The user stories of version 0.9.0 that give the four parts one design system: one easing, the press, the pill, the open card with its circle, edit in place, and the circles of the Shop and of Cook Mode."
 parent: ../README.md
-updated: 2026-10-21
 ---
 
 [Wiki](../../README.md) / [Features](../README.md) / One system stories

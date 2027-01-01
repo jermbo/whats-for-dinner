@@ -6,7 +6,6 @@ persona: Keeper
 depends-on:
   - onboard-name-places-in-setup.md
 status: built
-updated: 2026-10-17
 ---
 
 [Wiki](../../README.md) / [Features](../README.md) / [Onboard stories](onboard-stories.md) / Add the first food and finish setup

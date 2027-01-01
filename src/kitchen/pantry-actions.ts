@@ -42,11 +42,6 @@ async function addStocksTo(host: PantryActionsHost, path: string, stocks: Stock[
 	await host.createFile(path, `${showStocks(stocks)}\n`);
 }
 
-export async function setStocks(host: PantryActionsHost, path: string, stocks: Stock[]) {
-	if (!host.fileAt(path)) return;
-	await host.processFile(path, (text) => replaceStocks(text, stocks));
-}
-
 // The new rows come from the rows of the text, so a second tap that comes before the screen
 // reads the note again does not lose the first one.
 async function changeStocks(
@@ -95,6 +90,31 @@ export async function setStaple(host: PantryActionsHost, path: string, label: St
 	});
 }
 
+// A property with a list of texts, with one more text. You can type the property as one text.
+function withText(value: unknown, text: string): string[] {
+	const list = (Array.isArray(value) ? value : [value]).filter((one) => typeof one === 'string' && one);
+	return list.includes(text) ? list : [...list, text];
+}
+
+// "Kosher salt" is a different name of Salt from now on, in each recipe.
+async function addOtherName(host: PantryActionsHost, path: string, name: string) {
+	await host.processFrontMatter(path, (properties) => {
+		properties.aliases = withText(properties.aliases, name);
+	});
+}
+
+// Coconut milk is not milk. The answer is in the note of the new food, so a food with no note gets
+// a stub, as intake makes one.
+async function setDifferent(host: PantryActionsHost, path: string, staple: string) {
+	if (!host.fileAt(path)) {
+		await host.makeFolderOf(path);
+		await host.createFile(path, '');
+	}
+	await host.processFrontMatter(path, (properties) => {
+		properties['different-from'] = withText(properties['different-from'], staple);
+	});
+}
+
 // What a screen can do with the pantry. Each action tells you in a notice when its write fails.
 export function pantryActions(host: PantryActionsHost) {
 	return {
@@ -108,6 +128,10 @@ export function pantryActions(host: PantryActionsHost) {
 			tried('The check did not change', () => setCheck(host, path, check)),
 		setSize: (path: string, size: string) =>
 			tried('The size did not change', () => setSize(host, path, size)),
+		addOtherName: (path: string, name: string) =>
+			tried('The food did not change', () => addOtherName(host, path, name)),
+		setDifferent: (path: string, staple: string) =>
+			tried('The food did not change', () => setDifferent(host, path, staple)),
 		setStaple: (path: string, label: StapleLabel) =>
 			tried('The staple did not change', () => setStaple(host, path, label))
 	};

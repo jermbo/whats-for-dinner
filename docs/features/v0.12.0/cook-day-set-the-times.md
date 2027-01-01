@@ -2,7 +2,6 @@
 title: Set the serve time and the times of the dishes
 summary: "The cook gives the occasion a serve time, and each dish gets a time and a start, with a guess from the steps when the cook gives none."
 parent: cook-day-stories.md
-updated: 2026-11-21
 persona: Cook
 depends-on: []
 status: built

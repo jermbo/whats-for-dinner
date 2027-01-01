@@ -47,12 +47,14 @@
 				<GroupHead title={group.title} note={gotOf(group)} />
 			{/if}
 			<ul class="wfd-get-out__list">
-				{#each group.rows as { at, match: { ingredient, status } }}
+				{#each group.rows as { at, match: { ingredient, status, isMade } }}
 					<li class="wfd-get-out__row">
 						<label class="wfd-get-out__item" class:wfd-get-out__item--got={onCounter[at]}>
 							<input type="checkbox" bind:checked={onCounter[at]} />
 							<span class="wfd-get-out__name">{showName(ingredient.name)}</span>
-							{#if status === 'missing'}
+							{#if isMade}
+								<Sticker label="You make it" kind="olive" />
+							{:else if status === 'missing'}
 								<Sticker label="None" kind="dashed" />
 							{:else if status === 'short'}
 								<Sticker label="Low" kind="amber" />

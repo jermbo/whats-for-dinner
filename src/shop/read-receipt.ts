@@ -2,7 +2,7 @@
 // receipts are the history of your trips, and you can correct one by hand. So each cell is text,
 // and the plugin finds each column by its name.
 
-import { readTable } from '../pantry/table';
+import { readTable, RECEIPT_COLUMNS } from '../pantry/table';
 import { readItem, type Item } from './shopping-note';
 
 // One row of a receipt. A cell with no text has no value.
@@ -42,7 +42,7 @@ export function readReceipt(
 	properties: Record<string, unknown>,
 	body: string
 ): Receipt | null {
-	const table = readTable(body);
+	const table = readTable(body, RECEIPT_COLUMNS);
 	if (!table.some((cells) => 'item' in cells)) return null;
 
 	const rows = table.flatMap((cells): ReceiptRow[] => {

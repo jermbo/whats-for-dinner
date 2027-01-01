@@ -2,7 +2,6 @@
 title: Cook and tick the dishes
 summary: "On the day, the cook cooks each dish at its scale, the pantry loses what the dish used, and each dish that is ready gets its mark."
 parent: occasion-stories.md
-updated: 2026-10-31
 persona: Cook
 depends-on: [occasion-see-an-occasion.md]
 status: built

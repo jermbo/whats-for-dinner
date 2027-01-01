@@ -2,7 +2,6 @@
 title: Give a dish a person, a course, and a scale
 summary: "A tap on a dish opens \"Who brings?\": a sheet from the bottom with a large button for each person, the courses, the scales, and \"Remove dish\"."
 parent: occasion-stories.md
-updated: 2026-10-31
 persona: Planner
 depends-on: [occasion-see-an-occasion.md]
 status: built

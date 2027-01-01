@@ -2,7 +2,6 @@
 title: Keep the session
 summary: "Cook day saves the open dishes, their pages, their ticks, and their timers on the device, so that Exit or a restart of Obsidian loses nothing."
 parent: cook-day-stories.md
-updated: 2026-11-21
 persona: Cook
 depends-on: [cook-day-cook-the-dishes.md]
 status: built

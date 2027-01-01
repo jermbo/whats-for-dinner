@@ -2,7 +2,6 @@
 title: Test the recipe note and intake
 summary: "The maker gets tests of the reader of a recipe note, also for a bad recipe, and of intake: one ingredient line, and a saved recipe that reads back the same."
 parent: unit-test-stories.md
-updated: 2026-10-20
 persona: Maker
 depends-on: [unit-tests-run-the-tests.md]
 status: built

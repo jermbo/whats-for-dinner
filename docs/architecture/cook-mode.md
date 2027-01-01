@@ -8,59 +8,56 @@ parent: ../README.md
 
 # Cook Mode
 
-When you cook, your hands are dirty and your eyes are on the pan. So Cook Mode shows one thing at a time, in large type, with two large buttons. This page tells what its pages do, and what it writes when you finish.
+When you cook, your hands are dirty and your eyes are on the pan. So Cook Mode shows one thing at a time, in large type, with two large buttons that stay in one place. This page tells what each of its pages does for you.
 
 ## One page at a time
 
-1. **Get out.** The ingredients, in the groups of the recipe, such as "Dry" and "Wet". You mark what is on the counter. A line that the pantry does not have shows "None", a line with too little shows "Low", and a line that the plugin cannot count shows "Check", as the [match](match.md) tells.
-2. **The steps.** One page for each step, with its text and the ingredients that the text names.
-3. **Done.** You confirm what you used. You can add a rating, a note, and a photo.
+| Page        | What you do                                                                                  |
+| ----------- | -------------------------------------------------------------------------------------------- |
+| Get out     | You put the ingredients on the counter, in the groups of the recipe, such as "Dry" and "Wet". |
+| Each step   | You read one step, with the ingredients that its text names.                                 |
+| Done        | You confirm what you used, and you can add stars, a note, and a photo.                       |
 
-A dish of an [occasion](occasion.md) can have a scale, such as ×2. Cook Mode shows it at the top of each page. The amounts of "Get out" and of the steps stay as the recipe has them, because you know how to make two pies.
+"Get out" also warns you before you start: a line says if the pantry has none of the food, has too little, or cannot count it. The [match](match.md) decides that.
 
-The two buttons do not move from page to page. A new page slides in from the side to which you go, and its piece of the bar fills from the left. "Update the pantry" and "Exit" close Cook Mode with a circle of paper from the button, as "Cook" opened it with a dark circle. On "Get out", "Back" closes Cook Mode, as "Exit" does: the thumb is already on it. The screen stays on while Cook Mode is open.
+The note that you wrote the last time is on each page before the last one. So you see "Less curry paste" before you add the curry paste.
 
-## Cook Mode inside Cook day
+## "Get out" selects the food item
 
-On the day of an [occasion](occasion.md), "Cook day" shows Cook Mode for many dishes. Each dish that you opened keeps its own Cook Mode: its page, its counter, its choice of food, and its timers stay while another dish shows. "Exit" only leaves the dish: "Cook day" shows its schedule, and the dish stays open with its page and its timers, with no question. A dish ends alone, on its last page. Cook Mode tells "Cook day" its timers and where it is (its page and its number of steps), so that the chip and the row of the dish can show them. It also gives "Cook day" what a restart would lose: its page, its counter, its choice of food, and its timers. Cook day saves this on the device, and it gives it back when the dish opens again. A timer that ended while you were away says "Time is up". See [Cook day](cook-day.md#the-session-stays).
+An ingredient such as "pasta" can fit two food items: elbow pasta and shell pasta. The plugin selects one before you tap, so that you waste less. Three rules decide, in this sequence, until one food item is left:
 
-## Get out selects the food item
-
-An ingredient such as "pasta" can fit two food items: elbow pasta and shell pasta. On "Get out", that line shows each of them that has a row with an amount that [compares](amounts.md) with the recipe, and the plugin selects one before you tap, so that the food is used wisely. Three rules decide, in this sequence. A rule that keeps one food item decides.
-
-1. The food item with the earliest [use-by date](use-soon.md). A food item with no date comes last.
-2. The food item that the recipe uses up: the recipe needs as much as the pantry has of it, or more.
+1. The food item with the earliest [use-by date](use-soon.md).
+2. The food item that the recipe uses up.
 3. The food item that the pantry has the most of.
 
-The recipe needs 300 g of pasta. With 200 g of shell pasta and 2.3 kg of elbow pasta, the shell pasta is selected, so that no small rest stays in the cupboard. Tap the other one to change it. Until you tap, the line shows "Which one?", but "Next" works: the selected food item is usually correct, and you only check it. The last page uses the same options, so it takes the food out of the food item that you saw selected.
+The recipe needs 300 g of pasta. The pantry has 200 g of shell pasta and 2.3 kg of elbow pasta, with no dates. The plugin selects the shell pasta, so that no small rest stays in the cupboard.
 
-## What a step is
+The line asks "Which one?" until you tap, but you do not have to answer. The selection is usually correct, and the last page takes the food out of the same food item.
 
-The format of a [recipe](recipes.md) does not define a step. So the plugin has its own rule: each item of a list in the instructions is a [step](steps.md). With no list, each paragraph is a step.
+## A step has what you need at the stove
 
-## A step can show how it must look
+The plugin finds the [steps](steps.md) in the text of the recipe. A step with a time, such as "Cook the onion for 5 minutes", has a [timer](timers.md), which continues when you go to a different step.
 
-Each step page has a camera button. The photo goes into the vault at once, below its step in the [note](steps.md), so it stays when you close Cook Mode before the last page. The next time, the step page shows the best photo of the step, next to the text. With no best photo, it shows the newest.
+A step can also show how the food must look. You take a photo while you cook, and the next time, the page of that step shows it. The photo goes into the recipe note at once, so it stays when you close Cook Mode early. With more than one photo, you can mark the best one. With no mark, the newest one shows.
 
-A tap on the photo shows each photo of the step, the newest first. The view grows from the photo, and it covers only the card, so the two buttons of Cook Mode stay. The focus goes to "Close", and Escape also closes the view. Each one has a button "Best". A tap moves the mark to that photo, so a step has one best photo or none. A tap on the best photo takes the mark away.
+## The last page makes the pantry correct
 
-## A step with a time has a timer
+"Update the pantry" takes the food that you used out of the [pantry](pantry.md), and it adds the meal to the record of the recipe. The [end of a meal](end-of-a-meal.md) tells the rules.
 
-The step "Cook the onion for 5 minutes" shows a [timer](timers.md) of 5:00. The first time in the text counts. A timer continues when you go to a different step, and the top of the screen shows it there. When the time is up, the alarm rings until you tap "OK", or for one minute.
+## Many dishes at the same time
 
-## The end makes the pantry correct
+Each dish has its own Cook Mode. When you cook a [full meal](cook-a-meal.md), or many dishes on [Cook day](cook-day.md), you go from one dish to the other, and each one keeps its page and its timers.
 
-The [last page](end-of-a-meal.md) lists each ingredient that the plugin can count, with its amount. You take the mark off an ingredient that you did not use. Then "Update the pantry" does three things:
+A dish of an [occasion](occasion.md) can have a scale, such as ×2. Cook Mode shows the scale, but the amounts stay as the recipe has them, because you know how to make two pies. The pantry loses two times the food.
 
-- It takes each amount out of its food item in the [pantry](pantry.md). The row with the first use-by date gives its food first.
-- It adds a line below the heading "Cooked" of the recipe note: the date, the rating, your note, and the photo.
-- It marks the meal as cooked in the [plan](plan.md), or the dish as ready in its occasion.
+## The screen stays on
 
-The photo from a phone is large, so the plugin makes it smaller, with no visible loss, before it goes into the folder `Photos` of the recipes folder.
+A dark screen is of no use when your hands are dirty. So with the setting "Keep the screen on", the plugin has two ways to stop it:
 
-## The note comes back
+1. **It asks the device** to keep the screen on.
+2. **It plays a silent video** that you cannot see. Some phones refuse the first way, or accept it and go dark. But a phone stays on while a video plays.
 
-The next time that you cook this recipe, each page shows the note that you wrote.
+When the two ways fail, "Get out" tells you to make the screen time longer in the settings of the phone.
 
 ## Further reading
 

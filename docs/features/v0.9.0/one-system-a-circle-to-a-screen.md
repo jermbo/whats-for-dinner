@@ -2,7 +2,6 @@
 title: A circle to a screen
 summary: "A button that opens a screen of its own grows a circle from the point of the tap until the screen is covered, and the new screen is under it."
 parent: one-system-stories.md
-updated: 2026-10-21
 persona: Cook
 depends-on: [one-system-the-pill.md, one-system-what-you-must-get-first.md]
 status: built

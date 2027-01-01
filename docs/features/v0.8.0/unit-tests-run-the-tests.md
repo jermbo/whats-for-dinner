@@ -2,7 +2,6 @@
 title: Run the tests
 summary: "The maker runs one command that tests the rules of amounts and units, and a standard page tells how each later test is written."
 parent: unit-test-stories.md
-updated: 2026-10-20
 persona: Maker
 depends-on: []
 status: built

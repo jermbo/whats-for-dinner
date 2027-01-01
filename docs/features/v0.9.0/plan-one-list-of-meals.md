@@ -2,7 +2,6 @@
 title: One list of meals
 summary: "The planner sees the meals of the week in one list, with no group by type, and adds a meal from a button that stays at the top."
 parent: plan-stories.md
-updated: 2026-10-21
 persona: Planner
 depends-on: []
 status: built

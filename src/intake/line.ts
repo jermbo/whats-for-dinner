@@ -2,7 +2,7 @@
 // "flour". You type no italics, so the plugin finds where the amount stops.
 
 import type { FoodIndex } from '../match/match';
-import { nameKey, splitNote } from '../match/names';
+import { foodKey, splitNote } from '../match/names';
 import type { FoodNote } from '../note';
 import { parseAmount } from '../recipemd/amount';
 import type { Amount } from '../recipemd/types';
@@ -64,4 +64,4 @@ export function groupOf(text: string): string | null {
 
 // The food items of a line, with the rules of the match: its name, or one of their other names.
 export const foodsOf = (line: IngredientLine, index: FoodIndex): FoodNote[] =>
-	line.name ? (index.get(nameKey(line.name)) ?? []) : [];
+	line.name ? (index.get(foodKey(line.name)) ?? []) : [];

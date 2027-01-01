@@ -2,7 +2,6 @@
 title: Test the level and the food item note
 summary: "The maker gets tests of low and out, and of the table of a food item note that reads back as it was written, also when the note is bad."
 parent: unit-test-stories.md
-updated: 2026-10-20
 persona: Maker
 depends-on: [unit-tests-run-the-tests.md]
 status: built

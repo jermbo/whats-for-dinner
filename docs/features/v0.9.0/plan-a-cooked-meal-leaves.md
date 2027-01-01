@@ -2,7 +2,6 @@
 title: A cooked meal leaves
 summary: "After the cook finishes a meal, the meal and its sides leave the plan note. The meals that were not cooked stay, and the Plan has no new week."
 parent: plan-stories.md
-updated: 2026-10-21
 persona: Cook
 depends-on: [plan-the-sides-of-a-meal.md]
 status: built

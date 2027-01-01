@@ -2,7 +2,6 @@
 title: Pieces
 summary: "The shared pieces of the screen, each with its kinds and when to use it, so that a thing looks the same in each part."
 parent: look.md
-updated: 2026-11-01
 ---
 
 [Wiki](../README.md) / [Look](look.md) / Pieces

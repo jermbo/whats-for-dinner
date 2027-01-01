@@ -16,22 +16,23 @@ The plugin could take food past its date out of the count. But eggs that are 2 d
 
 ## The suggestion
 
-A food item is a [suggestion](suggestions.md) with the reason "Past its date" when two things are true:
+A food item is a [suggestion](suggestions.md) with the reason "Past its date" when one of its packages has a use-by date before today. The date of today is not past.
 
-- A meal of the week needs it. A meal that you cooked does not count.
-- One of its rows has a use-by date before today. The date of today is not past.
+The food item does not have to be a staple, and no meal has to need it: spinach that nobody planned goes bad too. Food that is on the list already, or that has a task in the [shopping note](shopping-note.md), is not a suggestion.
 
-The food item does not have to be a staple. As for a staple, a food item with a task in the [shopping note](shopping-note.md) is not a suggestion.
+Each food item shows one reason. Food that is also low shows "Low".
 
 ## "Add" replaces the food
 
-You look at the food. If it is good, you tap "Skip". If it is not, you tap "Add", and the food item is an extra on the list. You replace the food, so its row has all that the meals need, with no regard to the pantry.
+You look at the food. If it is good, you tap "Skip". If it is not, you tap "Add", and the food item is an extra on the list. You replace the food, so its row has all that the meals of the week need, with no regard to the pantry.
 
 A staple that is past its date [fills](staples.md), if that is more than the meals need.
 
+The Recipes part asks about such food too, with "Still good?" below the [fresh food](fresh-food.md). "Still good" gives the package a new date, so its suggestion goes away. "Gone" takes the package out, so the list asks for the food as for each food that you do not have.
+
 ## An example
 
-The chicken curry needs 500 g of chicken thighs. The pantry has 500 g, with the date 13 October. On 13 October, the list has no row for them, and the Shop part has no suggestion. On 14 October, the Shop part suggests the chicken thighs, with the reason "Past its date". "Add" puts "Chicken thighs, 500 g" on the list.
+The chicken curry needs 500 g of chicken thighs. The pantry has 500 g, with the date 13 October. On 13 October, the list has no row for them, but the Shop part suggests them, because the date is near. On 14 October, the reason becomes "Past its date". "Add" puts "Chicken thighs, 500 g" on the list.
 
 ## Further reading
 

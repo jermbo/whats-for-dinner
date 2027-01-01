@@ -2,10 +2,9 @@
 title: "Glossary: one row for each package"
 summary: 'The new words of the initiative "one row for each package", each with one meaning, until the wiki glossary gets them.'
 parent: decision-log.md
-updated: 2026-10-18
 ---
 
-[Wiki](../../README.md) / [Decision log: one row for each package](decision-log.md) / Glossary: one row for each package
+[Wiki](../../README.md) / [Initiatives](../README.md) / [Decision log: one row for each package](decision-log.md) / Glossary: one row for each package
 
 # Glossary: one row for each package
 

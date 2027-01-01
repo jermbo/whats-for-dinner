@@ -2,16 +2,12 @@
 // counts it as food that you have, because a date is not exact: eggs that are 2 days past their
 // date can be good. So the plugin does not put it on the list. It asks you to look.
 
-import { daysBetween } from '../dates';
-import { firstUseBy } from '../pantry/total';
+import { pastPackages } from '../pantry/past-date';
 import type { FoodItem } from '../pantry/types';
 import { rowFor, type Need, type ShoppingRow } from './shopping-list';
 
-// A date before today is past. The date of today is not.
-export function isPastDate(item: FoodItem, today: string): boolean {
-	const useBy = firstUseBy(item.stocks);
-	return useBy !== null && daysBetween(today, useBy) < 0;
-}
+export const isPastDate = (item: FoodItem, today: string) =>
+	pastPackages(item.stocks, today).length > 0;
 
 // One row for each such food item. You put it on the list to replace the food, so the row has all
 // that the meals need, with no regard to the pantry.

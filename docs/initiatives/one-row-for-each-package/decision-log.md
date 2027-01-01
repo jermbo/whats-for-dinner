@@ -1,11 +1,12 @@
 ---
 title: "Decision log: one row for each package"
 summary: "The options and the decisions for a pantry row that is one package, with its own size, its own amount left, and its own use-by date."
-parent: ../../README.md
-updated: 2026-10-18
+parent: ../README.md
+status: built
+versions: [v0.5.0]
 ---
 
-[Wiki](../../README.md) / Decision log: one row for each package
+[Wiki](../../README.md) / [Initiatives](../README.md) / Decision log: one row for each package
 
 # Decision log: one row for each package
 

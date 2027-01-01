@@ -23,12 +23,12 @@ store: Market B
 
 Mum comes on Friday.
 
-| Item                                              | Brand                            | Amount | Price | Sale | Place          | Use by     |
-| ------------------------------------------------- | -------------------------------- | ------ | ----- | ---- | -------------- | ---------- |
-| [[Pantry/Eggs\|Eggs]]                             |                                  | 12     | 3.49  | yes  | Outside fridge | 2026-11-08 |
-| [[Pantry/Eggs\|Eggs]]                             |                                  | 12     | 3.49  | yes  | Outside fridge | 2026-11-08 |
-| [[Pantry/Taco seasoning\|Taco seasoning]]         | [[Taco seasoning - Brand A.jpg]] | 1 bag  | 2.49  |      | Kitchen pantry |            |
-| [[Shopping/Items/Batteries\|Batteries]]           |                                  |        | 6.99  |      |                |            |
+| Item                                                 | Brand                            | Amount | Price | Sale | Place          | Use by     |
+| ---------------------------------------------------- | -------------------------------- | ------ | ----- | ---- | -------------- | ---------- |
+| [[Larder/Pantry/Eggs\|Eggs]]                         |                                  | 12     | 3.49  | yes  | Outside fridge | 2026-11-08 |
+| [[Larder/Pantry/Eggs\|Eggs]]                         |                                  | 12     | 3.49  | yes  | Outside fridge | 2026-11-08 |
+| [[Larder/Pantry/Taco seasoning\|Taco seasoning]]     | [[Taco seasoning - Brand A.jpg]] | 28 g   | 2.49  |      | Kitchen pantry |            |
+| [[Larder/Shopping/Items/Batteries\|Batteries]]       |                                  |        | 6.99  |      |                |            |
 ```
 
 In a table, the line between a link and its name has a backslash before it. Obsidian writes a link in a table this way.

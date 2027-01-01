@@ -2,11 +2,10 @@
 title: "Spec: one system"
 summary: "The scope of one system: the open card, the circle, the pill, and the press, shared by the parts on the look of the Pantry."
 parent: decision-log.md
-updated: 2026-10-21
 status: agreed
 ---
 
-[Wiki](../../README.md) / [Decision log: one system](decision-log.md) / Spec: one system
+[Wiki](../../README.md) / [Initiatives](../README.md) / [Decision log: one system](decision-log.md) / Spec: one system
 
 # Spec: one system
 

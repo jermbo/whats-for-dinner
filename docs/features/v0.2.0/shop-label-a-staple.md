@@ -2,7 +2,6 @@
 title: Label a staple
 summary: "The keeper labels a food item as a staple, and selects how often it is bought."
 parent: shop-stories.md
-updated: 2026-10-13
 persona: Keeper
 depends-on: []
 status: built

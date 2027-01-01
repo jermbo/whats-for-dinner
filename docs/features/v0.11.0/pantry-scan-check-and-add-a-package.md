@@ -2,7 +2,6 @@
 title: Check and add a package
 summary: "The last step of \"Add to pantry\" fills in the food item, the size in grams, the place, and the count. You check them, select a use-by date, and tap \"Correct\" to add the package."
 parent: pantry-scan-stories.md
-updated: 2026-11-01
 persona: Keeper
 depends-on: []
 status: built

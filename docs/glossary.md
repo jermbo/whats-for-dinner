@@ -17,7 +17,7 @@ The wiki and the screens of the plugin use one word for one thing. Two words for
 | Kitchen     | The tab of the plugin in Obsidian.                                                                                               |
 | Part        | One of the screens of the kitchen: Pantry, Recipes, Plan, Shop, and Occasions, the part of each [occasion](architecture/occasion.md). |
 | Data file   | The file of the plugin with your settings. It is not a note.                                                                     |
-| Setup       | The [steps](architecture/setup.md) that the kitchen shows the first time, before the four parts.                              |
+| Setup       | The [steps](architecture/setup.md) that the kitchen shows the first time, before the five parts.                              |
 | Plugin home | The one folder that holds each note of the plugin, but the recipes. You delete it to remove the notes of the plugin.            |
 | Larder      | The name that the plugin home starts with: `Larder/`. It is not the Pantry part, and not the pantry folder `Larder/Pantry/`. |
 
@@ -71,6 +71,12 @@ The wiki and the screens of the plugin use one word for one thing. Two words for
 | Dish        | One part of a meal, or one food of an occasion: a recipe, or only a name, such as "Salad".                |
 | Main dish   | The first dish of a meal: a recipe. The card of the meal has its name.                                    |
 | Side        | A dish that goes with a main dish, such as mashed potatoes. "Side" is also the type of a recipe with the tag "side".                  |
+| Fresh food  | The packages with a use-by date that is today or soon. The board at the top of the Recipes part shows [how much of it](architecture/fresh-food.md) the week uses. |
+| Old food    | The packages past their use-by date. The Recipes part asks ["Still good?"](architecture/fresh-food.md#old-food-gets-a-question). |
+| Suggested side | A dish that you cooked with a main dish before, such as refried beans for tacos. The [plan](architecture/plan.md) shows it as a chip. It is not a "suggestion", which is food for the list. |
+| Recipe section | A recipe inside a recipe note: a group of ingredients, and the steps below the heading with the same name, such as "Gravy". See [recipe note](architecture/recipe-note.md). |
+| Made food   | Food that a different recipe or a recipe section makes, such as turkey stock for the gravy. See [made food](architecture/made-food.md). |
+| Dish of a meal | One thing that you [cook for a meal](architecture/cook-a-meal.md): the main dish, a side, a recipe section, or made food. |
 | Week        | The meals of the plan: the options that you planned at a calm moment.                                     |
 
 ## The occasion
@@ -89,7 +95,7 @@ The wiki and the screens of the plugin use one word for one thing. Two words for
 | Serve time       | The hour at which the food is on the table: the property `serve` of the [occasion note](architecture/occasion-note.md), such as `"15:00"`. |
 | Dish time        | How long a dish takes, from its start to the table, such as `3h`. With no field, a guess from the times of its steps, shown with "~". |
 | Start time       | The hour at which you start a dish: the serve time minus the dish time, or the field `start 13:30`. |
-| Cook day         | The [screen](architecture/cook-day.md) of the day of an occasion: your dishes by start time, the state of each one, and a timeline of the whole day. |
+| Cook day         | The [screen](architecture/cook-day.md) of the day of an occasion: your dishes by start time, and the state of each one. |
 | Guest            | A person who comes to the occasion, on the guest list of the note. A guest with no job is a visitor.                                            |
 | Party size       | How many people come with one line of the guest list, such as "The Smiths ×4". With no number, it is 1.                                        |
 | Job              | A thing that a person brings: a dish, a course with no dish yet, such as "Dessert", or a thing that is not food, such as "Plates".             |
@@ -103,7 +109,7 @@ The wiki and the screens of the plugin use one word for one thing. Two words for
 | Item          | One thing to buy. It is food of the pantry, or an item of your own, such as batteries.                                                                                                                                                                                                    |
 | Trip          | One visit to a store. It can be on any day. It is open from your first action until put away ends it, and one trip is open at a time.                                                                                                                                                     |
 | Shopping note | The [note](architecture/shopping-note.md) of one trip. It starts with your first action for that trip. You do not shop from it.                                                                                                                                                           |
-| Suggestion    | A food item that [needs a look](architecture/suggestions.md), with the reason: it is out or low, a staple has a date or a time to check, or a meal needs it and it is past its date. You accept it, you skip it, or you never ask. Food that a meal puts on the list is not a suggestion. |
+| Suggestion    | A food item that [needs a look](architecture/suggestions.md), with the reason: it is out or low, its use-by date is near or past, or it is a staple with a time to check. You accept it, you skip it, or you never ask. Food that a meal puts on the list is not a suggestion. |
 | Extra         | An item that is on the list because you put it there: a suggestion that you accepted, or an item of your own.                                                                                                                                                                             |
 | Stage         | One of the three moments of a trip in the Shop part: "Extras", "Shop", and "Put away". A strip at the top opens each [stage](architecture/shopping.md).                                                                                                                                   |
 | Cart          | The items that you marked in the store. Each of them is a task with a mark in the shopping note.                                                                                                                                                                                          |
@@ -114,7 +120,7 @@ The wiki and the screens of the plugin use one word for one thing. Two words for
 | Put away      | The [third stage and its button](architecture/put-away.md) that add the cart to the pantry, and that end the trip.                                                                                                                                                                        |
 | Fact          | One of the six things that you give for an item at [put away](architecture/put-away-facts.md): the amount, the place, the use-by date, the price, the mark "Sale", and the brand.                                                                                                       |
 | Bought brand  | The brand on a row of a receipt or a cart task: the brand that you took in the store, or that put away selected. The row links to its photo, or has its name.                                                                                                                         |
-| Price         | What you paid for the full amount of an item. It has no currency, and it is only in a receipt.                                                                                                                                                                                            |
+| Price         | What you paid for one package.                It has no currency, and it is only in a receipt.                                                                                                                                                                                            |
 | Store         | Where you made a trip. A receipt can have one store.                                                                                                                                                                                                                                      |
 | Receipt       | The [note](architecture/receipt.md) of a trip, with each item that you bought. It starts as active when put away opens, and it is complete with the last item. Its name is the day on which it starts.                                                                                    |
 | Known item    | An item of the cart whose last receipt has an amount, a place, and a price. Put away shows it in the closed group "Known".                                                                                                                                                                |
@@ -144,7 +150,6 @@ The kitchen uses "part", "card", "row", and "line" for its own things. So the lo
 | Paper         | The light circle over the ink of a card that holds a form, such as the edit form of a recipe.                                                   |
 | Step back     | What the other cards do while a card is open: they get lighter.                                                                                 |
 | Pill          | The button of an action that completes a task or goes forward: round ends, the accent colour, and an arrow in a circle when it opens a different screen. |
-| Meter         | The bar of an open recipe, with one piece for each ingredient, in the colour of its state.                                                      |
 | Style guide   | The pages that tell the tokens, the scales, and the pieces, and when to use each one: [look](architecture/look.md) and the pages below it.       |
 
 ## The tests

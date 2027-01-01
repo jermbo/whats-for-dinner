@@ -1,8 +1,7 @@
 ---
 title: Space
-summary: "The six space jobs of the plugin, the three line widths, the place of a focus ring, the corners, and the two heights of a control."
+summary: "The six space jobs of the plugin, the three line widths, the place of a focus ring, the corners, and the three heights of a control."
 parent: look.md
-updated: 2026-11-01
 ---
 
 [Wiki](../README.md) / [Look](look.md) / Space
@@ -53,16 +52,17 @@ A keyboard shows where you are with a ring around the control that has the focus
 
 A row fills the width of its list, so a ring outside it is under the next row. That is why it has the ring inside.
 
-## Three corners
+## Four corners
 
-`--wfd-radius-card` is for a card and a panel. `--wfd-radius-button` is for a button and a field. `--wfd-radius-sticker` is for a sticker, a check box, the mark on a brand photo, and the tag "Out". The Larder look has no circle and no pill, so these two have the nearly square corners of a sticker.
+`--wfd-radius-card` is for a card and a panel. `--wfd-radius-button` is for a button and a field. `--wfd-radius-sticker` is for a sticker, a check box, the mark on a brand photo, and the tag "Out". These have nearly square corners. `--wfd-radius-pill` is for the main button and for a round part, such as the badge of a timer.
 
-## Two heights for a control
+## Three heights for a control
 
-| Token               | Height | Job                                |
-| ------------------- | ------ | ---------------------------------- |
-| `--wfd-control-min` | 44 px  | The smallest target for a thumb    |
-| `--wfd-control`     | 50 px  | A button or a field                |
+| Token                | Height | Job                                    |
+| -------------------- | ------ | -------------------------------------- |
+| `--wfd-control-min`  | 44 px  | The smallest target for a thumb        |
+| `--wfd-control`      | 50 px  | A button or a field                    |
+| `--wfd-control-pill` | 60 px  | The pill: the button that goes forward |
 
 The heights stay in px. A target is for the finger, and a finger does not get larger with the text. [Cook Mode](cook-mode.md) keeps its larger buttons, because you use them at arm's length.
 

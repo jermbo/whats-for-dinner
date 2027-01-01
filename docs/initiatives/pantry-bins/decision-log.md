@@ -1,10 +1,12 @@
 ---
 title: "Decision log: pantry bins"
 summary: "The layout of the Pantry part on a wide tab: each place is a bin with a head over a heavy rule, its lines fill the full width in columns, and the top of each part stays in view."
-parent: ../../README.md
+parent: ../README.md
+status: built
+versions: [v0.7.0, v0.9.0]
 ---
 
-[Wiki](../../README.md) / Decision log: pantry bins
+[Wiki](../../README.md) / [Initiatives](../README.md) / Decision log: pantry bins
 
 # Decision log: pantry bins
 

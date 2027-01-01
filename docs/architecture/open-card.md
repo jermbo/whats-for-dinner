@@ -2,7 +2,6 @@
 title: Open card
 summary: "How a card opens in each part: ink that spreads from your tap, the move to the top, the other cards that step back, paper for a form, and a circle to a screen of its own."
 parent: motion.md
-updated: 2026-10-21
 ---
 
 [Wiki](../README.md) / [Look](look.md) / [Motion](motion.md) / Open card
@@ -17,7 +16,7 @@ You tap the name of Chicken noodle soup. A circle of ink grows from that point u
 
 ## Only the position, the scale, and the opacity move
 
-A phone has little time for each frame. So the circle is a round layer that grows, and the browser moves its scale on the graphics chip, with no new layout and no new paint. The card gets its full height at once, and its inside fades in. When the circle covers the card, it becomes a plain layer, so a card that grows later stays covered. The things that a card pushes glide: the plugin measures each bin, line, and card before and after the change, and slides each one from its old place to its new one, also into a different column. A bin that changes its height has a copy of its surface under it, which gets taller or shorter with it. The meter of a recipe fills piece by piece, and its stickers press on one after the other.
+A phone has little time for each frame. So the circle is a round layer that grows, and the browser moves its scale on the graphics chip, with no new layout and no new paint. The card gets its full height at once, and its inside fades in. When the circle covers the card, it becomes a plain layer, so a card that grows later stays covered. The things that a card pushes glide: the plugin measures each bin, line, and card before and after the change, and slides each one from its old place to its new one, also into a different column. A bin that changes its height has a copy of its surface under it, which gets taller or shorter with it. The stickers of a recipe press on one after the other.
 
 ## The card moves to the top
 

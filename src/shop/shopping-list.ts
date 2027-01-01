@@ -3,12 +3,13 @@
 
 import type { IngredientMatch } from '../match/match';
 import { foodNameOf, nameKey, showName } from '../match/names';
+import { isWater } from '../match/state-words';
 import type { FoodNote } from '../note';
 import { notePathIn } from '../note-path';
 import { withFood } from '../pantry/empty-row';
 import { levelOf } from '../pantry/level';
 import { available } from '../pantry/total';
-import { addTo, showMeasure, type Measure } from '../units';
+import { addTo, isCount, showMeasure, type Measure } from '../units';
 
 export type ShoppingRow = {
 	// The path of the note of the item. Food that the pantry does not know has the path of a note
@@ -54,9 +55,10 @@ export function needsOf(
 	};
 
 	for (const { title, ingredients } of meals) {
-		for (const { ingredient, food, need } of ingredients) {
+		for (const { ingredient, food, need, isMade } of ingredients) {
 			// With no food item, "salt, to taste" is on the list as "salt".
 			const name = foodNameOf(ingredient.name);
+			if (isMade || isWater(name)) continue;
 			const entry = food
 				? needOf(food.path, food.item.name, food)
 				: needOf(nameKey(name), showName(name), null);
@@ -73,12 +75,17 @@ export function shoppingList(needs: Need[]): ShoppingRow[] {
 		// An empty package has nothing, so a food item with only empty packages is out.
 		const stocks = withFood(need.food?.item.stocks ?? []);
 		const short: Measure[] = [];
+		// 500 g and 2 cups of flour come from one bag, so the second amount gets what the first one
+		// leaves. Two counts, such as cans and pieces, do not share a package.
+		let weighed = 0;
 
 		for (const [kind, value] of need.sums) {
-			const has = available(stocks, kind);
+			const inPantry = available(stocks, kind);
 			// The pantry has the food in a unit that does not compare: the plugin does not ask for more.
-			if (has === 0 && stocks.length) continue;
+			if (inPantry === 0 && stocks.length) continue;
+			const has = isCount(kind) ? inPantry : Math.max(0, inPantry - weighed);
 			if (value > has) short.push({ kind, value: value - has });
+			if (!isCount(kind)) weighed += value;
 		}
 
 		if (short.length || !stocks.length || isLowStaple(need.food)) {

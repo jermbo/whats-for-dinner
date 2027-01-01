@@ -1,11 +1,12 @@
 ---
 title: "Decision log: a simple pantry"
 summary: "The options and the decisions for a pantry that is simple: a level or a count for each package, one bar for each food item, a short form, and a weekly audit."
-parent: ../../README.md
-updated: 2026-10-19
+parent: ../README.md
+status: built
+versions: [v0.6.0]
 ---
 
-[Wiki](../../README.md) / Decision log: a simple pantry
+[Wiki](../../README.md) / [Initiatives](../README.md) / Decision log: a simple pantry
 
 # Decision log: a simple pantry
 

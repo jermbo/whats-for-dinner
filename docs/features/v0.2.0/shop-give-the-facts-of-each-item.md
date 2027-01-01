@@ -2,7 +2,6 @@
 title: Give the facts of each item at put away
 summary: "The keeper sees each item of the cart filled in with its amount, place, use-by date, and price, checks it, corrects it with one tap, and puts all away with one button."
 parent: shop-stories.md
-updated: 2026-10-14
 persona: Keeper
 depends-on: [shop-get-a-receipt-for-each-trip.md]
 status: built
